@@ -1,0 +1,425 @@
+using System.Collections.Generic;
+using UnityEngine;
+using WhiskerSlope.Core;
+using WhiskerSlope.Track;
+
+namespace WhiskerSlope.Gameplay
+{
+    /// Kinematic cat-on-tray controller. No Rigidbody, no physics: manual AABB queries against TrackGenerator.
+    /// Ticked explicitly by GameFlow (does not run its own Update).
+    public class PlayerController : MonoBehaviour
+    {
+        // ---- tuning ----
+        public const float Gravity = 26f;
+        public const float JumpVel = 9.5f;
+        public const float RampVel = 12.5f;
+        public const float SlideTime = 0.8f;
+        public const float TurboTime = 2.5f;
+        public const float TurboMult = 1.6f;
+        public const float StandHeight = 1.3f;
+        public const float SlideHeight = 0.5f;
+        public const float HalfW = 0.5f;
+        public const float HalfD = 0.6f;
+        public const float AirChargePerSec = 0.12f;
+        public const float CoinCharge = 0.05f;
+        public const float SpeedRamp = 0.15f;      // +15% speed by the end of a level
+
+        public event System.Action Crashed;
+        public event System.Action Finished;
+
+        public float X { get { return x; } }
+        public float Y { get { return y; } }
+        public float Z { get { return z; } }
+        public float Speed { get { return speed; } }
+        public bool TurboActive { get { return turboTimer > 0f; } }
+        public float TurboCharge { get { return charge; } }
+        public int RunCoins { get { return pickups * coinValue; } }
+        public int RunPickups { get { return pickups; } }
+        public bool HasShield { get { return shield; } }
+        public bool IsCrashed { get { return crashed; } }
+        public bool IsFinished { get { return finished; } }
+        public bool IsRunning { get { return running; } }
+        public CatVisual Visual { get { return vis; } }
+
+        TrackGenerator track;
+        LevelData lv;
+        CatVisual vis;
+        readonly List<Obstacle> hits = new List<Obstacle>(16);
+
+        float x, y, z, vy, speed, targetX, xVel;
+        bool grounded = true, running, crashed, finished, shield, queuedSlide, subscribed;
+        float slideTimer, slideBlend, squash, invuln, turboTimer, charge, rampCd, jumpBuf;
+        float rollSm, yawSm, pitchSm, idleT, crashT, crashSpin;
+        int pickups, coinValue = 5;
+
+        // input state
+        bool havePointer;
+        Vector2 lastPos;
+        float anchorY, anchorT;
+
+        public void Init(TrackGenerator t)
+        {
+            track = t;
+            if (vis == null) vis = new CatVisual(transform);
+            RefreshLook();
+        }
+
+        void OnDestroy()
+        {
+            if (subscribed && ServicesExt.Inventory != null) ServicesExt.Inventory.OnChanged -= RefreshLook;
+        }
+
+        void EnsureSubscribed()
+        {
+            if (!subscribed && ServicesExt.Inventory != null)
+            {
+                subscribed = true;
+                ServicesExt.Inventory.OnChanged += RefreshLook;
+                RefreshLook();
+            }
+        }
+
+        public void RefreshLook()
+        {
+            if (vis == null) return;
+            IInventory inv = ServicesExt.Inventory;
+            vis.SetTray(inv != null ? inv.EquippedTray : "tray_silver");
+            vis.SetCostume(inv != null ? inv.EquippedCostume : "");
+        }
+
+        // ---------- lifecycle ----------
+        public void ShowIdle()
+        {
+            running = false; crashed = false; finished = false;
+            x = 0f; y = 0f; z = 0f; vy = 0f; speed = 0f; targetX = 0f; xVel = 0f;
+            grounded = true; shield = false; invuln = 0f; turboTimer = 0f; charge = 0f;
+            slideTimer = 0f; slideBlend = 0f; squash = 0f; idleT = 0f;
+            transform.position = Vector3.zero;
+            if (vis != null) { vis.ResetPose(); vis.SetShield(false); }
+            EnsureSubscribed();
+        }
+
+        public void BeginRun(LevelData level, bool withShield)
+        {
+            lv = level;
+            ShowIdle();
+            running = true;
+            shield = withShield;
+            pickups = 0;
+            int cpp = Services.Config != null ? Services.Config.CoinsPerPickup : 5;
+            coinValue = cpp > 0 ? cpp : 1;
+            speed = level.baseSpeed;
+            havePointer = false;
+            GameEvents.RaiseTurboCharge(0f);
+            GameEvents.RaiseTurboActive(false);
+            GameEvents.RaiseCoinCollected(0);
+            ApplyTransform(0f);
+        }
+
+        /// Move back to newZ and become invulnerable for 2 s (continue after rewarded ad).
+        public void Revive(float newZ)
+        {
+            crashed = false; finished = false; running = true;
+            z = Mathf.Max(0f, newZ);
+            y = 0f; vy = 0f; grounded = true; slideTimer = 0f; queuedSlide = false;
+            speed = lv != null ? lv.baseSpeed : 14f;
+            invuln = 2f;
+            crashSpin = 0f;
+            if (vis != null) { vis.SetDizzy(false, 0f); vis.Root.localRotation = Quaternion.identity; }
+            ApplyTransform(0f);
+        }
+
+        public void ActivateTurbo()
+        {
+            if (!running || crashed || finished || turboTimer > 0f || charge < 0.999f) return;
+            turboTimer = TurboTime;
+            SetCharge(0f);
+            GameEvents.RaiseTurboActive(true);
+        }
+
+        void SetCharge(float v)
+        {
+            v = Mathf.Clamp01(v);
+            if (Mathf.Abs(v - charge) < 0.0005f && v != 0f && v != 1f) return;
+            if (v == charge) return;
+            charge = v;
+            GameEvents.RaiseTurboCharge(charge);
+        }
+
+        // ---------- idle (menu) ----------
+        public void IdleTick(float dt)
+        {
+            EnsureSubscribed();
+            idleT += dt;
+            if (vis == null) return;
+            float bob = Mathf.Sin(idleT * 2.2f);
+            vis.Root.localScale = new Vector3(1f - bob * 0.015f, 1f + bob * 0.03f, 1f - bob * 0.015f);
+            vis.Root.localRotation = Quaternion.Euler(0f, Mathf.Sin(idleT * 0.6f) * 8f, 0f);
+        }
+
+        // ---------- main tick ----------
+        public void Tick(float dt)
+        {
+            if (!running || lv == null) return;
+            EnsureSubscribed();
+            if (crashed) { CrashTick(dt); return; }
+            if (finished) { FinishTick(dt); return; }
+
+            ReadInput(dt);
+
+            // speed
+            float prog = Mathf.Clamp01(z / Mathf.Max(1f, lv.FinishZ));
+            float target = lv.baseSpeed * (1f + SpeedRamp * prog);
+            if (turboTimer > 0f)
+            {
+                turboTimer -= dt;
+                target *= TurboMult;
+                if (turboTimer <= 0f) { turboTimer = 0f; GameEvents.RaiseTurboActive(false); }
+            }
+            speed = Mathf.MoveTowards(speed, target, dt * 18f);
+            z += speed * dt;
+
+            // lateral
+            float half = lv.roadWidth * 0.5f - 0.5f;
+            targetX = Mathf.Clamp(targetX, -half, half);
+            float prevX = x;
+            x = Mathf.SmoothDamp(x, targetX, ref xVel, 0.08f, Mathf.Infinity, dt);
+            x = Mathf.Clamp(x, -half, half);
+
+            // vertical
+            if (jumpBuf > 0f) jumpBuf -= dt;
+            if (rampCd > 0f) rampCd -= dt;
+            if (!grounded)
+            {
+                vy -= Gravity * dt;
+                y += vy * dt;
+                SetCharge(charge + AirChargePerSec * dt);
+                if (y <= 0f)
+                {
+                    y = 0f; vy = 0f; grounded = true; squash = 1f;
+                    if (queuedSlide) { queuedSlide = false; slideTimer = SlideTime; }
+                    else if (jumpBuf > 0f) { jumpBuf = 0f; Jump(); }
+                }
+            }
+            if (slideTimer > 0f) slideTimer -= dt;
+            bool sliding = slideTimer > 0f && grounded;
+
+            // collisions
+            float h = sliding ? SlideHeight : StandHeight;
+            float rampY = 0f;
+            track.Query(x, y + 0.12f, z, HalfW, HalfD, h - 0.12f, hits);
+            bool hitSolid = false;
+            for (int i = 0; i < hits.Count; i++)
+            {
+                Obstacle o = hits[i];
+                switch (o.kind)
+                {
+                    case ObstacleKind.Coin:
+                        o.Collect();
+                        pickups++;
+                        SetCharge(charge + CoinCharge);
+                        GameEvents.RaiseCoinCollected(pickups * coinValue);
+                        squash = Mathf.Max(squash, 0.25f);
+                        break;
+                    case ObstacleKind.Ramp:
+                        if (grounded && rampCd <= 0f)
+                        {
+                            float t = Mathf.Clamp01((z - o.min.z) / Mathf.Max(0.01f, o.max.z - o.min.z));
+                            rampY = Mathf.Max(rampY, t * 0.8f);
+                            if (t >= 0.85f) { Launch(RampVel); rampCd = 0.4f; rampY = 0f; }
+                        }
+                        break;
+                    case ObstacleKind.Solid:
+                    case ObstacleKind.Low:
+                    case ObstacleKind.High:
+                        hitSolid = true;
+                        break;
+                }
+            }
+            if (grounded)
+            {
+                if (rampY > y) y = rampY;
+                else y = Mathf.MoveTowards(y, rampY, dt * 10f);
+            }
+
+            if (invuln > 0f) invuln -= dt;
+            if (hitSolid && invuln <= 0f)
+            {
+                if (shield) { shield = false; invuln = 1.2f; squash = 1f; }
+                else { DoCrash(); return; }
+            }
+
+            if (z >= lv.FinishZ)
+            {
+                finished = true;
+                if (turboTimer > 0f) { turboTimer = 0f; GameEvents.RaiseTurboActive(false); }
+                if (Finished != null) Finished();
+            }
+
+            float lat = dt > 0.0001f ? (x - prevX) / dt : 0f;
+            ApplyTransform(dt, lat, sliding);
+        }
+
+        void Launch(float v)
+        {
+            grounded = false;
+            vy = v;
+            slideTimer = 0f;
+            queuedSlide = false;
+            squash = -1f;
+        }
+
+        void Jump()
+        {
+            if (grounded) Launch(JumpVel);
+            else jumpBuf = 0.12f;
+        }
+
+        void Slide()
+        {
+            if (grounded)
+            {
+                if (slideTimer <= 0f) slideTimer = SlideTime;
+            }
+            else
+            {
+                if (vy > -16f) vy = -16f;
+                queuedSlide = true;
+            }
+        }
+
+        void DoCrash()
+        {
+            crashed = true;
+            crashT = 0f;
+            crashSpin = 900f;
+            slideTimer = 0f;
+            if (turboTimer > 0f) { turboTimer = 0f; GameEvents.RaiseTurboActive(false); }
+            if (vis != null) vis.SetDizzy(true, 0f);
+            if (Crashed != null) Crashed();
+        }
+
+        void CrashTick(float dt)
+        {
+            crashT += dt;
+            speed *= Mathf.Exp(-4f * dt);
+            z += speed * dt;
+            if (!grounded)
+            {
+                vy -= Gravity * dt; y += vy * dt;
+                if (y <= 0f) { y = 0f; vy = 0f; grounded = true; }
+            }
+            else if (crashT < 0.1f) { Launch(5f); }
+            crashSpin = Mathf.MoveTowards(crashSpin, 120f, dt * 700f);
+            if (vis != null)
+            {
+                vis.SetDizzy(true, crashT * 0.8f);
+                Quaternion q = vis.Root.localRotation * Quaternion.Euler(0f, crashSpin * dt, 0f);
+                vis.Root.localRotation = q;
+                vis.Root.localScale = Vector3.one;
+            }
+            transform.position = new Vector3(x, y, z);
+        }
+
+        void FinishTick(float dt)
+        {
+            crashT += dt;
+            speed = Mathf.MoveTowards(speed, 0f, dt * 16f);
+            z += speed * dt;
+            if (!grounded)
+            {
+                vy -= Gravity * dt; y += vy * dt;
+                if (y <= 0f) { y = 0f; vy = 0f; grounded = true; }
+            }
+            else if (speed < 3f && y <= 0f) { Launch(6f); }
+            if (vis != null)
+            {
+                float s = Mathf.Sin(crashT * 10f) * 0.15f;
+                vis.Root.localScale = new Vector3(1f - s * 0.5f, 1f + s, 1f - s * 0.5f);
+                vis.Root.localRotation = Quaternion.Euler(0f, Mathf.Sin(crashT * 4f) * 25f, 0f);
+            }
+            transform.position = new Vector3(x, y, z);
+        }
+
+        // ---------- visuals ----------
+        void ApplyTransform(float dt) { ApplyTransform(dt, 0f, false); }
+
+        void ApplyTransform(float dt, float lat, bool sliding)
+        {
+            transform.position = new Vector3(x, y, z);
+            if (vis == null) return;
+            float k = 1f - Mathf.Exp(-12f * dt);
+            rollSm = Mathf.Lerp(rollSm, -Mathf.Clamp(lat * 3f, -26f, 26f), k);
+            yawSm = Mathf.Lerp(yawSm, Mathf.Clamp(lat * 1.2f, -18f, 18f), k);
+            float pitchT = grounded ? 0f : -Mathf.Clamp(vy, -12f, 12f) * 1.3f;
+            if (sliding) pitchT = 14f;
+            pitchSm = Mathf.Lerp(pitchSm, pitchT, k);
+            vis.Root.localRotation = Quaternion.Euler(pitchSm, yawSm, rollSm);
+
+            slideBlend = Mathf.MoveTowards(slideBlend, sliding ? 1f : 0f, dt * 9f);
+            squash = Mathf.MoveTowards(squash, 0f, dt * 5f);
+            float sy = (1f - squash * 0.3f) * (1f - 0.45f * slideBlend);
+            float sxz = 1f + squash * 0.25f + 0.1f * slideBlend;
+            float sz = sxz * (turboTimer > 0f ? 1.12f : 1f);
+            vis.Root.localScale = new Vector3(sxz, sy, sz);
+
+            bool flash = (shield || invuln > 0f);
+            vis.SetShield(flash);
+            if (flash && invuln > 0f) vis.SetBodyVisible(((int)(Time.time * 14f) & 1) == 0);
+            else vis.SetBodyVisible(true);
+        }
+
+        // ---------- input ----------
+        void ReadInput(float dt)
+        {
+            float sens = 0.5f;
+            ISaveService sv = Services.Save;
+            if (sv != null && sv.Data != null) sens = sv.Data.controlSensitivity;
+            float mult = 0.6f + sens * 0.8f;
+            float mpp = (lv.roadWidth * 1.1f / Mathf.Max(1f, Screen.width)) * mult;
+
+            Vector2 pos = Vector2.zero;
+            bool began = false, held = false;
+            if (Input.touchCount > 0)
+            {
+                Touch t = Input.GetTouch(0);
+                pos = t.position;
+                began = t.phase == TouchPhase.Began;
+                held = t.phase != TouchPhase.Ended && t.phase != TouchPhase.Canceled;
+            }
+            else if (Input.GetMouseButton(0) || Input.GetMouseButtonDown(0))
+            {
+                pos = Input.mousePosition;
+                began = Input.GetMouseButtonDown(0);
+                held = true;
+            }
+
+            if (began || (held && !havePointer))
+            {
+                havePointer = true;
+                lastPos = pos; anchorY = pos.y; anchorT = 0f;
+            }
+            else if (held && havePointer)
+            {
+                targetX += (pos.x - lastPos.x) * mpp;
+                lastPos = pos;
+                anchorT += dt;
+                float thr = Mathf.Max(35f, Screen.height * 0.035f);
+                float dy = pos.y - anchorY;
+                if (dy > thr) { Jump(); anchorY = pos.y; anchorT = 0f; }
+                else if (dy < -thr) { Slide(); anchorY = pos.y; anchorT = 0f; }
+                else if (anchorT > 0.3f) { anchorY = pos.y; anchorT = 0f; }
+            }
+            else if (!held) havePointer = false;
+
+            // keyboard fallback (editor / desktop)
+            float kx = 0f;
+            if (Input.GetKey(KeyCode.LeftArrow) || Input.GetKey(KeyCode.A)) kx -= 1f;
+            if (Input.GetKey(KeyCode.RightArrow) || Input.GetKey(KeyCode.D)) kx += 1f;
+            targetX += kx * 9f * dt;
+            if (Input.GetKeyDown(KeyCode.UpArrow) || Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.W)) Jump();
+            if (Input.GetKeyDown(KeyCode.DownArrow) || Input.GetKeyDown(KeyCode.S)) Slide();
+            if (Input.GetKeyDown(KeyCode.T)) ActivateTurbo();
+        }
+    }
+}

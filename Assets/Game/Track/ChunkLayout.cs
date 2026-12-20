@@ -1,0 +1,216 @@
+using System.Collections.Generic;
+using UnityEngine;
+using WhiskerSlope.Gameplay;
+
+namespace WhiskerSlope.Track
+{
+    public struct Placement
+    {
+        public string kind;
+        public float x, y, z, yaw, sx, sz;
+        public bool decor;
+    }
+
+    /// Pure, deterministic description of what lives in each 24 m chunk (no GameObjects).
+    public static class ChunkLayout
+    {
+        public const float ChunkLen = 24f;
+        static readonly List<Placement> countBuf = new List<Placement>(64);
+        static readonly string[] lowKinds = { "bin", "hydrant", "bench" };
+
+        static void Add(List<Placement> l, string kind, float x, float z, float y, float sx, float sz, float yaw, bool decor)
+        {
+            Placement p;
+            p.kind = kind; p.x = x; p.y = y; p.z = z; p.yaw = yaw; p.sx = sx; p.sz = sz; p.decor = decor;
+            l.Add(p);
+        }
+        static void Obj(List<Placement> l, string kind, float x, float z)
+        {
+            Add(l, kind, x, z, 0f, 1f, 1f, 0f, false);
+        }
+        static void Coin(List<Placement> l, float x, float z, float y)
+        {
+            Add(l, "coin", x, z, y, 1f, 1f, 0f, false);
+        }
+        static float R(System.Random r, float a, float b) { return a + (float)r.NextDouble() * (b - a); }
+
+        public static int CountCoins(LevelData lv)
+        {
+            int n = 0;
+            for (int c = 0; c < lv.chunks.Length; c++)
+            {
+                countBuf.Clear();
+                BuildObstacles(lv, c, countBuf);
+                for (int k = 0; k < countBuf.Count; k++) if (countBuf[k].kind == "coin") n++;
+            }
+            return n;
+        }
+
+        public static void BuildObstacles(LevelData lv, int idx, List<Placement> l)
+        {
+            if (lv == null || lv.chunks == null || idx < 0 || idx >= lv.chunks.Length) return;
+            ChunkPattern pat = lv.chunks[idx];
+            System.Random rng = new System.Random(lv.seed * 100003 + idx * 7919 + 11);
+            float W = lv.roadWidth;
+            float hw = W * 0.5f - 0.8f;
+            int d = lv.difficulty;
+
+            switch (pat)
+            {
+                case ChunkPattern.BoxesScattered:
+                {
+                    int n = 2 + d;
+                    float step = 17f / n;
+                    for (int k = 0; k < n; k++)
+                    {
+                        float z = 4f + k * step + R(rng, 0f, step * 0.4f);
+                        float x = R(rng, -hw, hw);
+                        string kind = "box";
+                        if (lv.index >= 1 && rng.NextDouble() < 0.3) kind = lowKinds[rng.Next(lowKinds.Length)];
+                        Obj(l, kind, x, z);
+                        if (k % 2 == 0)
+                        {
+                            float cx = Mathf.Clamp(-Mathf.Sign(x) * R(rng, 1.5f, hw), -hw, hw);
+                            Coin(l, cx, z, 1f);
+                        }
+                    }
+                    break;
+                }
+                case ChunkPattern.CarsParked:
+                {
+                    float side = rng.NextDouble() < 0.5 ? -1f : 1f;
+                    for (int k = 0; k < 3; k++)
+                    {
+                        float x = side * R(rng, hw * 0.35f, hw - 0.9f);
+                        Obj(l, "car", x, 5f + k * 7f);
+                        side = -side;
+                    }
+                    Coin(l, 0f, 8.5f, 1f);
+                    Coin(l, 0f, 15.5f, 1f);
+                    break;
+                }
+                case ChunkPattern.RampWithCoins:
+                {
+                    float rx = R(rng, -hw * 0.5f, hw * 0.5f);
+                    Obj(l, "ramp", rx, 6f);
+                    float v = lv.baseSpeed * 1.07f;
+                    float launchZ = 7.4f;
+                    for (float zz = 9f; zz < 23f; zz += 2f)
+                    {
+                        float t = (zz - launchZ) / v;
+                        float yy = 0.8f + PlayerController.RampVel * t - 0.5f * PlayerController.Gravity * t * t;
+                        if (yy > 0.8f) Coin(l, rx, zz, yy + 0.5f);
+                    }
+                    break;
+                }
+                case ChunkPattern.LowBridge:
+                {
+                    int n = d >= 2 ? 2 : 1;
+                    for (int k = 0; k < n; k++)
+                    {
+                        float bz = 12f + k * 8f;
+                        float x = R(rng, -hw + 1.8f, hw - 1.8f);
+                        Obj(l, "bridge", x, bz);
+                        Coin(l, x, bz - 1.5f, 0.55f);
+                        Coin(l, x, bz, 0.55f);
+                        Coin(l, x, bz + 1.5f, 0.55f);
+                    }
+                    break;
+                }
+                case ChunkPattern.JumpBarrier:
+                {
+                    int n = d >= 2 ? 2 : 1;
+                    for (int k = 0; k < n; k++)
+                    {
+                        float bz = 12f + k * 7f;
+                        Add(l, "barrier", 0f, bz, 0f, W / 2.4f, 1f, 0f, false);
+                        Coin(l, 0f, bz - 1.5f, 1.3f);
+                        Coin(l, 0f, bz, 1.8f);
+                        Coin(l, 0f, bz + 1.5f, 1.3f);
+                    }
+                    break;
+                }
+                case ChunkPattern.Zigzag:
+                {
+                    int n = d >= 2 ? 4 : 3;
+                    float sp = d >= 2 ? 6f : 8f;
+                    float z0 = d >= 2 ? 3.5f : 4f;
+                    float side = rng.NextDouble() < 0.5 ? -1f : 1f;
+                    for (int k = 0; k < n; k++)
+                    {
+                        float width = 0.55f * W;
+                        float wcx = side * (W * 0.5f - width * 0.5f);
+                        float z = z0 + k * sp;
+                        Add(l, "wall", wcx, z, 0f, width, 1.2f, 0f, false);
+                        Coin(l, -side * W * 0.275f, z, 1f);
+                        side = -side;
+                    }
+                    break;
+                }
+                case ChunkPattern.CoinLine:
+                {
+                    float cx = R(rng, -hw * 0.6f, hw * 0.6f);
+                    float amp = R(rng, 0.5f, 2f);
+                    for (int k = 0; k < 9; k++)
+                    {
+                        float x = Mathf.Clamp(cx + amp * Mathf.Sin(k * 0.7f), -hw, hw);
+                        Coin(l, x, 2.5f + k * 2.4f, 1f);
+                    }
+                    break;
+                }
+                case ChunkPattern.CoinArc:
+                {
+                    float x = R(rng, -hw * 0.5f, hw * 0.5f);
+                    Coin(l, x, 3f, 1f);
+                    float stepZ = Mathf.Max(1.6f, lv.baseSpeed * 0.115f);
+                    for (int k = 0; k <= 6; k++)
+                    {
+                        float y = 1f + 1.5f * Mathf.Sin(Mathf.PI * k / 6f);
+                        Coin(l, x, 6f + k * stepZ, y);
+                    }
+                    break;
+                }
+                case ChunkPattern.NarrowPassage:
+                {
+                    float gap = d >= 2 ? 3f : 3.4f;
+                    float gx = R(rng, -hw * 0.4f, hw * 0.4f);
+                    float leftEdge = -W * 0.5f;
+                    float rightEdge = W * 0.5f;
+                    float wl = (gx - gap * 0.5f) - leftEdge;
+                    float wr = rightEdge - (gx + gap * 0.5f);
+                    if (wl > 0.2f) Add(l, "wall", leftEdge + wl * 0.5f, 12f, 0f, wl, 16f, 0f, false);
+                    if (wr > 0.2f) Add(l, "wall", rightEdge - wr * 0.5f, 12f, 0f, wr, 16f, 0f, false);
+                    for (int k = 0; k < 7; k++) Coin(l, gx, 5f + k * 2.3f, 1f);
+                    break;
+                }
+                default:
+                    break;
+            }
+        }
+
+        static readonly string[] buildings = { "building_a", "building_b", "building_c" };
+        static readonly string[] sideProps = { "bench", "hydrant", "bin" };
+
+        public static void BuildDressing(LevelData lv, int idx, List<Placement> l)
+        {
+            System.Random rng = new System.Random(idx * 1013 + 5 + lv.seed * 17);
+            float rh = lv.roadWidth * 0.5f;
+            for (int s = -1; s <= 1; s += 2)
+            {
+                float side = s;
+                Add(l, "lamp", side * (rh + 0.8f), 6f, 0f, 1f, 1f, 0f, true);
+                Add(l, "lamp", side * (rh + 0.8f), 18f, 0f, 1f, 1f, 0f, true);
+                if (rng.NextDouble() < 0.7) Add(l, "tree", side * (rh + 3.0f), R(rng, 2f, 22f), 0f, 1f, 1f, 0f, true);
+                if (rng.NextDouble() < 0.4)
+                    Add(l, sideProps[rng.Next(sideProps.Length)], side * (rh + 2f), R(rng, 2f, 22f), 0f, 1f, 1f, -side * 90f, true);
+                for (int k = 0; k < 2; k++)
+                {
+                    string b = buildings[rng.Next(buildings.Length)];
+                    ArtInfo info = Art.Info(b);
+                    float x = side * (rh + 4f + info.half.z + 0.2f);
+                    Add(l, b, x, 6f + 12f * k, 0f, 1f, 1f, side < 0f ? 90f : -90f, true);
+                }
+            }
+        }
+    }
+}

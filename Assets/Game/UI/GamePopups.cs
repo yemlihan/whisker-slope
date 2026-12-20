@@ -1,0 +1,228 @@
+// Whisker Slope - Pause, Oops (crash) and Level Complete popups.
+using System;
+using System.Collections;
+using UnityEngine;
+using UnityEngine.UI;
+using WhiskerSlope.Core;
+
+namespace WhiskerSlope.UI
+{
+    public class PausePopup : PopupBase
+    {
+        protected override Vector2 CardSize { get { return new Vector2(860, 900); } }
+
+        protected override void Build(RectTransform card)
+        {
+            var title = UIB.Banner(card, "Title", "pause.title", 600, 130, UIC.Blue, 70);
+            UIB.At(title.rectTransform, 0.5f, 1f, 0, 60, 600, 130);
+
+            var resume = GlossyButton.Create(card, "Resume", BtnColor.Green, "pause.resume", 640, 180, 70, "play", DoResume, false);
+            UIB.At(resume.GetComponent<RectTransform>(), 0.5f, 1f, 0, -150, 640, 180);
+            var retry = GlossyButton.Create(card, "Retry", BtnColor.Orange, "pause.retry", 640, 160, 60, "retry", () => { var u = ui; Close(); u.RetryLevel(); }, false);
+            UIB.At(retry.GetComponent<RectTransform>(), 0.5f, 1f, 0, -360, 640, 160);
+            var home = GlossyButton.Create(card, "Home", BtnColor.Blue, "pause.home", 640, 160, 60, "home", () => { var u = ui; Close(); u.GoHome(); }, false);
+            UIB.At(home.GetComponent<RectTransform>(), 0.5f, 1f, 0, -550, 640, 160);
+        }
+
+        void DoResume()
+        {
+            Close();
+            if (Services.Flow != null) Services.Flow.Resume();
+        }
+
+        public override void OnBack() { DoResume(); }
+    }
+
+    public class OopsPopup : PopupBase
+    {
+        LevelResult r;
+        protected override Vector2 CardSize { get { return new Vector2(920, 1240); } }
+        public override void OnBack() { }
+
+        protected override void Build(RectTransform card)
+        {
+            if (Data is LevelResult) r = (LevelResult)Data;
+            var title = UIB.Banner(card, "Title", "oops.title", 640, 150, UIC.Red, 90);
+            UIB.At(title.rectTransform, 0.5f, 1f, 0, 70, 640, 150);
+
+            int pct = Mathf.RoundToInt(Mathf.Clamp01(r.progress) * 100f);
+            var pt = UIB.LText(card, "Pct", "oops.progress", 120, UIC.Orange, TextAnchor.MiddleCenter, true, pct);
+            UIB.At(pt.GetComponent<RectTransform>(), 0.5f, 1f, 0, -150, 600, 150);
+            var bar = ProgressBar.Create(card, "Bar", 640, 50, UIC.Orange);
+            UIB.At(bar.GetComponent<RectTransform>(), 0.5f, 1f, 0, -330, 640, 50);
+            bar.Value = r.progress;
+
+            float y = -430f;
+            var again = GlossyButton.Create(card, "Again", BtnColor.Green, "oops.try_again", 700, 200, 80, "retry", () => { var u = ui; Close(); u.RetryLevel(); }, false);
+            UIB.At(again.GetComponent<RectTransform>(), 0.5f, 1f, 0, y, 700, 200);
+            again.Pulse = true;
+            y -= 240f;
+
+            bool canContinue = Services.Flow != null && Services.Flow.CanContinueThisRun && Services.Ads != null;
+            if (canContinue)
+            {
+                var cont = GlossyButton.Create(card, "Continue", BtnColor.Blue, "oops.continue_ad", 700, 150, 52, "ad", DoContinue, false);
+                UIB.At(cont.GetComponent<RectTransform>(), 0.5f, 1f, 0, y, 700, 150);
+                y -= 180f;
+            }
+
+            bool help = ServicesExt.Progress != null && ServicesExt.Progress.ShouldOfferHelp(r.levelIndex) && Services.Ads != null;
+            if (help)
+            {
+                var hp = UIB.Img(card, "Help", UISprites.Rounded(null, new Color(1f, 0.93f, 0.7f, 1f), new Color(1f, 0.85f, 0.5f, 1f), UIC.Navy), Color.white, false);
+                UIB.At(hp.rectTransform, 0.5f, 1f, 0, y, 760, 230);
+                var ht = UIB.LText(hp.transform, "Txt", "oops.help_title", 40, UIC.Navy, TextAnchor.MiddleCenter, false);
+                UIB.At(ht.GetComponent<RectTransform>(), 0.5f, 1f, 0, -12, 700, 70);
+                var hb = GlossyButton.Create(hp.transform, "Shield", BtnColor.Purple, "oops.help_shield", 600, 110, 44, "ad", DoShield, false);
+                UIB.At(hb.GetComponent<RectTransform>(), 0.5f, 0f, 0, 18, 600, 110);
+            }
+
+            var home = GlossyButton.Create(card, "Home", BtnColor.Gray, null, 110, 110, 40, "home", () => { var u = ui; Close(); u.GoHome(); }, false);
+            UIB.At(home.GetComponent<RectTransform>(), 0f, 0f, 24, 24, 110, 110);
+        }
+
+        void DoContinue()
+        {
+            var u = ui;
+            Services.Ads.ShowRewarded("continue", ok =>
+            {
+                if (!ok) return;
+                u.CloseAllPopups();
+                if (Services.Flow != null) Services.Flow.ContinueAfterRewardedAd();
+            });
+        }
+
+        void DoShield()
+        {
+            var u = ui;
+            Services.Ads.ShowRewarded("free_shield", ok =>
+            {
+                if (!ok) return;
+                WhiskerSlope.Gameplay.GameFlow.StartWithShield = true;
+                u.RetryLevel();
+            });
+        }
+    }
+
+    public class CompletePopup : PopupBase
+    {
+        LevelResult r;
+        bool applied;
+        int reward;
+        LocText rewardText;
+        GlossyButton doubleBtn;
+        Image[] stars = new Image[3];
+
+        protected override Vector2 CardSize { get { return new Vector2(940, 1340); } }
+
+        protected override void Build(RectTransform card)
+        {
+            if (Data is LevelResult) r = (LevelResult)Data;
+            reward = r.baseReward;
+            var title = UIB.Banner(card, "Title", "complete.title", 780, 150, UIC.Green, 76);
+            UIB.At(title.rectTransform, 0.5f, 1f, 0, 70, 780, 150);
+
+            for (int i = 0; i < 3; i++)
+            {
+                float sz = (i == 1) ? 270f : 220f;
+                var st = UIB.Img(card, "Star" + i, UISprites.Star(i < r.stars), Color.white, false);
+                UIB.At(st.rectTransform, 0.5f, 1f, (i - 1) * 260f, (i == 1) ? -110f : -150f, sz, sz);
+                st.rectTransform.pivot = new Vector2(0.5f, 1f);
+                st.rectTransform.localScale = Vector3.zero;
+                stars[i] = st;
+            }
+
+            var row = UIB.Rect("RewardRow", card);
+            UIB.At(row, 0.5f, 1f, 0, -450, 600, 120);
+            var coin = UIIcons.Make("coin", row, 110);
+            UIB.At(coin, 0f, 0.5f, 60, 0, 110, 110);
+            rewardText = UIB.LText(row, "Reward", "complete.reward", 90, UIC.Gold, TextAnchor.MiddleLeft, true, reward);
+            UIB.At(rewardText.GetComponent<RectTransform>(), 0f, 0.5f, 190, 0, 400, 120);
+
+            var next = GlossyButton.Create(card, "Next", BtnColor.Green, "complete.next", 720, 200, 84, "play", DoNext, false);
+            UIB.At(next.GetComponent<RectTransform>(), 0.5f, 1f, 0, -640, 720, 200);
+            next.Pulse = true;
+
+            doubleBtn = GlossyButton.Create(card, "Double", BtnColor.Purple, "complete.double", 720, 160, 56, "ad", DoDouble, false);
+            UIB.At(doubleBtn.GetComponent<RectTransform>(), 0.5f, 1f, 0, -880, 720, 160);
+            if (Services.Ads == null || ServicesExt.Progress == null) doubleBtn.gameObject.SetActive(false);
+
+            var home = GlossyButton.Create(card, "Home", BtnColor.Blue, null, 120, 120, 40, "home", DoHome, false);
+            UIB.At(home.GetComponent<RectTransform>(), 0.5f, 0f, 0, 40, 120, 120);
+
+            StartCoroutine(AnimStars());
+        }
+
+        IEnumerator AnimStars()
+        {
+            for (int i = 0; i < 3; i++)
+            {
+                if (stars[i] == null) yield break;
+                yield return new WaitForSecondsRealtime(0.3f);
+                if (stars[i] == null) yield break;
+                bool earned = i < r.stars;
+                float t = 0f;
+                while (t < 1f)
+                {
+                    if (stars[i] == null) yield break;
+                    t += Time.unscaledDeltaTime / 0.3f;
+                    float k = Mathf.Clamp01(t);
+                    float s = earned ? Mathf.Sin(k * Mathf.PI * 0.5f) * (1f + 0.25f * Mathf.Sin(k * Mathf.PI)) : k * 0.9f;
+                    stars[i].rectTransform.localScale = new Vector3(s, s, 1f);
+                    yield return null;
+                }
+            }
+        }
+
+        void Apply(bool doubled)
+        {
+            if (applied) return;
+            applied = true;
+            if (ServicesExt.Progress != null) ServicesExt.Progress.ApplyResult(r, doubled);
+        }
+
+        void DoDouble()
+        {
+            if (applied || Services.Ads == null) return;
+            doubleBtn.Interactable = false;
+            Services.Ads.ShowRewarded("double_coins", ok =>
+            {
+                if (this == null) return;
+                if (ok)
+                {
+                    Apply(true);
+                    reward = r.baseReward * 2;
+                    rewardText.SetKey("complete.reward", reward);
+                    doubleBtn.gameObject.SetActive(false);
+                }
+                else if (!applied) doubleBtn.Interactable = true;
+            });
+        }
+
+        void DoHome()
+        {
+            Apply(false);
+            var u = ui;
+            Close();
+            u.GoHome();
+        }
+
+        public override void OnBack() { DoHome(); }
+
+        void DoNext()
+        {
+            Apply(false);
+            var u = ui;
+            int next = r.levelIndex + 1;
+            bool last = next >= UIData.LevelCount;
+            Close();
+            Action go = () =>
+            {
+                if (last) { u.GoHome(); u.Show<MapScreen>(); }
+                else u.BeginLevel(next);
+            };
+            if (Services.Ads != null) Services.Ads.MaybeShowInterstitial("level_end", go);
+            else go();
+        }
+    }
+}

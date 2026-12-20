@@ -1,0 +1,13 @@
+# Gameplay / Track (Agent A) - quick notes
+- Swap art: menu "Whisker Slope/Create ArtRegistry" -> Assets/Game/Resources/ArtRegistry.asset (also creates WS_BaseMaterial so the shader survives build stripping).
+- Fill any slot (cat, trays by id, costumes by id, props by kind: box car ramp lamp tree bin hydrant bench finish building_a/b/c coin bridge barrier wall). Empty slot = placeholder primitive.
+- Prefab rules: origin at ground center, +Z = forward/facing the road. Coin origin = coin center. Buildings: ~11 m along the street (X), ~8 m deep (Z), front face on local +Z.
+- Collision boxes do NOT come from prefabs; they live in `Art.Info(kind)` (Gameplay/Art.cs). Keep prefab sizes close to those or edit that table.
+- `barrier` and `wall` are stretched by placement scale (x/z) - use simple boxy meshes for them.
+- Player tuning: consts at top of PlayerController (Gravity, JumpVel, RampVel, SlideTime, TurboTime, TurboMult, StandHeight, SlideHeight, SpeedRamp).
+- Level tuning: LevelCatalog.Build (speed 14->24, road 11->8.5 m, length 450+40*i, hard levels 9/14/19, allowed patterns per level).
+- Chunk contents: Track/ChunkLayout.cs (one case per ChunkPattern; deterministic by level seed, coin totals computed from it).
+- Streaming: TrackGenerator.AheadM (150) / BehindM (45); chunk length 24 m.
+- Camera/FOV/intro timings: GameFlow.LateUpdate / IntroTick. Sky/fog/light: Track/WorldDressing.cs.
+- Coins: result.coinsCollected = pickups * Services.Config.CoinsPerPickup; stars use pickup counts vs LevelData.totalCoins.
+- Keyboard fallback in editor: arrows/AD steer, Space/W jump, S slide, T turbo.

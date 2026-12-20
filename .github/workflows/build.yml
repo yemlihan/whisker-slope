@@ -1,0 +1,87 @@
+name: Build (Unity)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Required secrets: UNITY_LICENSE (or UNITY_SERIAL), UNITY_EMAIL, UNITY_PASSWORD
+# Android signing (optional for debug-signed test builds, REQUIRED for Play): ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASS, ANDROID_KEYALIAS_NAME, ANDROID_KEYALIAS_PASS
+# Repository variables (Settings > Secrets and variables > Actions > Variables): UNITY_VERSION (e.g. 6000.0.58f2), APP_IDENTIFIER (e.g. com.yourstudio.whiskerslope)
+
+env:
+  UNITY_VERSION: ${{ vars.UNITY_VERSION || '6000.0.58f2' }}
+  WS_BUNDLE_ID: ${{ vars.APP_IDENTIFIER || 'com.yourstudio.whiskerslope' }}
+
+jobs:
+  android:
+    name: Android AAB
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - uses: actions/cache@v4
+        with:
+          path: Library
+          key: Library-Android-${{ hashFiles('Assets/**', 'Packages/**', 'ProjectSettings/**') }}
+          restore-keys: |
+            Library-Android-
+            Library-
+      - uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+        with:
+          unityVersion: ${{ env.UNITY_VERSION }}
+          targetPlatform: Android
+          buildMethod: WhiskerSlope.EditorTools.BuildScript.BuildAndroidAab
+          androidExportType: androidAppBundle
+          androidKeystoreName: whiskerslope.keystore
+          androidKeystoreBase64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          androidKeystorePass: ${{ secrets.ANDROID_KEYSTORE_PASS }}
+          androidKeyaliasName: ${{ secrets.ANDROID_KEYALIAS_NAME }}
+          androidKeyaliasPass: ${{ secrets.ANDROID_KEYALIAS_PASS }}
+          customParameters: -buildNumber ${{ github.run_number }}
+          versioning: None
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-aab
+          path: build/Android
+          if-no-files-found: error
+
+  ios:
+    name: iOS Xcode project
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - uses: actions/cache@v4
+        with:
+          path: Library
+          key: Library-iOS-${{ hashFiles('Assets/**', 'Packages/**', 'ProjectSettings/**') }}
+          restore-keys: |
+            Library-iOS-
+            Library-
+      - uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+        with:
+          unityVersion: ${{ env.UNITY_VERSION }}
+          targetPlatform: iOS
+          buildMethod: WhiskerSlope.EditorTools.BuildScript.BuildIOSXcodeProject
+          customParameters: -buildNumber ${{ github.run_number }}
+          versioning: None
+      - name: Archive Xcode project
+        run: tar -czf ios-xcode-project.tar.gz -C build iOS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ios-xcode-project
+          path: ios-xcode-project.tar.gz
+          if-no-files-found: error

@@ -1,0 +1,144 @@
+{
+ "entries": [
+  {
+   "k": "splash.title",
+   "v": "WHISKER\nSLOPE"
+  },
+  {
+   "k": "splash.tagline",
+   "v": "Kay. Kaç. Mırla!"
+  },
+  {
+   "k": "home.play",
+   "v": "OYNA"
+  },
+  {
+   "k": "home.level",
+   "v": "BÖLÜM {0}"
+  },
+  {
+   "k": "home.shop",
+   "v": "MAĞAZA"
+  },
+  {
+   "k": "home.garage",
+   "v": "GARAJ"
+  },
+  {
+   "k": "home.daily",
+   "v": "GÜNLÜK"
+  },
+  {
+   "k": "home.settings",
+   "v": "AYARLAR"
+  },
+  {
+   "k": "map.world",
+   "v": "DÜNYA 1"
+  },
+  {
+   "k": "map.city",
+   "v": "ŞEHİR"
+  },
+  {
+   "k": "map.go",
+   "v": "BAŞLA!"
+  },
+  {
+   "k": "hud.turbo",
+   "v": "TURBO"
+  },
+  {
+   "k": "hud.kmh",
+   "v": "{0} km/sa"
+  },
+  {
+   "k": "pause.title",
+   "v": "DURAKLATILDI"
+  },
+  {
+   "k": "pause.resume",
+   "v": "DEVAM ET"
+  },
+  {
+   "k": "pause.retry",
+   "v": "TEKRAR DENE"
+  },
+  {
+   "k": "pause.home",
+   "v": "ANA SAYFA"
+  },
+  {
+   "k": "oops.title",
+   "v": "EYVAH!"
+  },
+  {
+   "k": "oops.try_again",
+   "v": "TEKRAR DENE"
+  },
+  {
+   "k": "oops.continue_ad",
+   "v": "DEVAM ET (REKLAM İZLE)"
+  },
+  {
+   "k": "oops.progress",
+   "v": "%{0}"
+  },
+  {
+   "k": "oops.help_title",
+   "v": "Yardım lazım mı? Bedava kalkan al!"
+  },
+  {
+   "k": "oops.help_shield",
+   "v": "BEDAVA KALKAN (REKLAM)"
+  },
+  {
+   "k": "complete.title",
+   "v": "BÖLÜM TAMAMLANDI!"
+  },
+  {
+   "k": "complete.next",
+   "v": "SONRAKİ"
+  },
+  {
+   "k": "complete.double",
+   "v": "x2 ALTIN"
+  },
+  {
+   "k": "complete.reward",
+   "v": "+{0}"
+  },
+  {
+   "k": "intro.skip",
+   "v": "GEÇ"
+  },
+  {
+   "k": "consent.title",
+   "v": "Başlamadan önce"
+  },
+  {
+   "k": "consent.body",
+   "v": "Verilerini sana uygun reklamlar göstermek ve oyunu geliştirmek için kullanıyoruz. Tercihlerini istediğin zaman cihaz ayarlarından değiştirebilirsin."
+  },
+  {
+   "k": "consent.accept",
+   "v": "DEVAM"
+  },
+  {
+   "k": "tutorial.swipe_sides",
+   "v": "Yön vermek için sağa veya sola kaydır!"
+  },
+  {
+   "k": "tutorial.swipe_up",
+   "v": "Zıplamak için yukarı kaydır!"
+  },
+  {
+   "k": "tutorial.swipe_down",
+   "v": "Eğilmek için aşağı kaydır!"
+  },
+  {
+   "k": "tutorial.turbo",
+   "v": "Barı doldur, sonra TURBO'ya dokun!"
+  }
+ ]
+}

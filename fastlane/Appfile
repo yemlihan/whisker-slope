@@ -1,0 +1,4 @@
+# Whisker Slope - fastlane Appfile (no secrets here; values come from env / GitHub secrets+variables)
+app_identifier(ENV["APP_IDENTIFIER"] || "com.yourstudio.whiskerslope")   # iOS bundle id (placeholder)
+package_name(ENV["APP_IDENTIFIER"] || "com.yourstudio.whiskerslope")     # Android package name (placeholder)
+team_id(ENV["APPLE_TEAM_ID"]) if ENV["APPLE_TEAM_ID"]

@@ -1,0 +1,48 @@
+name: iOS TestFlight
+
+# Takes the Xcode project artifact from a finished "Build (Unity)" run, signs it and uploads to TestFlight.
+# Required secrets: ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_CONTENT (contents of the .p8 key),
+#                   APPLE_TEAM_ID, MATCH_PASSWORD, MATCH_GIT_URL, MATCH_GIT_BASIC_AUTHORIZATION (base64 "user:token")
+# Required variable: APP_IDENTIFIER
+# (If you do not use fastlane match, see README: replace the match step with manual signing.)
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Run ID of the 'Build (Unity)' workflow run that produced the ios-xcode-project artifact"
+        required: true
+
+jobs:
+  testflight:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: ios-xcode-project
+          path: artifact
+          run-id: ${{ github.event.inputs.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Unpack Xcode project
+        run: |
+          mkdir -p build
+          tar -xzf artifact/ios-xcode-project.tar.gz -C build
+          ls build/iOS
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.2"
+          bundler-cache: true
+      - name: Fastlane beta
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_CONTENT: ${{ secrets.ASC_KEY_CONTENT }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          MATCH_PASSWORD: ${{ secrets.MATCH_PASSWORD }}
+          MATCH_GIT_URL: ${{ secrets.MATCH_GIT_URL }}
+          MATCH_GIT_BASIC_AUTHORIZATION: ${{ secrets.MATCH_GIT_BASIC_AUTHORIZATION }}
+          APP_IDENTIFIER: ${{ vars.APP_IDENTIFIER || 'com.yourstudio.whiskerslope' }}
+          XCODE_PROJECT_DIR: build/iOS
+          BUILD_NUMBER: ${{ github.run_number }}
+        run: bundle exec fastlane ios beta

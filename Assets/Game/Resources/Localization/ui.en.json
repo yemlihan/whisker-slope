@@ -1,0 +1,144 @@
+{
+ "entries": [
+  {
+   "k": "splash.title",
+   "v": "WHISKER\nSLOPE"
+  },
+  {
+   "k": "splash.tagline",
+   "v": "Slide. Dodge. Purr!"
+  },
+  {
+   "k": "home.play",
+   "v": "PLAY"
+  },
+  {
+   "k": "home.level",
+   "v": "LEVEL {0}"
+  },
+  {
+   "k": "home.shop",
+   "v": "SHOP"
+  },
+  {
+   "k": "home.garage",
+   "v": "GARAGE"
+  },
+  {
+   "k": "home.daily",
+   "v": "DAILY"
+  },
+  {
+   "k": "home.settings",
+   "v": "SETTINGS"
+  },
+  {
+   "k": "map.world",
+   "v": "WORLD 1"
+  },
+  {
+   "k": "map.city",
+   "v": "CITY"
+  },
+  {
+   "k": "map.go",
+   "v": "GO!"
+  },
+  {
+   "k": "hud.turbo",
+   "v": "TURBO"
+  },
+  {
+   "k": "hud.kmh",
+   "v": "{0} km/h"
+  },
+  {
+   "k": "pause.title",
+   "v": "PAUSED"
+  },
+  {
+   "k": "pause.resume",
+   "v": "RESUME"
+  },
+  {
+   "k": "pause.retry",
+   "v": "RETRY"
+  },
+  {
+   "k": "pause.home",
+   "v": "HOME"
+  },
+  {
+   "k": "oops.title",
+   "v": "OOPS!"
+  },
+  {
+   "k": "oops.try_again",
+   "v": "TRY AGAIN"
+  },
+  {
+   "k": "oops.continue_ad",
+   "v": "CONTINUE (WATCH AD)"
+  },
+  {
+   "k": "oops.progress",
+   "v": "{0}%"
+  },
+  {
+   "k": "oops.help_title",
+   "v": "Need a hand? Get a free shield!"
+  },
+  {
+   "k": "oops.help_shield",
+   "v": "FREE SHIELD (AD)"
+  },
+  {
+   "k": "complete.title",
+   "v": "LEVEL COMPLETE!"
+  },
+  {
+   "k": "complete.next",
+   "v": "NEXT"
+  },
+  {
+   "k": "complete.double",
+   "v": "x2 COINS"
+  },
+  {
+   "k": "complete.reward",
+   "v": "+{0}"
+  },
+  {
+   "k": "intro.skip",
+   "v": "SKIP"
+  },
+  {
+   "k": "consent.title",
+   "v": "Before we start"
+  },
+  {
+   "k": "consent.body",
+   "v": "We use your data to show ads that fit you and to improve the game. You can change your choices at any time in your device settings."
+  },
+  {
+   "k": "consent.accept",
+   "v": "CONTINUE"
+  },
+  {
+   "k": "tutorial.swipe_sides",
+   "v": "Swipe left or right to steer!"
+  },
+  {
+   "k": "tutorial.swipe_up",
+   "v": "Swipe up to jump!"
+  },
+  {
+   "k": "tutorial.swipe_down",
+   "v": "Swipe down to duck!"
+  },
+  {
+   "k": "tutorial.turbo",
+   "v": "Fill the bar, then tap TURBO!"
+  }
+ ]
+}

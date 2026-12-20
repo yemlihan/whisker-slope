@@ -1,0 +1,96 @@
+{
+ "entries": [
+  {
+   "k": "game.level_name.0",
+   "v": "First Flurry"
+  },
+  {
+   "k": "game.level_name.1",
+   "v": "Snowy Steps"
+  },
+  {
+   "k": "game.level_name.2",
+   "v": "Duck and Dash"
+  },
+  {
+   "k": "game.level_name.3",
+   "v": "Ramp Up"
+  },
+  {
+   "k": "game.level_name.4",
+   "v": "Coin Cascade"
+  },
+  {
+   "k": "game.level_name.5",
+   "v": "Boot Camp"
+  },
+  {
+   "k": "game.level_name.6",
+   "v": "Parking Panic"
+  },
+  {
+   "k": "game.level_name.7",
+   "v": "Frosty Zigzag"
+  },
+  {
+   "k": "game.level_name.8",
+   "v": "Tight Squeeze"
+  },
+  {
+   "k": "game.level_name.9",
+   "v": "Boss Street"
+  },
+  {
+   "k": "game.level_name.10",
+   "v": "Sunset Slide"
+  },
+  {
+   "k": "game.level_name.11",
+   "v": "Icy Avenue"
+  },
+  {
+   "k": "game.level_name.12",
+   "v": "Lamp Lane"
+  },
+  {
+   "k": "game.level_name.13",
+   "v": "Cold Cuts"
+  },
+  {
+   "k": "game.level_name.14",
+   "v": "Skid Row"
+  },
+  {
+   "k": "game.level_name.15",
+   "v": "Powder Plaza"
+  },
+  {
+   "k": "game.level_name.16",
+   "v": "Whisker Rush"
+  },
+  {
+   "k": "game.level_name.17",
+   "v": "Snowdrift Drive"
+  },
+  {
+   "k": "game.level_name.18",
+   "v": "Midnight Milk Run"
+  },
+  {
+   "k": "game.level_name.19",
+   "v": "Grand Finale"
+  },
+  {
+   "k": "game.shield",
+   "v": "Shield!"
+  },
+  {
+   "k": "game.dizzy",
+   "v": "Dizzy kitty!"
+  },
+  {
+   "k": "game.turbo_ready",
+   "v": "TURBO READY"
+  }
+ ]
+}

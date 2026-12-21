@@ -5,7 +5,7 @@ on:
     branches: [main]
   workflow_dispatch:
 
-# Required secrets: UNITY_LICENSE (or UNITY_SERIAL), UNITY_EMAIL, UNITY_PASSWORD
+# Required secrets (Unity Personal, online activation): UNITY_EMAIL, UNITY_PASSWORD. Manual .ulf activation no longer works for Personal.
 # Android signing (optional for debug-signed test builds, REQUIRED for Play): ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASS, ANDROID_KEYALIAS_NAME, ANDROID_KEYALIAS_PASS
 # Repository variables (Settings > Secrets and variables > Actions > Variables): UNITY_VERSION (e.g. 6000.0.58f2), APP_IDENTIFIER (e.g. com.yourstudio.whiskerslope)
 
@@ -30,10 +30,8 @@ jobs:
             Library-
       - uses: game-ci/unity-builder@v4
         env:
-          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
           UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
           UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
-          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
         with:
           unityVersion: ${{ env.UNITY_VERSION }}
           targetPlatform: Android
@@ -68,10 +66,8 @@ jobs:
             Library-
       - uses: game-ci/unity-builder@v4
         env:
-          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
           UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
           UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
-          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
         with:
           unityVersion: ${{ env.UNITY_VERSION }}
           targetPlatform: iOS

@@ -152,6 +152,7 @@ namespace WhiskerSlope.UI
         {
             var im = Img(parent, "Bg", UISprites.Gradient(top, bottom), new Color(1, 1, 1, alpha), true);
             Stretch(im.rectTransform);
+            im.rectTransform.SetAsFirstSibling();   // draw behind the Safe layer content
             return im;
         }
     }

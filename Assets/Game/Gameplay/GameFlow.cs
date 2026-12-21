@@ -380,12 +380,12 @@ namespace WhiskerSlope.Gameplay
 
         static Vector3 BehindPos(Vector3 pp, float cx)
         {
-            return new Vector3(cx, 3.8f + pp.y * 0.4f, pp.z - 7.2f);
+            return new Vector3(cx, 3.0f + pp.y * 0.4f, pp.z - 5.6f);
         }
 
         static Vector3 BehindLook(Vector3 pp, float unused)
         {
-            return new Vector3(pp.x * 0.75f, 1f + pp.y * 0.3f, pp.z + 9f);
+            return new Vector3(pp.x * 0.75f, 1.2f + pp.y * 0.3f, pp.z + 8f);
         }
 
         void OnApplicationPause(bool paused)

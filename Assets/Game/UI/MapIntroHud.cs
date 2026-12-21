@@ -205,9 +205,9 @@ namespace WhiskerSlope.UI
 
             // turbo (right side, kept off the bottom corners)
             turboGlow = UIB.Img(Safe, "TurboGlow", UISprites.WhiteCircle(), new Color(1f, 0.85f, 0.2f, 0f), false);
-            UIB.At(turboGlow.rectTransform, 1f, 0.3f, -4, 0, 280, 280);
+            UIB.At(turboGlow.rectTransform, 1f, 0.22f, -4, 0, 240, 240);
             var ring = UIB.Img(Safe, "TurboRing", UISprites.Circle(null, UIC.Dark, UIC.Shade(UIC.Dark, 0.6f), UIC.Navy), Color.white, false);
-            UIB.At(ring.rectTransform, 1f, 0.3f, -30, 0, 230, 230);
+            UIB.At(ring.rectTransform, 1f, 0.22f, -24, 0, 190, 190);
             turboFill = UIB.Img(ring.transform, "Fill", UISprites.Circle(null, UIC.Lighten(UIC.Gold, 0.3f), UIC.Gold, UIC.Gold), Color.white, false);
             UIB.Stretch(turboFill.rectTransform);
             turboFill.rectTransform.offsetMin = new Vector2(10, 10);
@@ -217,9 +217,9 @@ namespace WhiskerSlope.UI
             turboFill.fillOrigin = (int)Image.Origin360.Top;
             turboFill.fillClockwise = true;
             turboFill.fillAmount = 0f;
-            var tb = GlossyButton.Create(ring.transform, "TurboBtn", BtnColor.Orange, "hud.turbo", 170, 170, 34, "bolt", OnTurbo, true);
+            var tb = GlossyButton.Create(ring.transform, "TurboBtn", BtnColor.Orange, "hud.turbo", 140, 140, 30, "bolt", OnTurbo, true);
             var trt = tb.GetComponent<RectTransform>();
-            UIB.At(trt, 0.5f, 0.5f, 0, 0, 170, 170);
+            UIB.At(trt, 0.5f, 0.5f, 0, 0, 140, 140);
             tb.SetSprite(UISprites.RoundButton(BtnColor.Orange));
             turboBtn = tb;
             UIB.MirrorIfRtl(ring.rectTransform);
@@ -227,8 +227,8 @@ namespace WhiskerSlope.UI
 
             // tutorial hint
             var hint = UIB.Img(Safe, "Hint", UISprites.Pill(null, new Color(0.1f, 0.2f, 0.38f, 0.92f), new Color(0.08f, 0.15f, 0.3f, 0.92f), UIC.Navy), Color.white, false);
-            UIB.At(hint.rectTransform, 0.5f, 0.64f, 0, 0, 900, 150);
-            hintText = UIB.LText(hint.transform, "Txt", "tutorial.swipe_sides", 50, Color.white, TextAnchor.MiddleCenter, true);
+            UIB.At(hint.rectTransform, 0.5f, 0.80f, 0, 0, 860, 110);
+            hintText = UIB.LText(hint.transform, "Txt", "tutorial.swipe_sides", 40, Color.white, TextAnchor.MiddleCenter, true);
             UIB.Stretch(hintText.GetComponent<RectTransform>());
             hintText.GetComponent<RectTransform>().offsetMin = new Vector2(30, 10);
             hintText.GetComponent<RectTransform>().offsetMax = new Vector2(-30, -10);

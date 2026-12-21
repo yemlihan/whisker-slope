@@ -53,7 +53,7 @@ namespace WhiskerSlope.UI
             bar.Value = r.progress;
 
             float y = -430f;
-            var again = GlossyButton.Create(card, "Again", BtnColor.Green, "oops.try_again", 700, 200, 80, "retry", () => { var u = ui; Close(); u.RetryLevel(); }, false);
+            var again = GlossyButton.Create(card, "Again", BtnColor.Green, "oops.try_again", 700, 190, 64, "retry", () => { var u = ui; Close(); u.RetryLevel(); }, false);
             UIB.At(again.GetComponent<RectTransform>(), 0.5f, 1f, 0, y, 700, 200);
             again.Pulse = true;
             y -= 240f;
@@ -61,7 +61,7 @@ namespace WhiskerSlope.UI
             bool canContinue = Services.Flow != null && Services.Flow.CanContinueThisRun && Services.Ads != null;
             if (canContinue)
             {
-                var cont = GlossyButton.Create(card, "Continue", BtnColor.Blue, "oops.continue_ad", 700, 150, 52, "ad", DoContinue, false);
+                var cont = GlossyButton.Create(card, "Continue", BtnColor.Blue, "oops.continue_ad", 700, 140, 42, "ad", DoContinue, false);
                 UIB.At(cont.GetComponent<RectTransform>(), 0.5f, 1f, 0, y, 700, 150);
                 y -= 180f;
             }

@@ -70,7 +70,7 @@ namespace WhiskerSlope.Gameplay
                     Box(t, white, V(0, 1.63f, 0), V(1.02f, 0.1f, 1.02f));
                     break;
                 case ArtKind.Coin:
-                    CylR(t, Rgb(255, 205, 40), V(0, 0, 0), V(0.8f, 0.07f, 0.8f), V(0, 0, 90f));
+                    CylR(t, Rgb(255, 205, 40), V(0, 0, 0), V(0.55f, 0.06f, 0.55f), V(0, 0, 90f));
                     break;
                 case ArtKind.BuildingA: BuildBuilding(t, Rgb(245, 150, 120), 10f); break;
                 case ArtKind.BuildingB: BuildBuilding(t, Rgb(90, 190, 190), 14f); break;

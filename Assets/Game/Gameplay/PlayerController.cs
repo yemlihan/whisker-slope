@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using WhiskerSlope.Core;
 using WhiskerSlope.Track;
 
@@ -23,6 +24,8 @@ namespace WhiskerSlope.Gameplay
         public const float AirChargePerSec = 0.12f;
         public const float CoinCharge = 0.05f;
         public const float SpeedRamp = 0.15f;      // +15% speed by the end of a level
+        public const float MaxLateralSpeed = 11f;  // metres/second side to side
+        public const float MaxLead = 1.4f;         // how far the finger target may lead the cat
 
         public event System.Action Crashed;
         public event System.Action Finished;
@@ -53,9 +56,10 @@ namespace WhiskerSlope.Gameplay
         int pickups, coinValue = 5;
 
         // input state
-        bool havePointer;
+        bool havePointer, pointerBlocked;
         Vector2 lastPos;
-        float anchorY, anchorT;
+        float anchorY, anchorX, anchorT;
+        static readonly List<RaycastResult> uiHits = new List<RaycastResult>(8);
 
         public void Init(TrackGenerator t)
         {
@@ -182,8 +186,9 @@ namespace WhiskerSlope.Gameplay
             // lateral
             float half = lv.roadWidth * 0.5f - 0.5f;
             targetX = Mathf.Clamp(targetX, -half, half);
+            targetX = Mathf.Clamp(targetX, x - MaxLead, x + MaxLead);   // target never runs far ahead of the cat
             float prevX = x;
-            x = Mathf.SmoothDamp(x, targetX, ref xVel, 0.08f, Mathf.Infinity, dt);
+            x = Mathf.SmoothDamp(x, targetX, ref xVel, 0.11f, MaxLateralSpeed, dt);
             x = Mathf.Clamp(x, -half, half);
 
             // vertical
@@ -370,13 +375,29 @@ namespace WhiskerSlope.Gameplay
         }
 
         // ---------- input ----------
+        static bool OverUiButton(Vector2 pos)
+        {
+            EventSystem es = EventSystem.current;
+            if (es == null) return false;
+            var ped = new PointerEventData(es) { position = pos };
+            uiHits.Clear();
+            es.RaycastAll(ped, uiHits);
+            for (int i = 0; i < uiHits.Count; i++)
+            {
+                GameObject g = uiHits[i].gameObject;
+                if (g != null && g.GetComponentInParent<IPointerClickHandler>() != null) return true;
+            }
+            return false;
+        }
+
         void ReadInput(float dt)
         {
             float sens = 0.5f;
             ISaveService sv = Services.Save;
             if (sv != null && sv.Data != null) sens = sv.Data.controlSensitivity;
-            float mult = 0.6f + sens * 0.8f;
-            float mpp = (lv.roadWidth * 1.1f / Mathf.Max(1f, Screen.width)) * mult;
+            float mult = 0.55f + sens * 0.7f;
+            // a full-width drag moves the cat about 0.8 road widths at default sensitivity
+            float mpp = (lv.roadWidth * 0.8f / Mathf.Max(1f, Screen.width)) * mult;
 
             Vector2 pos = Vector2.zero;
             bool began = false, held = false;
@@ -394,29 +415,41 @@ namespace WhiskerSlope.Gameplay
                 held = true;
             }
 
-            if (began || (held && !havePointer))
+            if (!held) { havePointer = false; pointerBlocked = false; }
+            else if (began || !havePointer)
             {
                 havePointer = true;
-                lastPos = pos; anchorY = pos.y; anchorT = 0f;
+                pointerBlocked = OverUiButton(pos);          // pressing TURBO / pause must not steer
+                lastPos = pos; anchorY = pos.y; anchorX = pos.x; anchorT = 0f;
             }
-            else if (held && havePointer)
+            else if (!pointerBlocked)
             {
-                targetX += (pos.x - lastPos.x) * mpp;
+                float dxFrame = pos.x - lastPos.x;
+                targetX += dxFrame * mpp;
                 lastPos = pos;
                 anchorT += dt;
-                float thr = Mathf.Max(35f, Screen.height * 0.035f);
+
+                // vertical swipe = mostly-vertical movement, clearly longer than any sideways drift
+                float thr = Mathf.Max(70f, Screen.height * 0.05f);
                 float dy = pos.y - anchorY;
-                if (dy > thr) { Jump(); anchorY = pos.y; anchorT = 0f; }
-                else if (dy < -thr) { Slide(); anchorY = pos.y; anchorT = 0f; }
-                else if (anchorT > 0.3f) { anchorY = pos.y; anchorT = 0f; }
+                float dx = pos.x - anchorX;
+                if (Mathf.Abs(dy) > thr && Mathf.Abs(dy) > Mathf.Abs(dx) * 1.4f)
+                {
+                    if (dy > 0f) Jump(); else Slide();
+                    anchorY = pos.y; anchorX = pos.x; anchorT = 0f;
+                }
+                else if (Mathf.Abs(dx) > thr * 1.2f || anchorT > 0.25f)
+                {
+                    // steering or lingering: restart the swipe window so slow drift never adds up
+                    anchorY = pos.y; anchorX = pos.x; anchorT = 0f;
+                }
             }
-            else if (!held) havePointer = false;
 
             // keyboard fallback (editor / desktop)
             float kx = 0f;
             if (Input.GetKey(KeyCode.LeftArrow) || Input.GetKey(KeyCode.A)) kx -= 1f;
             if (Input.GetKey(KeyCode.RightArrow) || Input.GetKey(KeyCode.D)) kx += 1f;
-            targetX += kx * 9f * dt;
+            targetX += kx * 7f * dt;
             if (Input.GetKeyDown(KeyCode.UpArrow) || Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.W)) Jump();
             if (Input.GetKeyDown(KeyCode.DownArrow) || Input.GetKeyDown(KeyCode.S)) Slide();
             if (Input.GetKeyDown(KeyCode.T)) ActivateTurbo();

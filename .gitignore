@@ -52,3 +52,7 @@ fastlane/README.md
 fastlane/*.json
 .bundle/
 vendor/bundle/
+
+# Third-party store assets (not redistributable in a public repo)
+/Assets/ThirdParty/
+/Assets/ThirdParty.meta

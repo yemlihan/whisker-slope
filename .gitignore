@@ -56,3 +56,5 @@ vendor/bundle/
 # Third-party store assets (not redistributable in a public repo)
 /Assets/ThirdParty/
 /Assets/ThirdParty.meta
+/Assets/Game/Resources/Art/
+/Assets/Game/Resources/Art.meta

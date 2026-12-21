@@ -34,10 +34,29 @@ namespace WhiskerSlope.UI
             Shp(r, UISprites.Triangle(c), cx, cy, w, h, rot, Color.white);
         }
 
+        // hand-drawn art (Resources/UI/icon_*.png); anything not listed falls back to the shape-built icon
+        static readonly System.Collections.Generic.Dictionary<string, string> ArtIcons = new System.Collections.Generic.Dictionary<string, string>
+        {
+            { "coin", "icon_coin" }, { "gem", "icon_gem" }, { "gear", "icon_gear" }, { "lock", "icon_lock" },
+            { "check", "icon_check" }, { "cat", "icon_cat" }, { "daily", "icon_gift" }
+        };
+
         public static RectTransform Make(string kind, Transform parent, float size)
         {
             var root = UIB.Rect("icon_" + kind, parent);
             root.sizeDelta = new Vector2(size, size);
+            string artName;
+            if (ArtIcons.TryGetValue(kind, out artName))
+            {
+                Sprite artSprite = Resources.Load<Sprite>("UI/" + artName);
+                if (artSprite != null)
+                {
+                    var ai = UIB.Img(root, "art", artSprite, Color.white, false);
+                    ai.preserveAspect = true;
+                    UIB.Stretch(ai.rectTransform);
+                    return root;
+                }
+            }
             Color W = Color.white;
             switch (kind)
             {

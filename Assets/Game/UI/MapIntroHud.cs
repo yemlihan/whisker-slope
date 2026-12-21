@@ -221,6 +221,16 @@ namespace WhiskerSlope.UI
             var trt = tb.GetComponent<RectTransform>();
             UIB.At(trt, 0.5f, 0.5f, 0, 0, 140, 140);
             tb.SetSprite(UISprites.RoundButton(BtnColor.Orange));
+            Sprite turboArt = Resources.Load<Sprite>("UI/round_turbo");
+            if (turboArt != null)
+            {
+                // art already shows the flame: drop the bolt icon and the text label
+                tb.SetSprite(turboArt);
+                tb.Bg.type = Image.Type.Simple;
+                Transform boltIc = trt.Find("icon_bolt");
+                if (boltIc != null) boltIc.gameObject.SetActive(false);
+                if (tb.Label != null) tb.Label.gameObject.SetActive(false);
+            }
             turboBtn = tb;
             UIB.MirrorIfRtl(ring.rectTransform);
             UIB.MirrorIfRtl(turboGlow.rectTransform);

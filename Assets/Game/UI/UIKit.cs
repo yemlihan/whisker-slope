@@ -272,7 +272,11 @@ namespace WhiskerSlope.UI
         public static GlossyButton Create(Transform parent, string name, BtnColor color, string key, float w, float h,
             int fontSize, string icon, Action onClick, bool iconTop)
         {
-            var im = UIB.Img(parent, name, UISprites.Button(color), Color.white, true);
+            // round pause / close buttons come with the glyph already drawn in the art
+            Sprite roundArt = null;
+            if (key == null && (icon == "pause" || icon == "x"))
+                roundArt = Resources.Load<Sprite>("UI/round_" + (icon == "x" ? "close" : "pause"));
+            var im = UIB.Img(parent, name, roundArt != null ? roundArt : UISprites.Button(color), Color.white, true);
             im.rectTransform.sizeDelta = new Vector2(w, h);
             var sd = im.gameObject.AddComponent<Shadow>();
             sd.effectColor = new Color(0, 0, 0, 0.3f);
@@ -280,7 +284,7 @@ namespace WhiskerSlope.UI
             var btn = Attach(im, onClick);
             var rt = im.rectTransform;
 
-            if (icon != null)
+            if (icon != null && roundArt == null)
             {
                 if (key == null)
                 {

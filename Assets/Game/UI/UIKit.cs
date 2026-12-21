@@ -519,7 +519,7 @@ namespace WhiskerSlope.UI
         void Pick(PointerEventData e)
         {
             Vector2 local;
-            if (RectTransformUtility.ScreenPointToLocalPointInRect(track, e.position, e.pressEventCamera, out local))
+            if (RectTransformUtility.ScreenPointToLocalPointInRectangle(track, e.position, e.pressEventCamera, out local))
             {
                 v = Mathf.Clamp01(Mathf.InverseLerp(track.rect.xMin, track.rect.xMax, local.x));
                 Apply();

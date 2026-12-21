@@ -19,6 +19,8 @@ namespace WhiskerSlope.Gameplay
         string curTray = "";
         string curCostume = "#";
         bool customCat;
+        Animator anim;
+        string animState;
         static readonly Vector3 hopStart = new Vector3(2.2f, 0f, 0.8f);
         static readonly Vector3 restPos = new Vector3(0f, 0.12f, 0f);
 
@@ -43,6 +45,7 @@ namespace WhiskerSlope.Gameplay
             {
                 customCat = true;
                 custom.transform.SetParent(CatRoot, false);
+                anim = custom.GetComponentInChildren<Animator>();
             }
             else
             {
@@ -76,6 +79,15 @@ namespace WhiskerSlope.Gameplay
 
             shieldDisc = Art.Cyl(Root, Art.Rgb(90, 220, 255), new Vector3(0, 0.03f, 0), new Vector3(2.3f, 0.03f, 2.3f));
             shieldDisc.SetActive(false);
+        }
+
+        /// Plays a state of the cat's animator controller (no-op for the primitive placeholder cat).
+        public void SetAnim(string state)
+        {
+            if (anim == null || state == animState) return;
+            animState = state;
+            int h = Animator.StringToHash(state);
+            if (anim.HasState(0, h)) anim.CrossFadeInFixedTime(h, 0.12f);
         }
 
         public void SetTray(string id)
@@ -154,6 +166,7 @@ namespace WhiskerSlope.Gameplay
         {
             CatRoot.localPosition = restPos;
             CatRoot.localRotation = Quaternion.identity;
+            animState = null; SetAnim("Cat_Idle4");
             Root.localRotation = Quaternion.identity;
             Root.localScale = Vector3.one;
             SetDizzy(false, 0f);

@@ -300,7 +300,7 @@ namespace WhiskerSlope.Gameplay
             crashSpin = 900f;
             slideTimer = 0f;
             if (turboTimer > 0f) { turboTimer = 0f; GameEvents.RaiseTurboActive(false); }
-            if (vis != null) vis.SetDizzy(true, 0f);
+            if (vis != null) { vis.SetDizzy(true, 0f); vis.SetAnim("Death_1"); }
             if (Crashed != null) Crashed();
         }
 
@@ -328,6 +328,7 @@ namespace WhiskerSlope.Gameplay
 
         void FinishTick(float dt)
         {
+            vis.SetAnim("Cat_Idle4");
             crashT += dt;
             speed = Mathf.MoveTowards(speed, 0f, dt * 16f);
             z += speed * dt;
@@ -362,6 +363,7 @@ namespace WhiskerSlope.Gameplay
             vis.Root.localRotation = Quaternion.Euler(pitchSm, yawSm, rollSm);
 
             slideBlend = Mathf.MoveTowards(slideBlend, sliding ? 1f : 0f, dt * 9f);
+            vis.SetAnim(sliding ? "Sliding" : (!grounded ? "Jump" : "runLoop"));
             squash = Mathf.MoveTowards(squash, 0f, dt * 5f);
             float sy = (1f - squash * 0.3f) * (1f - 0.45f * slideBlend);
             float sxz = 1f + squash * 0.25f + 0.1f * slideBlend;

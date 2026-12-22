@@ -267,6 +267,22 @@
   {
    "k": "shop.not_enough_gems",
    "v": "Not enough gems"
+  },
+  {
+   "k": "chest.tap",
+   "v": "TAP TO OPEN"
+  },
+  {
+   "k": "chest.gotit",
+   "v": "You got:"
+  },
+  {
+   "k": "chest.triple",
+   "v": "TRIPLE IT"
+  },
+  {
+   "k": "chest.continue",
+   "v": "CONTINUE"
   }
  ]
 }

@@ -267,6 +267,22 @@
   {
    "k": "shop.not_enough_gems",
    "v": "Yeterli elmas yok"
+  },
+  {
+   "k": "chest.tap",
+   "v": "AÇMAK İÇİN DOKUN"
+  },
+  {
+   "k": "chest.gotit",
+   "v": "Kazandın:"
+  },
+  {
+   "k": "chest.triple",
+   "v": "3 KATINA ÇIKAR"
+  },
+  {
+   "k": "chest.continue",
+   "v": "DEVAM"
   }
  ]
 }

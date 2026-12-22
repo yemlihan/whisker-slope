@@ -137,12 +137,7 @@ namespace WhiskerSlope.UI
 
         void OpenChest()
         {
-            int g;
-            int c = HomeUpgrades.OpenChest(out g);
-            if (c <= 0) return;
-            Sfx.Play("reward");
-            ui.Toast(Services.T("chest.got", c, g));
-            Refresh();
+            if (HomeUpgrades.ChestReady) ui.OpenPopup<ChestPopup>();
         }
 
         void BuildRocket()
@@ -281,7 +276,7 @@ namespace WhiskerSlope.UI
                 if (can) { float s = 1f + 0.15f * Mathf.Sin(t * 6f); dailyDot.transform.localScale = new Vector3(s, s, 1f); }
             }
             tick += Time.unscaledDeltaTime;
-            if (tick > 0.5f && cards != null) { tick = 0f; Events(); }
+            if (tick > 0.5f && cards != null) { tick = 0f; Refresh(); }
         }
     }
 }

@@ -195,6 +195,78 @@
   {
    "k": "offer.short",
    "v": "Offer"
+  },
+  {
+   "k": "home.tap",
+   "v": "TAP TO PLAY"
+  },
+  {
+   "k": "up.glide",
+   "v": "GLIDE"
+  },
+  {
+   "k": "up.power",
+   "v": "POWER"
+  },
+  {
+   "k": "up.income",
+   "v": "INCOME"
+  },
+  {
+   "k": "up.rocket",
+   "v": "ROCKET"
+  },
+  {
+   "k": "up.max",
+   "v": "MAX"
+  },
+  {
+   "k": "chest.open",
+   "v": "OPEN"
+  },
+  {
+   "k": "chest.got",
+   "v": "+{0} coins, +{1} gems"
+  },
+  {
+   "k": "cal.title",
+   "v": "WINTER CALENDAR"
+  },
+  {
+   "k": "cal.short",
+   "v": "Calendar"
+  },
+  {
+   "k": "cal.info",
+   "v": "Log in every day to open that day's gift. Open all 24 days to claim Day 25!"
+  },
+  {
+   "k": "cal.final",
+   "v": "GRAND GIFT"
+  },
+  {
+   "k": "cal.final.sub",
+   "v": "Gems, coins and a skate tray!"
+  },
+  {
+   "k": "cal.wait",
+   "v": "Come back on day {0}!"
+  },
+  {
+   "k": "cal.need",
+   "v": "Open all 24 days first!"
+  },
+  {
+   "k": "reward.coins",
+   "v": "+{0} coins"
+  },
+  {
+   "k": "reward.gems",
+   "v": "+{0} gems"
+  },
+  {
+   "k": "shop.not_enough_gems",
+   "v": "Not enough gems"
   }
  ]
 }

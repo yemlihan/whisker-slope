@@ -47,6 +47,10 @@ namespace WhiskerSlope.Core
         public long lastInterstitialUnix = 0;
         public bool consentAsked = false;
         public bool tutorialDone = false;
+        public int chestProgress = 0;
+        public long calStartDay = -1;                   // epoch day the winter calendar began
+        public int calOpenedMask = 0;                   // bit n = calendar day n+1 opened
+        public bool calFinalClaimed = false;
         public long offerStartUnix = 0;                 // when the starter offer was first shown
     }
 

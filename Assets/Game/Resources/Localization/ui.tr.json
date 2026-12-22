@@ -195,6 +195,78 @@
   {
    "k": "offer.short",
    "v": "Fırsat"
+  },
+  {
+   "k": "home.tap",
+   "v": "OYNAMAK İÇİN DOKUN"
+  },
+  {
+   "k": "up.glide",
+   "v": "KAYGANLIK"
+  },
+  {
+   "k": "up.power",
+   "v": "GÜÇ"
+  },
+  {
+   "k": "up.income",
+   "v": "GELİR"
+  },
+  {
+   "k": "up.rocket",
+   "v": "ROKET"
+  },
+  {
+   "k": "up.max",
+   "v": "MAKS"
+  },
+  {
+   "k": "chest.open",
+   "v": "AÇ"
+  },
+  {
+   "k": "chest.got",
+   "v": "+{0} altın, +{1} elmas"
+  },
+  {
+   "k": "cal.title",
+   "v": "KIŞ TAKVİMİ"
+  },
+  {
+   "k": "cal.short",
+   "v": "Takvim"
+  },
+  {
+   "k": "cal.info",
+   "v": "Her gün gir, o günün hediyesini aç. 24 günün hepsini aç, 25. gün büyük ödülü al!"
+  },
+  {
+   "k": "cal.final",
+   "v": "BÜYÜK ÖDÜL"
+  },
+  {
+   "k": "cal.final.sub",
+   "v": "Elmas, altın ve kaykay tepsi!"
+  },
+  {
+   "k": "cal.wait",
+   "v": "{0}. gün gel!"
+  },
+  {
+   "k": "cal.need",
+   "v": "Önce 24 günü de aç!"
+  },
+  {
+   "k": "reward.coins",
+   "v": "+{0} altın"
+  },
+  {
+   "k": "reward.gems",
+   "v": "+{0} elmas"
+  },
+  {
+   "k": "shop.not_enough_gems",
+   "v": "Yeterli elmas yok"
   }
  ]
 }

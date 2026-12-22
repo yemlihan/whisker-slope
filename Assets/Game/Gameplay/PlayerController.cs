@@ -128,8 +128,8 @@ namespace WhiskerSlope.Gameplay
             shield = withShield;
             pickups = 0;
             int cpp = Services.Config != null ? Services.Config.CoinsPerPickup : 5;
-            coinValue = cpp > 0 ? cpp : 1;
-            speed = level.baseSpeed * StartBoost;
+            coinValue = Mathf.Max(1, Mathf.RoundToInt((cpp > 0 ? cpp : 1) * WhiskerSlope.Economy.HomeUpgrades.IncomeMul));
+            speed = level.baseSpeed * StartBoost + WhiskerSlope.Economy.HomeUpgrades.RocketSpeed;
             stalled = false; dying = false; runT = 0f;
             ReadTray();
             havePointer = false;
@@ -346,8 +346,8 @@ namespace WhiskerSlope.Gameplay
         {
             IInventory inv = ServicesExt.Inventory;
             string id = inv != null ? inv.EquippedTray : null;
-            fricMul = 1f - TrayStats.FrictionReduction(id);
-            powerMul = 1f + TrayStats.RampPower(id);
+            fricMul = 1f - TrayStats.FrictionReduction(id) - WhiskerSlope.Economy.HomeUpgrades.GlideBonus;
+            powerMul = 1f + TrayStats.RampPower(id) + WhiskerSlope.Economy.HomeUpgrades.PowerBonus;
         }
 
         void Launch(float v)

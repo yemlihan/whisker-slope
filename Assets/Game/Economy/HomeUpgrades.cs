@@ -1,0 +1,70 @@
+// Whisker Slope - home-screen upgrades (glide, power, income, rocket start) and the run chest.
+using UnityEngine;
+using WhiskerSlope.Core;
+
+namespace WhiskerSlope.Economy
+{
+    public static class HomeUpgrades
+    {
+        public const string Glide = "up_glide", Power = "up_power", Income = "up_income", Rocket = "up_rocket";
+        public const int Max = TrayStats.MaxUpgrade;
+        public const int ChestNeeded = 3;
+
+        public static int Level(string id) { var inv = ServicesExt.Inventory; return inv != null ? inv.UpgradeLevel(id) : 0; }
+        public static float GlideBonus { get { return Level(Glide) * 0.05f; } }
+        public static float PowerBonus { get { return Level(Power) * 0.06f; } }
+        public static float IncomeMul { get { return 1f + Level(Income) * 0.15f; } }
+        public static float RocketSpeed { get { return Level(Rocket) * 1.5f; } }
+
+        /// Coin cost for glide/power/income, -1 at max.
+        public static int CoinCost(string id) { var inv = ServicesExt.Inventory; return inv != null ? inv.UpgradeCost(id) : -1; }
+        public static bool BuyCoin(string id) { var inv = ServicesExt.Inventory; return inv != null && inv.TryUpgrade(id); }
+
+        /// The rocket costs gems: 1, 2, 3, 4.
+        public static int RocketCost { get { int l = Level(Rocket); return l >= Max ? -1 : l + 1; } }
+        public static bool BuyRocket()
+        {
+            int c = RocketCost;
+            SaveData d = Services.Save != null ? Services.Save.Data : null;
+            if (c < 0 || d == null || Services.Wallet == null) return false;
+            if (!Services.Wallet.TrySpend(CurrencyType.Gem, c, "upgrade")) return false;
+            int lv = Level(Rocket) + 1;
+            bool found = false;
+            for (int i = 0; i < d.upgradeLevels.Count; i++)
+                if (d.upgradeLevels[i].id == Rocket) { var e = d.upgradeLevels[i]; e.level = lv; d.upgradeLevels[i] = e; found = true; break; }
+            if (!found) { var n = new UpgradeEntry(); n.id = Rocket; n.level = lv; d.upgradeLevels.Add(n); }
+            Services.Save.Save();
+            return true;
+        }
+
+        // ---- chest: fills by one per finished level ----
+        public static int ChestProgress { get { return Services.Save != null ? Services.Save.Data.chestProgress : 0; } }
+        public static bool ChestReady { get { return ChestProgress >= ChestNeeded; } }
+        static bool hooked;
+        public static void HookEvents()
+        {
+            if (hooked) return;
+            hooked = true;
+            GameEvents.LevelCompleted += r =>
+            {
+                if (Services.Save == null) return;
+                var d = Services.Save.Data;
+                d.chestProgress = Mathf.Min(ChestNeeded, d.chestProgress + 1);
+                Services.Save.Save();
+            };
+        }
+        /// Opens the chest; returns coins granted (0 if not ready). Also gives a few gems.
+        public static int OpenChest(out int gems)
+        {
+            gems = 0;
+            if (!ChestReady || Services.Wallet == null) return 0;
+            int coins = Random.Range(4, 9) * 100;
+            gems = Random.Range(0, 3) == 0 ? 5 : 2;
+            Services.Wallet.Add(CurrencyType.Coin, coins, "chest");
+            Services.Wallet.Add(CurrencyType.Gem, gems, "chest");
+            Services.Save.Data.chestProgress = 0;
+            Services.Save.Save();
+            return coins;
+        }
+    }
+}

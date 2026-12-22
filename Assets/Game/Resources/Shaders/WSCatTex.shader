@@ -1,4 +1,4 @@
-Shader "Whisker Slope/CatVertex"
+Shader "Whisker Slope/CatTex"
 {
     Properties
     {
@@ -25,27 +25,32 @@ Shader "Whisker Slope/CatVertex"
                 half4 _BaseColor;
             CBUFFER_END
 
-            struct Attributes { float4 pos : POSITION; float3 nrm : NORMAL; float2 uv : TEXCOORD0; half4 col : COLOR; };
-            struct Varyings { float4 cs : SV_POSITION; float2 uv : TEXCOORD0; half4 col : COLOR; float3 nrm : TEXCOORD1; half fog : TEXCOORD2; };
+            struct Attributes { float4 pos : POSITION; float3 nrm : NORMAL; float2 uv : TEXCOORD0; };
+            struct Varyings { float4 cs : SV_POSITION; float2 uv : TEXCOORD0; float3 nrm : TEXCOORD1; float3 view : TEXCOORD2; half fog : TEXCOORD3; };
 
             Varyings vert(Attributes i)
             {
                 Varyings o;
-                o.cs = TransformObjectToHClip(i.pos.xyz);
+                float3 wp = TransformObjectToWorld(i.pos.xyz);
+                o.cs = TransformWorldToHClip(wp);
                 o.uv = TRANSFORM_TEX(i.uv, _BaseMap);
-                o.col = i.col;
                 o.nrm = TransformObjectToWorldNormal(i.nrm);
+                o.view = GetWorldSpaceViewDir(wp);
                 o.fog = ComputeFogFactor(o.cs.z);
                 return o;
             }
 
             half4 frag(Varyings i) : SV_Target
             {
-                half4 tex = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, i.uv);
-                half3 albedo = tex.rgb * i.col.rgb * _BaseColor.rgb;
+                half3 albedo = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, i.uv).rgb * _BaseColor.rgb;
+                half3 n = normalize(i.nrm);
+                half3 v = normalize(i.view);
                 Light l = GetMainLight();
-                half ndl = saturate(dot(normalize(i.nrm), l.direction) * 0.5h + 0.5h);   // soft wrap lighting
-                half3 lit = albedo * (l.color * ndl + half3(0.35h, 0.36h, 0.4h));
+                half ndl = saturate(dot(n, l.direction) * 0.45h + 0.55h);
+                half3 amb = half3(0.42h, 0.43h, 0.48h);
+                half3 lit = albedo * (l.color * ndl * 0.85h + amb);
+                half rim = pow(1.0h - saturate(dot(n, v)), 2.5h);
+                lit += albedo * rim * 0.35h + half3(1.0h, 0.9h, 0.75h) * rim * 0.12h;
                 lit = MixFog(lit, i.fog);
                 return half4(lit, 1);
             }

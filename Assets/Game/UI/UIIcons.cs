@@ -38,7 +38,10 @@ namespace WhiskerSlope.UI
         static readonly System.Collections.Generic.Dictionary<string, string> ArtIcons = new System.Collections.Generic.Dictionary<string, string>
         {
             { "coin", "icon_coin" }, { "gem", "icon_gem" }, { "gear", "icon_gear" }, { "lock", "icon_lock" },
-            { "check", "icon_check" }, { "cat", "icon_cat" }, { "daily", "icon_gift" }
+            { "check", "icon_check" }, { "cat", "icon_cat" }, { "daily", "icon_gift" },
+            { "bolt", "icon_bolt" }, { "chest", "icon_chest" }, { "rocket", "icon_rocket" }, { "calendar", "icon_calendar" }, { "snow", "icon_snow" },
+            { "garage", "icon_garage" }, { "shop", "icon_shop" }, { "ad", "icon_ad" }, { "flag", "icon_flag" }, { "flame", "icon_flame" },
+            { "clock", "icon_clock" }, { "sled", "icon_sled" }, { "tube", "icon_tube" }, { "skate", "icon_skate" }, { "carpet", "icon_carpet" }, { "coins", "icon_coins" }
         };
 
         public static RectTransform Make(string kind, Transform parent, float size)

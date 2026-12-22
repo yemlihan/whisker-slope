@@ -56,7 +56,7 @@ namespace WhiskerSlope.UI
             UIB.At(panel.rectTransform, 0.5f, 1f, 0, -700, 800, 260);
             Item(panel.transform, -260, "gem", "500");
             Item(panel.transform, 0, "coin", "5000");
-            Item(panel.transform, 260, "daily", "x1");
+            Item(panel.transform, 260, "chest", "x1");
             var best = UIB.LText(card, "Best", "offer.best", 40, UIC.Gold, TextAnchor.MiddleCenter, true);
             UIB.At(best.GetComponent<RectTransform>(), 0.5f, 1f, 0, -990, 800, 70);
 

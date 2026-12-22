@@ -67,18 +67,18 @@ namespace WhiskerSlope.UI
             // right column: events
             var off = Event("Offer", BtnColor.Orange, "offer.short", "cat", 360, () => ui.OpenPopup<OfferPopup>(), out offerTimer, out offerTimerBox, new Color(0.45f, 0.3f, 0.8f, 1f));
             offerBtn = off.gameObject; off.Pulse = true;
-            var cal = Event("Calendar", BtnColor.Green, "cal.short", "flag", 60, () => ui.OpenPopup<CalendarPopup>(), out calTimer, out calTimerBox, new Color(0.85f, 0.25f, 0.25f, 1f));
+            var cal = Event("Calendar", BtnColor.Green, "cal.short", "calendar", 60, () => ui.OpenPopup<CalendarPopup>(), out calTimer, out calTimerBox, new Color(0.85f, 0.25f, 0.25f, 1f));
             calBtn = cal.gameObject;
             calDot = Dot(cal.transform);
 
             // rocket card (right, lower)
-            rocket = new Card { id = HomeUpgrades.Rocket, icon = "bolt", gems = true };
+            rocket = new Card { id = HomeUpgrades.Rocket, icon = "rocket", gems = true };
             BuildRocket();
 
             // bottom cards
             cards = new Card[3];
-            cards[0] = new Card { id = HomeUpgrades.Glide, icon = "paw" };
-            cards[1] = new Card { id = HomeUpgrades.Power, icon = "flag" };
+            cards[0] = new Card { id = HomeUpgrades.Glide, icon = "snow" };
+            cards[1] = new Card { id = HomeUpgrades.Power, icon = "bolt" };
             cards[2] = new Card { id = HomeUpgrades.Income, icon = "coin" };
             string[] keys = { "up.glide", "up.power", "up.income" };
             BtnColor[] cols = { BtnColor.Red, BtnColor.Blue, BtnColor.Orange };
@@ -122,7 +122,7 @@ namespace WhiskerSlope.UI
         {
             var bg = UIB.Img(Safe, "Chest", UISprites.Pill(null, new Color(1f, 0.85f, 0.3f, 1f), new Color(0.95f, 0.65f, 0.1f, 1f), UIC.Navy), Color.white, false);
             UIB.At(bg.rectTransform, 0.5f, 1f, 0, -300, 600, 110);
-            var ic = UIIcons.Make("daily", bg.transform, 120);
+            var ic = UIIcons.Make("chest", bg.transform, 120);
             UIB.At(ic, 0f, 0.5f, 10, 6, 120, 120);
             chestBar = ProgressBar.Create(bg.transform, "Bar", 400, 60, UIC.Green);
             UIB.At(chestBar.GetComponent<RectTransform>(), 1f, 0.5f, -26, 0, 400, 60);
@@ -147,7 +147,7 @@ namespace WhiskerSlope.UI
             UIB.MirrorIfRtl(p.rectTransform);
             var art = UIB.Img(p.transform, "Art", UISprites.Rounded(null, new Color(0.85f, 0.93f, 1f, 1f), new Color(0.7f, 0.84f, 0.98f, 1f), UIC.Navy), Color.white, false);
             UIB.At(art.rectTransform, 0.5f, 1f, 0, -10, 160, 150);
-            var ic = UIIcons.Make("bolt", art.transform, 110);
+            var ic = UIIcons.Make("rocket", art.transform, 110);
             UIB.At(ic, 0.5f, 0.5f, 0, 0, 110, 110);
             rocket.level = Badge(p.transform);
             var title = UIB.LText(p.transform, "T", "up.rocket", 30, Color.white, TextAnchor.MiddleCenter, true);

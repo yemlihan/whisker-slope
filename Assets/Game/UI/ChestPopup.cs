@@ -32,7 +32,7 @@ namespace WhiskerSlope.UI
             b.transition = Selectable.Transition.None;
             b.onClick.AddListener(Tap);
 
-            chest = UIIcons.Make("daily", card, 520);
+            chest = UIIcons.Make("chest", card, 520);
             UIB.At(chest, 0.5f, 0.5f, 0, 200, 520, 520);
             tapHint = UIB.Txt(card, "Hint", Services.T("chest.tap"), 70, Color.white, TextAnchor.MiddleCenter, true);
             UIB.At(tapHint.rectTransform, 0.5f, 0.5f, 0, -170, 900, 100);

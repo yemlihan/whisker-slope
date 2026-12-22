@@ -199,7 +199,7 @@ namespace WhiskerSlope.Gameplay
 
         /// Height (world units) of the seated Meshy cat and the yaw that makes it face +Z. Tweak if it looks wrong.
         public const float CatModelHeight = 1.25f;
-        public const float CatModelYaw = 0f;
+        public const float CatModelYaw = -90f;
 
         public static GameObject SpawnCat()
         {
@@ -209,7 +209,7 @@ namespace WhiskerSlope.Gameplay
                 GameObject wrap = new GameObject("CatModel");
                 GameObject inst = Object.Instantiate(model);
                 inst.transform.SetParent(wrap.transform, false);
-                inst.transform.localRotation = Quaternion.Euler(0f, CatModelYaw, 0f);
+                inst.transform.localRotation = Quaternion.Euler(0f, CatModelYaw, 0f) * Quaternion.Euler(-90f, 0f, 0f);
                 bool any = false;
                 Bounds b = new Bounds();
                 Renderer[] rs = inst.GetComponentsInChildren<Renderer>(true);

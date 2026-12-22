@@ -99,6 +99,9 @@ namespace WhiskerSlope.EditorTools
         [MenuItem("Whisker Slope/Build iOS (Xcode project)")]
         public static void BuildIOSFromMenu()
         {
+            string teamFile = Path.Combine("Library", "WS_TEAM.txt");
+            if (File.Exists(teamFile)) PlayerSettings.iOS.appleDeveloperTeamID = File.ReadAllText(teamFile).Trim();
+            PlayerSettings.iOS.appleEnableAutomaticSigning = true;
             int n = EditorPrefs.GetInt("WS_iosBuild", 0) + 1;
             EditorPrefs.SetInt("WS_iosBuild", n);
             Environment.SetEnvironmentVariable("BUILD_NUMBER", n.ToString());

@@ -355,6 +355,50 @@
   {
    "k": "reward.collect",
    "v": "COLLECT"
+  },
+  {
+   "k": "tut.1.1.title",
+   "v": "Start sliding!"
+  },
+  {
+   "k": "tut.1.1.body",
+   "v": "Press the screen and slide your finger left and right to steer the cat."
+  },
+  {
+   "k": "tut.1.2.title",
+   "v": "Keep your speed"
+  },
+  {
+   "k": "tut.1.2.body",
+   "v": "You slow down on flat ground. Ramps give you speed and air. Goal: reach the finish without crashing."
+  },
+  {
+   "k": "tut.2.1.title",
+   "v": "Collect coins"
+  },
+  {
+   "k": "tut.2.1.body",
+   "v": "Grab the coins on the track, then upgrade your tray and cat in the shop."
+  },
+  {
+   "k": "tut.2.2.title",
+   "v": "Watch the obstacles"
+  },
+  {
+   "k": "tut.2.2.body",
+   "v": "Hitting obstacles slows you down. Use boost to speed up and fly off ramps."
+  },
+  {
+   "k": "tut.ok",
+   "v": "GOT IT"
+  },
+  {
+   "k": "tut.next",
+   "v": "Next"
+  },
+  {
+   "k": "tut.skip",
+   "v": "Skip"
   }
  ]
 }

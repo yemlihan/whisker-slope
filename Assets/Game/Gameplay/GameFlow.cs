@@ -10,7 +10,7 @@ namespace WhiskerSlope.Gameplay
         /// Set by UI (OOPS "free shield" offer) before calling Retry(): next run starts with a one-hit shield.
         public static bool StartWithShield;
 
-        enum State { Menu, Intro, Playing, Paused, Crashed, Completed }
+        enum State { Menu, Intro, Playing, Paused, Crashed, Completed, Tutorial }
 
         const float IntroLength = 3f;
 
@@ -116,6 +116,7 @@ namespace WhiskerSlope.Gameplay
 
         public void ShowMenuStage()
         {
+            WhiskerSlope.UI.TutorialOverlay.Close();
             Time.timeScale = 1f;
             state = State.Menu;
             pendingCrashEvt = false; pendingDoneEvt = false;
@@ -155,6 +156,7 @@ namespace WhiskerSlope.Gameplay
         // ---------- run control ----------
         void PrepareRun()
         {
+            WhiskerSlope.UI.TutorialOverlay.Close();
             Time.timeScale = 1f;
             continueUsed = false;
             pendingCrashEvt = false; pendingDoneEvt = false;
@@ -177,6 +179,14 @@ namespace WhiskerSlope.Gameplay
         void BeginRun()
         {
             HideIntroShadow();
+            if (state != State.Tutorial && WhiskerSlope.UI.TutorialOverlay.Needed(currentLevel))
+            {
+                // frozen: Update only idles the cat, camera holds the intro end pose; resumes via the overlay callback
+                state = State.Tutorial;
+                introT = IntroLength;
+                WhiskerSlope.UI.TutorialOverlay.Show(currentLevel, delegate { if (state == State.Tutorial) BeginRun(); });
+                return;
+            }
             bool sh = StartWithShield;
             StartWithShield = false;
             player.BeginRun(level, sh);
@@ -270,6 +280,10 @@ namespace WhiskerSlope.Gameplay
                     IntroTick(dt);
                     track.UpdateTrack(0f);
                     break;
+                case State.Tutorial:
+                    player.IdleTick(0f);
+                    track.UpdateTrack(0f);
+                    break;
                 case State.Playing:
                     player.Tick(dt);
                     track.UpdateTrack(player.Z);
@@ -353,7 +367,7 @@ namespace WhiskerSlope.Gameplay
                 look = pp + new Vector3(0f, 0.9f, 0f);
                 fovT = 55f;
             }
-            else if (state == State.Intro)
+            else if (state == State.Intro || state == State.Tutorial)
             {
                 float u = Mathf.Clamp01(introT / IntroLength);
                 float s = u * u * (3f - 2f * u);

@@ -355,6 +355,50 @@
   {
    "k": "reward.collect",
    "v": "AL"
+  },
+  {
+   "k": "tut.1.1.title",
+   "v": "Kaymaya başla!"
+  },
+  {
+   "k": "tut.1.1.body",
+   "v": "Ekrana bas ve parmağını sağa sola kaydır, kedi o yöne gitsin."
+  },
+  {
+   "k": "tut.1.2.title",
+   "v": "Hızını koru"
+  },
+  {
+   "k": "tut.1.2.body",
+   "v": "Düz yolda yavaşlarsın. Rampalar sana hız ve zıplama verir. Amaç: bitişe çarpmadan ulaşmak."
+  },
+  {
+   "k": "tut.2.1.title",
+   "v": "Altınları topla"
+  },
+  {
+   "k": "tut.2.1.body",
+   "v": "Yoldaki altınları topla, mağazada tepsini ve kedini güçlendir."
+  },
+  {
+   "k": "tut.2.2.title",
+   "v": "Engellere dikkat"
+  },
+  {
+   "k": "tut.2.2.body",
+   "v": "Engellere çarparsan hızın düşer. Boost ile hızlan, rampalardan uç."
+  },
+  {
+   "k": "tut.ok",
+   "v": "ANLADIM"
+  },
+  {
+   "k": "tut.next",
+   "v": "İleri"
+  },
+  {
+   "k": "tut.skip",
+   "v": "Atla"
   }
  ]
 }

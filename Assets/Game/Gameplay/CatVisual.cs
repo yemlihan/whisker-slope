@@ -156,19 +156,22 @@ namespace WhiskerSlope.Gameplay
         }
 
         /// t=0: cat standing beside the tray, t=1: on the tray.
+        /// Extra yaw of the cat (180 = back to the gameplay camera). Set by GameFlow.
+        public float BaseYaw;
+
         public void SetHop(float t)
         {
             t = Mathf.Clamp01(t);
             Vector3 p = Vector3.Lerp(hopStart, restPos, t);
             p.y += Mathf.Sin(t * Mathf.PI) * 1.3f;
             CatRoot.localPosition = p;
-            CatRoot.localRotation = Quaternion.Euler(0, (1f - t) * -70f, 0);
+            CatRoot.localRotation = Quaternion.Euler(0, BaseYaw + (1f - t) * -70f, 0);
         }
 
         public void ResetPose()
         {
             CatRoot.localPosition = restPos;
-            CatRoot.localRotation = Quaternion.identity;
+            CatRoot.localRotation = Quaternion.Euler(0, BaseYaw, 0);
             animState = null; SetAnim("Cat_Idle4");
             Root.localRotation = Quaternion.identity;
             Root.localScale = Vector3.one;

@@ -9,8 +9,6 @@ platform :ios do
     project = File.join(project_dir, "Unity-iPhone.xcodeproj")
     app_id = ENV["APP_IDENTIFIER"] || "com.yourstudio.whiskerslope"
 
-    setup_ci   # temporary keychain on CI
-
     api_key = app_store_connect_api_key(
       key_id: ENV["ASC_KEY_ID"],
       issuer_id: ENV["ASC_ISSUER_ID"],
@@ -19,24 +17,17 @@ platform :ios do
       in_house: false
     )
 
-    # Option A (recommended): fastlane match with a private certificates repo.
-    # Option B: manual signing - see README (import your own .p12 + provisioning profile, then remove the match step).
-    match(
-      type: "appstore",
-      app_identifier: app_id,
-      git_url: ENV["MATCH_GIT_URL"],
-      git_basic_authorization: ENV["MATCH_GIT_BASIC_AUTHORIZATION"],
-      api_key: api_key,
-      readonly: true
-    )
+    # Automatic signing through the App Store Connect API key (no match repo needed).
+    key_path = File.expand_path("AuthKey_#{ENV['ASC_KEY_ID']}.p8")
+    content = ENV["ASC_KEY_CONTENT"].to_s
+    content = Base64.decode64(content) if ENV["ASC_KEY_IS_BASE64"] == "true"
+    File.write(key_path, content)
 
     update_code_signing_settings(
-      use_automatic_signing: false,
+      use_automatic_signing: true,
       path: project,
       team_id: ENV["APPLE_TEAM_ID"],
       targets: ["Unity-iPhone"],
-      code_sign_identity: "Apple Distribution",
-      profile_name: "match AppStore #{app_id}",
       bundle_identifier: app_id
     )
 
@@ -47,7 +38,8 @@ platform :ios do
       scheme: "Unity-iPhone",
       configuration: "Release",
       export_method: "app-store",
-      export_options: { provisioningProfiles: { app_id => "match AppStore #{app_id}" } },
+      export_options: { signingStyle: "automatic", teamID: ENV["APPLE_TEAM_ID"] },
+      xcargs: "-allowProvisioningUpdates -authenticationKeyPath #{key_path} -authenticationKeyID #{ENV['ASC_KEY_ID']} -authenticationKeyIssuerID #{ENV['ASC_ISSUER_ID']}",
       output_directory: "build/ipa",
       clean: true
     )

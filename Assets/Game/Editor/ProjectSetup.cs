@@ -32,7 +32,7 @@ namespace WhiskerSlope.EditorTools
         public static void Configure()
         {
             string bundleId = Environment.GetEnvironmentVariable("WS_BUNDLE_ID");
-            if (string.IsNullOrEmpty(bundleId)) bundleId = "com.yourstudio.whiskerslope";   // TODO: set your real bundle id (or env WS_BUNDLE_ID)
+            if (string.IsNullOrEmpty(bundleId)) bundleId = "com.yemlihan.whiskerslope";   // TODO: set your real bundle id (or env WS_BUNDLE_ID)
 
             PlayerSettings.companyName = "Whisker Slope";
             PlayerSettings.productName = "Whisker Slope";

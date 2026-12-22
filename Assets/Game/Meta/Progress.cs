@@ -7,7 +7,12 @@ namespace WhiskerSlope.Meta
 {
     public sealed class Progress : IProgress
     {
-        public static int RewardForLevel(int level) { return 100 + 10 * Mathf.Max(0, level); }
+        public static int RewardForLevel(int level)
+        {
+            level = Mathf.Max(0, level);
+            // generous early game: first upgrade (300 coins) is affordable after a single level
+            return level < 10 ? 300 + 40 * level : 700 + 15 * (level - 10);
+        }
 
         private static SaveData D { get { return Services.Save.Data; } }
 

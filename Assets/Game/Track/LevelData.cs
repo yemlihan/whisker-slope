@@ -209,8 +209,9 @@ namespace WhiskerSlope.Gameplay
 
         static int Diff(int i)
         {
+            if (i < 10) return 0;            // first 10 levels: gentle, so new players fall in love with the game
             if (IsHard(i)) return 3;
-            if (i < 5) return 0;
+            if (i < 15) return 1;
             if (i < 10) return 1;
             return 2;
         }

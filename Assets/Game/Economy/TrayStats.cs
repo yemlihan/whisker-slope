@@ -15,5 +15,9 @@ namespace WhiskerSlope.Economy
         }
         public static float TurboDurationBonus(string trayId) { return Level(trayId) * 0.05f; }
         public static float SteeringBonus(string trayId) { return Level(trayId) * 0.04f; }
+        /// "Slipperiness": less friction, so speed lasts longer between ramps (max -20%).
+        public static float FrictionReduction(string trayId) { return Level(trayId) * 0.05f; }
+        /// "Power": stronger ramp launches (max +24%).
+        public static float RampPower(string trayId) { return Level(trayId) * 0.06f; }
     }
 }

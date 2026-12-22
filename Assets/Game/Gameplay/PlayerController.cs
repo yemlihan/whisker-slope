@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using WhiskerSlope.Core;
+using WhiskerSlope.Economy;
 using WhiskerSlope.Track;
 
 namespace WhiskerSlope.Gameplay
@@ -60,8 +61,8 @@ namespace WhiskerSlope.Gameplay
         readonly List<Obstacle> hits = new List<Obstacle>(16);
 
         float x, y, z, vy, speed, targetX, xVel;
-        bool grounded = true, running, crashed, finished, shield, queuedSlide, subscribed, stalled;
-        float runT;
+        bool grounded = true, running, crashed, finished, shield, queuedSlide, subscribed, stalled, dying;
+        float runT, dieT, dieDecel, fricMul = 1f, powerMul = 1f;
         float slideTimer, slideBlend, squash, invuln, turboTimer, charge, rampCd, jumpBuf;
         float rollSm, yawSm, pitchSm, idleT, crashT, crashSpin;
         int pickups, coinValue = 5;
@@ -124,7 +125,8 @@ namespace WhiskerSlope.Gameplay
             int cpp = Services.Config != null ? Services.Config.CoinsPerPickup : 5;
             coinValue = cpp > 0 ? cpp : 1;
             speed = level.baseSpeed * StartBoost;
-            stalled = false; runT = 0f;
+            stalled = false; dying = false; runT = 0f;
+            ReadTray();
             havePointer = false;
             GameEvents.RaiseTurboCharge(0f);
             GameEvents.RaiseTurboActive(false);
@@ -139,7 +141,7 @@ namespace WhiskerSlope.Gameplay
             z = Mathf.Max(0f, newZ);
             y = 0f; vy = 0f; grounded = true; slideTimer = 0f; queuedSlide = false;
             speed = (lv != null ? lv.baseSpeed : 14f) * StartBoost;
-            stalled = false; runT = 0f;
+            stalled = false; dying = false; runT = 0f;
             invuln = 2f;
             crashSpin = 0f;
             if (vis != null) { vis.SetDizzy(false, 0f); vis.Root.localRotation = Quaternion.identity; }
@@ -148,7 +150,7 @@ namespace WhiskerSlope.Gameplay
 
         public void ActivateTurbo()
         {
-            if (!running || crashed || finished || turboTimer > 0f || charge < 0.999f) return;
+            if (!running || crashed || finished || dying || turboTimer > 0f || charge < 0.999f) return;
             turboTimer = TurboTime;
             SetCharge(0f);
             GameEvents.RaiseTurboActive(true);
@@ -186,7 +188,13 @@ namespace WhiskerSlope.Gameplay
 
             // speed
             runT += dt;
-            float fr = (grounded ? Friction : AirFriction) * (1f + 0.08f * lv.difficulty);
+            float fr = (grounded ? Friction : AirFriction) * (1f + 0.08f * lv.difficulty) * fricMul;
+            if (dying)
+            {
+                // after a crash the cat can't recover: speed drains to zero in about 2.6 s, then the run ends
+                dieT += dt;
+                fr = Mathf.Max(fr, dieDecel);
+            }
             if (turboTimer > 0f)
             {
                 turboTimer -= dt;
@@ -240,14 +248,14 @@ namespace WhiskerSlope.Gameplay
                         squash = Mathf.Max(squash, 0.25f);
                         break;
                     case ObstacleKind.Ramp:
-                        if (grounded && rampCd <= 0f)
+                        if (grounded && rampCd <= 0f && !dying)
                         {
                             float t = Mathf.Clamp01((z - o.min.z) / Mathf.Max(0.01f, o.max.z - o.min.z));
                             rampY = Mathf.Max(rampY, t * 0.8f);
                             if (t >= 0.85f)
                             {
                                 Launch(RampVel); rampCd = 0.4f; rampY = 0f;
-                                speed = Mathf.Min(MaxSpeed, speed + RampBoost);
+                                speed = Mathf.Min(MaxSpeed, speed + RampBoost * powerMul);
                                 squash = -1f;
                             }
                         }
@@ -266,19 +274,22 @@ namespace WhiskerSlope.Gameplay
             }
 
             if (invuln > 0f) invuln -= dt;
-            if (hitSolid && invuln <= 0f)
+            if (hitSolid && invuln <= 0f && !dying)
             {
                 if (shield) { shield = false; invuln = 1.2f; squash = 1f; }
                 else
                 {
-                    // bumping costs speed instead of ending the run
-                    speed *= (1f - HitPenalty);
-                    invuln = 1.0f; squash = 1f;
+                    // crash: speed bleeds out fast, the run ends when it reaches zero
+                    dying = true; dieT = 0f;
+                    dieDecel = Mathf.Max(speed, 6f) / 2.6f;
+                    squash = 1f;
                     if (vis != null) vis.SetAnim("Hit");
+                    GameEvents.RaiseTurboActive(false); turboTimer = 0f;
                 }
             }
 
-            if (runT > StallGrace && grounded && speed < StopSpeed) { stalled = true; DoCrash(true); return; }
+            if (dying) { if (grounded && (speed < 1.2f || dieT > 3f)) { stalled = true; DoCrash(true); return; } }
+            else if (runT > StallGrace && grounded && speed < StopSpeed) { stalled = true; DoCrash(true); return; }
 
             if (z >= lv.FinishZ)
             {
@@ -289,6 +300,14 @@ namespace WhiskerSlope.Gameplay
 
             float lat = dt > 0.0001f ? (x - prevX) / dt : 0f;
             ApplyTransform(dt, lat, sliding);
+        }
+
+        void ReadTray()
+        {
+            IInventory inv = ServicesExt.Inventory;
+            string id = inv != null ? inv.EquippedTray : null;
+            fricMul = 1f - TrayStats.FrictionReduction(id);
+            powerMul = 1f + TrayStats.RampPower(id);
         }
 
         void Launch(float v)

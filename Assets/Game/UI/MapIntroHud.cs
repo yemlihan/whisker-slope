@@ -171,6 +171,9 @@ namespace WhiskerSlope.UI
         int level;
         readonly List<string> hints = new List<string>();
         int hintIndex;
+        string guideKey;          // contextual guide (levels 1-2) that overrides the rotating hints
+        float guideT;
+        float lastProgress;
 
         protected override void Build()
         {
@@ -289,8 +292,9 @@ namespace WhiskerSlope.UI
             hints.Clear();
             hintIndex = 0;
             hintTimer = 0f;
-            if (i == 0) { hints.Add("tutorial.swipe_sides"); hints.Add("tutorial.ramp"); hints.Add("tutorial.turbo"); }
-            else if (i == 1) { hints.Add("tutorial.ramp"); }
+            guideKey = null; guideT = 0f; lastProgress = 0f;
+            if (i == 0) { hints.Add("tutorial.swipe_sides"); hints.Add("tutorial.ramp"); }
+            else if (i == 1) { hints.Add("tutorial.ramp"); hints.Add("tutorial.turbo"); }
             else if (i == 2) { hints.Add("tutorial.swipe_sides"); hints.Add("tutorial.turbo"); }
             ShowHint();
         }
@@ -306,15 +310,43 @@ namespace WhiskerSlope.UI
         }
 
         void OnCoins(int total) { coinPill.SetValue(total); }
-        void OnProgress(float p) { bar.Value = p; SetPaw(p); }
+        void OnProgress(float p)
+        {
+            bar.Value = p; SetPaw(p);
+            lastProgress = p;
+            if (level > 1 || guideT > 0f) return;           // guide only on the first two levels
+            WhiskerSlope.Gameplay.LevelData lv = WhiskerSlope.Gameplay.LevelCatalog.Get(level);
+            float z = p * lv.FinishZ;
+            for (int c = 0; c < lv.chunks.Length; c++)
+            {
+                if (lv.chunks[c] != WhiskerSlope.Gameplay.ChunkPattern.RampWithCoins) continue;
+                float rz = c * WhiskerSlope.Track.ChunkLayout.ChunkLen + 6f;
+                float d = rz - z;
+                if (d > 0f && d < 60f) { SetGuide("tutorial.ramp_ahead", 2.4f); break; }
+                if (d >= 60f) break;
+            }
+        }
+
+        void SetGuide(string key, float seconds)
+        {
+            guideKey = key; guideT = seconds;
+            hintText.SetKey(key);
+            hintRoot.SetActive(true);
+        }
         void OnCharge(float c) { charge = Mathf.Clamp01(c); turboFill.fillAmount = charge; }
         void OnTurboActive(bool a) { turboActive = a; }
         void OnSpeed(float kmh)
         {
             int k = Mathf.RoundToInt(kmh);
             if (k == lastKmh) return;
+            int prevKmh = lastKmh;
             lastKmh = k;
             speedText.SetKey("hud.kmh", k);
+            if (level <= 1 && prevKmh >= 0)
+            {
+                if (k - prevKmh >= 18) SetGuide("tutorial.ramp_good", 3f);                              // just hit a ramp
+                else if (k < 45 && lastProgress > 0.04f && guideT <= 0f) SetGuide("tutorial.low_speed", 3f);  // running out of speed
+            }
         }
 
         void SetPaw(float p)
@@ -342,6 +374,12 @@ namespace WhiskerSlope.UI
             turboGlow.color = gc;
             turboBtn.Pulse = (charge >= 0.999f && !turboActive);
 
+            if (guideT > 0f)
+            {
+                guideT -= Time.unscaledDeltaTime;
+                if (guideT <= 0f) { guideKey = null; hintTimer = 0f; ShowHint(); }
+                return;
+            }
             if (hintRoot.activeSelf)
             {
                 hintTimer += Time.unscaledDeltaTime;

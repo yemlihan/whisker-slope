@@ -27,6 +27,12 @@ namespace WhiskerSlope.Gameplay
                     BoxR(t, white, V(0, 0.46f, 0), V(0.3f, 0.2f, 4.0f), V(-11.3f, 0, 0));
                     Box(t, Rgb(40, 90, 160), V(0, 0.12f, -0.9f), V(2.6f, 0.24f, 2.2f));
                     break;
+                case "ramp_marker":
+                    Cone(t, Rgb(255, 214, 40), V(0, 3.2f, 0), V(0.9f, 0.7f, 0.5f), V(180f, 0, 0));
+                    Cone(t, Rgb(255, 190, 30), V(0, 4.0f, 0), V(0.9f, 0.7f, 0.5f), V(180f, 0, 0));
+                    Cone(t, Rgb(255, 160, 20), V(0, 4.8f, 0), V(0.9f, 0.7f, 0.5f), V(180f, 0, 0));
+                    t.gameObject.AddComponent<RampMarkerBob>();
+                    break;
                 case ArtKind.Lamp:
                     Cyl(t, Rgb(60, 70, 90), V(0, 2.2f, 0), V(0.2f, 2.2f, 0.2f));
                     Sphere(t, Rgb(255, 225, 130), V(0, 4.5f, 0), V(0.55f, 0.55f, 0.55f));

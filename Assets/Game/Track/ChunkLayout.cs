@@ -49,6 +49,7 @@ namespace WhiskerSlope.Track
         public static void BuildObstacles(LevelData lv, int idx, List<Placement> l)
         {
             if (lv == null || lv.chunks == null || idx < 0 || idx >= lv.chunks.Length) return;
+            int start = l.Count;
             ChunkPattern pat = lv.chunks[idx];
             System.Random rng = new System.Random(lv.seed * 100003 + idx * 7919 + 11);
             float W = lv.roadWidth;
@@ -93,6 +94,7 @@ namespace WhiskerSlope.Track
                     float rx = R(rng, -hw * 0.5f, hw * 0.5f);
                     float rs = 1.7f;                                   // wide ramp: easy to steer onto
                     Add(l, "ramp", rx, 6f, 0f, rs, 1f, 0f, false);
+                    Add(l, "ramp_marker", rx, 6f, 0f, 1f, 1f, 0f, true);   // floating arrows above the ramp
                     // energy line leading into the ramp
                     for (float zz = 0.8f; zz < 5f; zz += 1.4f) Coin(l, rx, zz, 0.7f);
                     float v = lv.baseSpeed * 1.25f;
@@ -187,6 +189,14 @@ namespace WhiskerSlope.Track
                 }
                 default:
                     break;
+            }
+
+            // fewer coins (each is worth more): keep every second one
+            int ci = 0;
+            for (int k = start; k < l.Count; k++)
+            {
+                if (l[k].kind != "coin") continue;
+                if ((ci++ & 1) == 1) { l.RemoveAt(k); k--; }
             }
         }
 

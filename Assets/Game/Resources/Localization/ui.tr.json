@@ -143,6 +143,18 @@
   {
    "k": "tutorial.ramp",
    "v": "Hızını korumak için rampalara gir!"
+  },
+  {
+   "k": "tutorial.ramp_ahead",
+   "v": "Rampa geliyor! Üstüne gir, hız kazan!"
+  },
+  {
+   "k": "tutorial.ramp_good",
+   "v": "Harika! Rampalar sana hız verir!"
+  },
+  {
+   "k": "tutorial.low_speed",
+   "v": "Hızın düşüyor! Bir sonraki rampayı yakala!"
   }
  ]
 }

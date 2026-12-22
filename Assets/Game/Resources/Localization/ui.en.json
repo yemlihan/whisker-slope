@@ -143,6 +143,18 @@
   {
    "k": "tutorial.ramp",
    "v": "Hit the ramps to keep your speed!"
+  },
+  {
+   "k": "tutorial.ramp_ahead",
+   "v": "Ramp ahead! Steer onto it to speed up!"
+  },
+  {
+   "k": "tutorial.ramp_good",
+   "v": "Great! Ramps give you speed!"
+  },
+  {
+   "k": "tutorial.low_speed",
+   "v": "You are slowing down! Catch the next ramp!"
   }
  ]
 }

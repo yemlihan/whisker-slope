@@ -139,6 +139,14 @@ namespace WhiskerSlope.UI
             UIB.At(daily.GetComponent<RectTransform>(), 1f, 0.5f, -24, -380, 200, 220);
             UIB.MirrorIfRtl(daily.GetComponent<RectTransform>());
 
+            if (OfferPopup.Available)
+            {
+                var offer = GlossyButton.Create(Safe, "Offer", BtnColor.Orange, "offer.short", 200, 220, 34, "daily", () => ui.OpenPopup<OfferPopup>(), true);
+                UIB.At(offer.GetComponent<RectTransform>(), 0f, 0.5f, 24, 120, 200, 220);
+                UIB.MirrorIfRtl(offer.GetComponent<RectTransform>());
+                offer.Pulse = true;
+            }
+
             var d = UIB.Img(daily.transform, "Dot", UISprites.FlatCircle(UIC.Red), Color.white, false);
             UIB.At(d.rectTransform, 1f, 1f, 14, 14, 54, 54);
             dot = d.gameObject;
@@ -149,7 +157,16 @@ namespace WhiskerSlope.UI
             if (levelText != null) levelText.SetKey("home.level", UIData.Highest + 1);
         }
 
-        public override void OnShow() { Refresh(); }
+        static bool offerShownThisSession;
+        public override void OnShow()
+        {
+            Refresh();
+            if (!offerShownThisSession && UIData.Highest >= 1 && OfferPopup.Available)
+            {
+                offerShownThisSession = true;
+                ui.OpenPopup<OfferPopup>();
+            }
+        }
 
         void Update()
         {

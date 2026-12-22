@@ -107,6 +107,21 @@ namespace WhiskerSlope.Track
                     }
                     break;
                 }
+                case ChunkPattern.RampAtEnd:
+                {
+                    float rx = R(rng, -hw * 0.4f, hw * 0.4f);
+                    Add(l, "ramp", rx, 19.2f, 0f, 2.0f, 1f, 0f, false);
+                    Add(l, "ramp_marker", rx, 19.2f, 0f, 1f, 1f, 0f, true);
+                    for (float zz = 3f; zz < 17f; zz += 3.2f) Coin(l, rx, zz, 0.7f);
+                    break;
+                }
+                case ChunkPattern.BoostPad:
+                {
+                    float px = R(rng, -hw * 0.7f, hw * 0.7f);
+                    Add(l, "pad", px, 11f, 0f, 1f, 1f, 0f, false);
+                    for (float zz = 3f; zz < 9f; zz += 2.2f) Coin(l, px, zz, 0.7f);
+                    break;
+                }
                 case ChunkPattern.LowBridge:
                 {
                     int n = d >= 2 ? 2 : 1;
@@ -191,6 +206,13 @@ namespace WhiskerSlope.Track
                     break;
             }
 
+            // nothing floats over the void at the start of a gap chunk
+            float gm = lv.GapOfChunk(idx);
+            if (gm > 0f)
+            {
+                for (int k = l.Count - 1; k >= start; k--) if (l[k].z < gm + 0.5f) l.RemoveAt(k);
+            }
+
             // fewer coins (each is worth more): keep every second one
             int ci = 0;
             for (int k = start; k < l.Count; k++)
@@ -205,6 +227,7 @@ namespace WhiskerSlope.Track
 
         public static void BuildDressing(LevelData lv, int idx, List<Placement> l)
         {
+            if (lv.KindAt(idx) == SegKind.Room) return;      // walls of the room, no street scenery
             System.Random rng = new System.Random(idx * 1013 + 5 + lv.seed * 17);
             float rh = lv.roadWidth * 0.5f;
             for (int s = -1; s <= 1; s += 2)

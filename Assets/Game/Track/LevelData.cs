@@ -6,7 +6,21 @@ namespace WhiskerSlope.Gameplay
 {
     public enum ChunkPattern
     {
-        Empty, BoxesScattered, CarsParked, RampWithCoins, LowBridge, JumpBarrier, Zigzag, CoinLine, CoinArc, NarrowPassage
+        Empty, BoxesScattered, CarsParked, RampWithCoins, LowBridge, JumpBarrier, Zigzag, CoinLine, CoinArc, NarrowPassage,
+        RampAtEnd,   // big launch ramp at the end of the chunk (leads over a gap)
+        BoostPad     // flat pad beside the line: speed only, no launch
+    }
+
+    public enum SegKind : byte { Slope, Gap, Room }
+
+    /// One 24 m chunk of the course: shape (slope / gap / room) plus what is placed on it.
+    public struct CourseChunk
+    {
+        public SegKind kind;
+        public float slope;     // dy/dz, negative = downhill
+        public float gapM;      // void length at the start of the chunk (0 = none)
+        public float dy;        // height step applied where the solid part starts (landing height change)
+        public ChunkPattern pat;
     }
 
     public class LevelData
@@ -21,7 +35,81 @@ namespace WhiskerSlope.Gameplay
         public ChunkPattern[] chunks;  // last entry is the empty run-out chunk after the finish line
         public int totalCoins;         // number of coin pickups in the level
 
+        // ---- course shape (one entry per chunk; null arrays = flat ground) ----
+        public SegKind[] kinds;
+        public float[] slopes, gaps, h0, fall;
+
+        public const float Void = -9999f;
         public float FinishZ { get { return lengthM; } }
+
+        int Idx(float z)
+        {
+            int n = slopes != null ? slopes.Length : 0;
+            if (n == 0) return 0;
+            int i = Mathf.FloorToInt(z / ChunkLayout.ChunkLen);
+            return Mathf.Clamp(i, 0, n - 1);
+        }
+
+        public SegKind KindAt(int i) { return kinds == null ? SegKind.Slope : kinds[Mathf.Clamp(i, 0, kinds.Length - 1)]; }
+        public float SlopeOfChunk(int i) { return slopes == null ? 0f : slopes[Mathf.Clamp(i, 0, slopes.Length - 1)]; }
+        public float GapOfChunk(int i) { return gaps == null ? 0f : gaps[Mathf.Clamp(i, 0, gaps.Length - 1)]; }
+        public float H0OfChunk(int i) { return h0 == null ? 0f : h0[Mathf.Clamp(i, 0, h0.Length - 1)]; }
+
+        /// Absolute ground height at z, or Void inside a gap.
+        public float GroundAt(float z)
+        {
+            if (slopes == null) return 0f;
+            int i = Idx(z);
+            float local = z - i * ChunkLayout.ChunkLen;
+            if (z >= 0f && local < gaps[i]) return Void;
+            return h0[i] + slopes[i] * (local - gaps[i]);
+        }
+
+        /// Ground height, or the landing height of the chunk when z is inside a gap (for placing scenery).
+        public float SurfaceAt(float z)
+        {
+            float g = GroundAt(z);
+            return g <= Void + 1f ? H0OfChunk(Idx(z)) : g;
+        }
+
+        public float SlopeAt(float z) { return slopes == null ? 0f : slopes[Idx(z)]; }
+
+        /// Below this height inside a gap the cat has fallen.
+        public float FallY(float z) { return fall == null ? -50f : fall[Idx(z)]; }
+
+        /// A solid, non-gap z at least 'back' metres before z (used when continuing after a crash).
+        public float SafeZ(float z, float back)
+        {
+            if (slopes == null) return Mathf.Max(0f, z - back);
+            int i = Idx(Mathf.Max(0f, z - back));
+            while (i > 0 && (kinds[i] != SegKind.Slope || gaps[i] > 0f)) i--;
+            return i * ChunkLayout.ChunkLen + 2f;
+        }
+
+        public void BuildCourse(List<CourseChunk> list)
+        {
+            int n = list.Count;
+            chunks = new ChunkPattern[n];
+            kinds = new SegKind[n];
+            slopes = new float[n];
+            gaps = new float[n];
+            h0 = new float[n];
+            fall = new float[n];
+            float L = ChunkLayout.ChunkLen;
+            float h = 0f;
+            for (int i = 0; i < n; i++)
+            {
+                CourseChunk c = list[i];
+                chunks[i] = c.pat;
+                kinds[i] = c.kind;
+                slopes[i] = c.slope;
+                gaps[i] = c.gapM;
+                float landing = h + c.dy;
+                h0[i] = landing;
+                fall[i] = c.gapM > 0f ? Mathf.Min(h, landing) - 2.5f : -9999f;
+                h = landing + c.slope * (L - c.gapM);
+            }
+        }
     }
 
     public static class LevelCatalog
@@ -58,7 +146,9 @@ namespace WhiskerSlope.Gameplay
                     menu.roadWidth = 10f;
                     menu.seed = 99;
                     menu.difficulty = 0;
-                    menu.chunks = new ChunkPattern[41];
+                    var flat = new List<CourseChunk>();
+                    for (int k = 0; k < 41; k++) { CourseChunk c = new CourseChunk(); c.pat = ChunkPattern.Empty; flat.Add(c); }
+                    menu.BuildCourse(flat);
                     menu.totalCoins = 0;
                 }
                 return menu;
@@ -73,6 +163,53 @@ namespace WhiskerSlope.Gameplay
             return 2;
         }
 
+        // ---------- course building blocks ----------
+        static void Add(List<CourseChunk> l, SegKind kind, float slope, ChunkPattern pat, float gapM, float dy)
+        {
+            CourseChunk c;
+            c.kind = kind; c.slope = slope; c.pat = pat; c.gapM = gapM; c.dy = dy;
+            l.Add(c);
+        }
+
+        static ChunkPattern Pick(System.Random rng, List<ChunkPattern> allowed)
+        {
+            return allowed[rng.Next(allowed.Count)];
+        }
+
+        /// n chunks of ground with obstacles to dodge.
+        static void Run(List<CourseChunk> l, System.Random rng, List<ChunkPattern> allowed, int n, float slope, double breath)
+        {
+            for (int k = 0; k < n; k++)
+            {
+                ChunkPattern p;
+                if (rng.NextDouble() < breath) p = rng.Next(2) == 0 ? ChunkPattern.CoinLine : ChunkPattern.CoinArc;
+                else p = Pick(rng, allowed);
+                Add(l, SegKind.Slope, slope, p, 0f, 0f);
+            }
+        }
+
+        /// Flat stretch where speed drains: the ramp at the end is the only way to get it back.
+        static void Valley(List<CourseChunk> l, System.Random rng, List<ChunkPattern> allowed, int n, double breath)
+        {
+            for (int k = 0; k < n; k++)
+            {
+                ChunkPattern p = rng.NextDouble() < breath + 0.2 ? ChunkPattern.CoinLine : Pick(rng, allowed);
+                Add(l, SegKind.Slope, 0.0f, p, 0f, 0f);
+            }
+        }
+
+        static void BoostRamp(List<CourseChunk> l) { Add(l, SegKind.Slope, -0.06f, ChunkPattern.RampWithCoins, 0f, 0f); }
+
+        /// Ramp, then through a window into a room and out of the back window onto the street below.
+        static void WindowSet(List<CourseChunk> l, System.Random rng, List<ChunkPattern> allowed, int rooms, float gapIn, float gapOut, float dropOut)
+        {
+            Add(l, SegKind.Slope, -0.04f, ChunkPattern.RampAtEnd, 0f, 0f);
+            Add(l, SegKind.Room, -0.02f, ChunkPattern.CoinLine, gapIn, 0f);
+            for (int k = 1; k < rooms; k++)
+                Add(l, SegKind.Room, -0.02f, k % 2 == 1 ? ChunkPattern.BoxesScattered : ChunkPattern.CoinLine, 0f, 0f);
+            Add(l, SegKind.Gap, -0.30f, ChunkPattern.Empty, gapOut, -dropOut);
+        }
+
         static LevelData Build(int i)
         {
             LevelData lv = new LevelData();
@@ -80,45 +217,53 @@ namespace WhiskerSlope.Gameplay
             lv.seed = i;
             lv.difficulty = Diff(i);
             float t = i / 19f;
-            lv.baseSpeed = Mathf.Lerp(14f, 24f, t);
-            lv.roadWidth = Mathf.Lerp(11f, 8.5f, t);
-            int main = Mathf.CeilToInt((450f + 40f * i) / ChunkLayout.ChunkLen);
-            lv.lengthM = main * ChunkLayout.ChunkLen;
-            lv.chunks = new ChunkPattern[main + 1];
+            lv.baseSpeed = Mathf.Lerp(16f, 22f, t);
+            lv.roadWidth = Mathf.Lerp(11f, 9f, t);
 
             System.Random rng = new System.Random(i * 7919 + 17);
             List<ChunkPattern> allowed = new List<ChunkPattern>();
-            // momentum game: only side-dodging obstacles (no jump / duck), ramps are the rhythm
             allowed.Add(ChunkPattern.BoxesScattered);
             if (i >= 1) allowed.Add(ChunkPattern.CarsParked);
             if (i >= 3) allowed.Add(ChunkPattern.Zigzag);
             if (i >= 5) allowed.Add(ChunkPattern.NarrowPassage);
             if (lv.difficulty >= 2) allowed.Add(ChunkPattern.CarsParked);
-            int rampGap = i < 10 ? 2 : 3;          // a ramp every 2 (later 3) chunks
 
-            double breath = 0.3;
-            if (i < 5) breath = 0.5;
-            else if (lv.difficulty == 3) breath = 0.15;
-            else if (i < 10) breath = 0.35;
+            double breath = i < 5 ? 0.5 : (lv.difficulty == 3 ? 0.15 : 0.3);
+            int target = Mathf.CeilToInt((30f + 3f * i) * 22f / ChunkLayout.ChunkLen);   // seconds x typical m/s
+            List<CourseChunk> c = new List<CourseChunk>(target + 16);
 
-            ChunkPattern prev = ChunkPattern.Empty;
-            for (int c = 0; c < lv.chunks.Length; c++)
+            // steep start: the cat is released at the top of the slope and gathers speed
+            Add(c, SegKind.Slope, -0.30f, ChunkPattern.Empty, 0f, 0f);
+            Add(c, SegKind.Slope, -0.26f, ChunkPattern.CoinLine, 0f, 0f);
+            Add(c, SegKind.Slope, -0.20f, ChunkPattern.BoxesScattered, 0f, 0f);
+
+            int stanza = 0;
+            while (c.Count < target)
             {
-                ChunkPattern p;
-                if (c == 0 || c >= main) p = ChunkPattern.Empty;
-                else if (c % rampGap == 1) p = ChunkPattern.RampWithCoins;
-                else if (prev == ChunkPattern.RampWithCoins) p = ChunkPattern.CoinLine;
-                else if (rng.NextDouble() < breath)
+                bool window = i >= 2 && stanza % 3 == 2;
+                if (window)
                 {
-                    int r = rng.Next(4);
-                    if (r == 0) p = ChunkPattern.Empty;
-                    else if (r == 3 && i >= 1) p = ChunkPattern.CoinArc;
-                    else p = ChunkPattern.CoinLine;
+                    Valley(c, rng, allowed, 1, breath);
+                    float gapIn = Mathf.Lerp(12f, 20f, t);
+                    WindowSet(c, rng, allowed, 1 + (i >= 8 ? 1 : 0), gapIn, Mathf.Lerp(10f, 14f, t), 4f + 2f * rng.Next(2));
+                    Run(c, rng, allowed, 2, -0.16f, breath);
                 }
-                else p = allowed[rng.Next(allowed.Count)];
-                lv.chunks[c] = p;
-                prev = p;
+                else
+                {
+                    Run(c, rng, allowed, 1 + rng.Next(2), -0.16f, breath);
+                    if (i >= 1 && rng.NextDouble() < 0.5) Add(c, SegKind.Slope, -0.04f, ChunkPattern.BoostPad, 0f, 0f);
+                    Valley(c, rng, allowed, 1 + (i >= 6 ? 1 : 0), breath);
+                    BoostRamp(c);
+                    Run(c, rng, allowed, 1, -0.16f, breath);
+                }
+                stanza++;
             }
+            // last stretch + the empty run-out chunk after the finish line
+            Add(c, SegKind.Slope, -0.10f, ChunkPattern.CoinLine, 0f, 0f);
+            Add(c, SegKind.Slope, -0.05f, ChunkPattern.Empty, 0f, 0f);
+            int main = c.Count - 1;
+            lv.lengthM = main * ChunkLayout.ChunkLen;
+            lv.BuildCourse(c);
             lv.totalCoins = ChunkLayout.CountCoins(lv);
             return lv;
         }

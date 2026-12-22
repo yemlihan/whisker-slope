@@ -155,6 +155,10 @@
   {
    "k": "tutorial.low_speed",
    "v": "You are slowing down! Catch the next ramp!"
+  },
+  {
+   "k": "intro.tap",
+   "v": "TAP TO SLIDE!"
   }
  ]
 }

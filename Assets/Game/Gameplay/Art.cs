@@ -251,6 +251,7 @@ namespace WhiskerSlope.Gameplay
                 case ArtKind.Bridge: return I(ObstacleKind.High, 1.6f, 0.5f, 0.4f, 1.4f, false);
                 case ArtKind.Barrier: return I(ObstacleKind.Low, 1.2f, 0.4f, 0.2f, 0.4f, true);
                 case ArtKind.Wall: return I(ObstacleKind.Solid, 0.5f, 0.8f, 0.5f, 0.8f, true);
+                case "pad": return I(ObstacleKind.Boost, 1.1f, 0.15f, 1.5f, 0.15f, false);
                 case ArtKind.Coin: return I(ObstacleKind.Coin, 0.5f, 0.5f, 0.5f, 0f, false);
                 case ArtKind.BuildingA: return I(ObstacleKind.Decor, 5.5f, 5f, 4f, 0f, false);
                 case ArtKind.BuildingB: return I(ObstacleKind.Decor, 5.5f, 7f, 4f, 0f, false);

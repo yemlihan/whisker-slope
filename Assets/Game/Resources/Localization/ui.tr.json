@@ -155,6 +155,10 @@
   {
    "k": "tutorial.low_speed",
    "v": "Hızın düşüyor! Bir sonraki rampayı yakala!"
+  },
+  {
+   "k": "intro.tap",
+   "v": "DOKUN VE KAY!"
   }
  ]
 }

@@ -121,6 +121,7 @@ namespace WhiskerSlope.Gameplay
             pendingCrashEvt = false; pendingDoneEvt = false;
             HideIntroShadow();
             track.Begin(LevelCatalog.Menu);
+            player.SetLevel(LevelCatalog.Menu);
             player.ShowIdle();
             shake = 0f;
         }
@@ -159,6 +160,7 @@ namespace WhiskerSlope.Gameplay
             pendingCrashEvt = false; pendingDoneEvt = false;
             shake = 0f;
             track.Begin(level);
+            player.SetLevel(level);
             player.ShowIdle();               // cat waits on the tray until BeginRun()
             GameEvents.RaiseLevelStarted(currentLevel);
             Ev("level_start", 0f);
@@ -321,8 +323,7 @@ namespace WhiskerSlope.Gameplay
             introShadow.transform.position = new Vector3(Mathf.Lerp(-15f, 11f, u), 0.05f, 3f);
             introShadow.transform.localScale = new Vector3(2.4f, 0.04f, 9f);
             player.Visual.SetHop((introT - 1.4f) / 1.0f);
-            player.IdleTick(0f);
-            if (introT >= IntroLength) BeginRun();
+            player.IdleTick(0f);          // the cat waits on the tray until the player taps
         }
 
         void HideIntroShadow()
@@ -350,15 +351,20 @@ namespace WhiskerSlope.Gameplay
             {
                 float u = Mathf.Clamp01(introT / IntroLength);
                 float s = u * u * (3f - 2f * u);
-                pos = Vector3.Lerp(pp + new Vector3(3.2f, 2f, -5f), BehindPos(pp, 0f), s);
-                look = Vector3.Lerp(pp + new Vector3(0f, 0.9f, 0f), BehindLook(pp, 0f), s);
+                camGY = pp.y; camLY = level != null ? level.SurfaceAt(pp.z + 9f) : pp.y;
+                pos = Vector3.Lerp(pp + new Vector3(3.2f, 2f, -5f), BehindPos(pp, 0f, camGY), s);
+                look = Vector3.Lerp(pp + new Vector3(0f, 0.9f, 0f), BehindLook(pp, camLY), s);
                 fovT = 58f;
             }
             else
             {
                 camX = Mathf.Lerp(camX, pp.x * 0.6f, 1f - Mathf.Exp(-6f * dt));
-                pos = BehindPos(pp, camX);
-                look = BehindLook(pp, 0f);
+                float gy = level != null ? level.SurfaceAt(pp.z) : 0f;
+                float gl = level != null ? level.SurfaceAt(pp.z + 9f) : 0f;
+                camGY = Mathf.Lerp(camGY, gy, 1f - Exp6(dt));
+                camLY = Mathf.Lerp(camLY, gl, 1f - Exp6(dt));
+                pos = BehindPos(pp, camX, camGY);
+                look = BehindLook(pp, camLY);
                 float sp = Mathf.Clamp01((player.Speed - 12f) / 16f);
                 fovT = 60f + sp * 10f + (player.TurboActive ? 8f : 0f);
             }
@@ -378,14 +384,18 @@ namespace WhiskerSlope.Gameplay
             cam.transform.rotation = Quaternion.LookRotation(fwd);
         }
 
-        static Vector3 BehindPos(Vector3 pp, float cx)
+        float camGY, camLY;
+        static float Exp6(float dt) { return Mathf.Exp(-6f * dt); }
+
+        // gy = smoothed ground height under the cat, so jumps lift the camera only part of the way
+        static Vector3 BehindPos(Vector3 pp, float cx, float gy)
         {
-            return new Vector3(cx, 3.0f + pp.y * 0.4f, pp.z - 5.6f);
+            return new Vector3(cx, gy + 3.0f + (pp.y - gy) * 0.4f, pp.z - 5.6f);
         }
 
-        static Vector3 BehindLook(Vector3 pp, float unused)
+        static Vector3 BehindLook(Vector3 pp, float aheadGround)
         {
-            return new Vector3(pp.x * 0.75f, 1.2f + pp.y * 0.3f, pp.z + 8f);
+            return new Vector3(pp.x * 0.75f, aheadGround + 1.2f + (pp.y - aheadGround) * 0.3f, pp.z + 8f);
         }
 
         void OnApplicationPause(bool paused)

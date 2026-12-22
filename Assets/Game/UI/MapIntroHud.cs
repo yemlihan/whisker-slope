@@ -144,13 +144,22 @@ namespace WhiskerSlope.UI
             }, false);
             UIB.At(skip.GetComponent<RectTransform>(), 1f, 1f, -24, -24, 260, 100);
             UIB.MirrorIfRtl(skip.GetComponent<RectTransform>());
+
+            var tap = UIB.Img(Safe, "TapHint", UISprites.Pill(null, new Color(0.1f, 0.2f, 0.38f, 0.92f), new Color(0.08f, 0.15f, 0.3f, 0.92f), UIC.Navy), Color.white, false);
+            UIB.At(tap.rectTransform, 0.5f, 0.22f, 0, 0, 820, 130);
+            var tt = UIB.LText(tap.transform, "Txt", "intro.tap", 56, Color.white, TextAnchor.MiddleCenter, true);
+            UIB.Stretch(tt.GetComponent<RectTransform>());
+            tapHint = tap.rectTransform;
         }
+
+        RectTransform tapHint;
 
         public override void OnShow() { timeout = 0f; }
 
         void Update()
         {
             timeout += Time.unscaledDeltaTime;
+            if (tapHint != null) tapHint.localScale = Vector3.one * (1f + 0.05f * Mathf.Sin(timeout * 5f));
             if (Services.Flow == null || Services.Flow.IsPlaying) ui.Show<HudScreen>();
         }
     }
@@ -319,8 +328,8 @@ namespace WhiskerSlope.UI
             float z = p * lv.FinishZ;
             for (int c = 0; c < lv.chunks.Length; c++)
             {
-                if (lv.chunks[c] != WhiskerSlope.Gameplay.ChunkPattern.RampWithCoins) continue;
-                float rz = c * WhiskerSlope.Track.ChunkLayout.ChunkLen + 6f;
+                if (lv.chunks[c] != WhiskerSlope.Gameplay.ChunkPattern.RampWithCoins && lv.chunks[c] != WhiskerSlope.Gameplay.ChunkPattern.RampAtEnd) continue;
+                float rz = c * WhiskerSlope.Track.ChunkLayout.ChunkLen + (lv.chunks[c] == WhiskerSlope.Gameplay.ChunkPattern.RampAtEnd ? 19f : 6f);
                 float d = rz - z;
                 if (d > 0f && d < 60f) { SetGuide("tutorial.ramp_ahead", 2.4f); break; }
                 if (d >= 60f) break;

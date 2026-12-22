@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace WhiskerSlope.Track
 {
-    public enum ObstacleKind { Decor, Solid, Low, High, Ramp, Coin }
+    public enum ObstacleKind { Decor, Solid, Low, High, Ramp, Coin, Boost }
 
     /// Pooled world object. Collision box is stored as a world-space AABB (min/max), set when placed.
     public class Obstacle : MonoBehaviour

@@ -28,10 +28,11 @@ namespace WhiskerSlope.Gameplay
         public const float MaxLateralSpeed = 11f;  // metres/second side to side
         public const float MaxLead = 1.4f;
         // momentum model: speed bleeds away, ramps give it back, running dry ends the run
-        public const float Friction = 2.8f;        // m/s lost per second on the ground
+        public const float Friction = 2.4f;        // m/s lost per second on the ground
+        public const float SlopeGravity = 14f;     // m/s^2 gained per unit of downhill slope
         public const float AirFriction = 0.8f;     // much less while flying
         public const float RampBoost = 9f;         // m/s added by a ramp launch
-        public const float MaxSpeed = 30f;
+        public const float MaxSpeed = 28f;
         public const float StopSpeed = 4f;         // below this (after the grace period) the cat stalls
         public const float StallGrace = 3f;
         public const float HitPenalty = 0.45f;     // fraction of speed lost when bumping into something
@@ -104,13 +105,15 @@ namespace WhiskerSlope.Gameplay
         }
 
         // ---------- lifecycle ----------
+        public void SetLevel(LevelData level) { lv = level; }
+
         public void ShowIdle()
         {
             running = false; crashed = false; finished = false;
-            x = 0f; y = 0f; z = 0f; vy = 0f; speed = 0f; targetX = 0f; xVel = 0f;
+            x = 0f; z = 0f; y = lv != null ? lv.SurfaceAt(0f) : 0f; vy = 0f; speed = 0f; targetX = 0f; xVel = 0f;
             grounded = true; shield = false; invuln = 0f; turboTimer = 0f; charge = 0f;
             slideTimer = 0f; slideBlend = 0f; squash = 0f; idleT = 0f;
-            transform.position = Vector3.zero;
+            transform.position = new Vector3(0f, y, 0f);
             if (vis != null) { vis.ResetPose(); vis.SetShield(false); }
             EnsureSubscribed();
         }
@@ -138,8 +141,8 @@ namespace WhiskerSlope.Gameplay
         public void Revive(float newZ)
         {
             crashed = false; finished = false; running = true;
-            z = Mathf.Max(0f, newZ);
-            y = 0f; vy = 0f; grounded = true; slideTimer = 0f; queuedSlide = false;
+            z = lv != null ? lv.SafeZ(newZ, 0f) : Mathf.Max(0f, newZ);
+            y = lv != null ? lv.SurfaceAt(z) : 0f; vy = 0f; grounded = true; slideTimer = 0f; queuedSlide = false;
             speed = (lv != null ? lv.baseSpeed : 14f) * StartBoost;
             stalled = false; dying = false; runT = 0f;
             invuln = 2f;
@@ -201,7 +204,9 @@ namespace WhiskerSlope.Gameplay
                 speed += 16f * dt;                       // turbo pushes hard against friction
                 if (turboTimer <= 0f) { turboTimer = 0f; GameEvents.RaiseTurboActive(false); }
             }
-            speed = Mathf.Clamp(speed - fr * dt, 0f, MaxSpeed);
+            float slopeNow = lv.SlopeAt(z);
+            float slopeAcc = grounded ? -slopeNow * SlopeGravity : 0f;      // downhill pulls, uphill drags
+            speed = Mathf.Clamp(speed + (slopeAcc - fr) * dt, 0f, MaxSpeed);
             z += speed * dt;
 
             // lateral
@@ -212,19 +217,31 @@ namespace WhiskerSlope.Gameplay
             x = Mathf.SmoothDamp(x, targetX, ref xVel, 0.11f, MaxLateralSpeed, dt);
             x = Mathf.Clamp(x, -half, half);
 
-            // vertical
+            // vertical: the ground is the course profile, gaps are holes
             if (jumpBuf > 0f) jumpBuf -= dt;
             if (rampCd > 0f) rampCd -= dt;
+            float gnd = lv.GroundAt(z);
+            bool inVoid = gnd <= LevelData.Void + 1f;
+            if (grounded && inVoid) { grounded = false; vy = Mathf.Min(0f, speed * slopeNow); }   // rolled off the edge
             if (!grounded)
             {
                 vy -= Gravity * dt;
                 y += vy * dt;
                 SetCharge(charge + AirChargePerSec * dt);
-                if (y <= 0f)
+                if (inVoid)
                 {
-                    y = 0f; vy = 0f; grounded = true; squash = 1f;
-                    if (queuedSlide) { queuedSlide = false; slideTimer = SlideTime; }
-                    else if (jumpBuf > 0f) { jumpBuf = 0f; Jump(); }
+                    if (y < lv.FallY(z)) { stalled = true; DoCrash(true); return; }      // fell into the gap
+                }
+                else if (y <= gnd)
+                {
+                    float pen = gnd - y;
+                    y = gnd; vy = 0f; grounded = true; squash = 1f;
+                    if (pen > 1.2f && !dying && invuln <= 0f)
+                    {
+                        // slammed into the far wall of a gap
+                        dying = true; dieT = 0f; dieDecel = Mathf.Max(speed, 6f) / 2.6f;
+                        if (vis != null) vis.SetAnim("Hit");
+                    }
                 }
             }
             if (slideTimer > 0f) slideTimer -= dt;
@@ -254,10 +271,18 @@ namespace WhiskerSlope.Gameplay
                             rampY = Mathf.Max(rampY, t * 0.8f);
                             if (t >= 0.85f)
                             {
-                                Launch(RampVel); rampCd = 0.4f; rampY = 0f;
                                 speed = Mathf.Min(MaxSpeed, speed + RampBoost * powerMul);
+                                Launch(Mathf.Clamp((speed * 0.62f + 1f) * powerMul, 9f, 26f));
+                                rampCd = 0.4f; rampY = 0f;
                                 squash = -1f;
                             }
+                        }
+                        break;
+                    case ObstacleKind.Boost:
+                        if (grounded && rampCd <= 0f && !dying)
+                        {
+                            speed = Mathf.Min(MaxSpeed, speed + 7f * powerMul);
+                            rampCd = 0.5f; squash = -0.6f;
                         }
                         break;
                     case ObstacleKind.Solid:
@@ -267,10 +292,11 @@ namespace WhiskerSlope.Gameplay
                         break;
                 }
             }
-            if (grounded)
+            if (grounded && !inVoid)
             {
-                if (rampY > y) y = rampY;
-                else y = Mathf.MoveTowards(y, rampY, dt * 10f);
+                float want = gnd + rampY;
+                if (want > y) y = want;
+                else y = Mathf.MoveTowards(y, want, dt * 10f + Mathf.Abs(slopeNow) * speed * dt);
             }
 
             if (invuln > 0f) invuln -= dt;
@@ -300,6 +326,13 @@ namespace WhiskerSlope.Gameplay
 
             float lat = dt > 0.0001f ? (x - prevX) / dt : 0f;
             ApplyTransform(dt, lat, sliding);
+        }
+
+        /// Ground height for the crash / finish animations (the gap floor if over a void).
+        float FloorAt(float zz)
+        {
+            float g = lv.GroundAt(zz);
+            return g <= LevelData.Void + 1f ? lv.FallY(zz) : g;
         }
 
         void ReadTray()
@@ -354,12 +387,13 @@ namespace WhiskerSlope.Gameplay
             crashT += dt;
             speed *= Mathf.Exp(-4f * dt);
             z += speed * dt;
+            float gc = FloorAt(z);
             if (!grounded)
             {
                 vy -= Gravity * dt; y += vy * dt;
-                if (y <= 0f) { y = 0f; vy = 0f; grounded = true; }
+                if (y <= gc) { y = gc; vy = 0f; grounded = true; }
             }
-            else if (crashT < 0.1f) { Launch(5f); }
+            else { y = gc; if (crashT < 0.1f) Launch(5f); }
             crashSpin = Mathf.MoveTowards(crashSpin, 120f, dt * 700f);
             if (vis != null)
             {
@@ -377,12 +411,13 @@ namespace WhiskerSlope.Gameplay
             crashT += dt;
             speed = Mathf.MoveTowards(speed, 0f, dt * 16f);
             z += speed * dt;
+            float gf = FloorAt(z);
             if (!grounded)
             {
                 vy -= Gravity * dt; y += vy * dt;
-                if (y <= 0f) { y = 0f; vy = 0f; grounded = true; }
+                if (y <= gf) { y = gf; vy = 0f; grounded = true; }
             }
-            else if (speed < 3f && y <= 0f) { Launch(6f); }
+            else { y = gf; if (speed < 3f) Launch(6f); }
             if (vis != null)
             {
                 float s = Mathf.Sin(crashT * 10f) * 0.15f;
@@ -402,7 +437,7 @@ namespace WhiskerSlope.Gameplay
             float k = 1f - Mathf.Exp(-12f * dt);
             rollSm = Mathf.Lerp(rollSm, -Mathf.Clamp(lat * 3f, -26f, 26f), k);
             yawSm = Mathf.Lerp(yawSm, Mathf.Clamp(lat * 1.2f, -18f, 18f), k);
-            float pitchT = grounded ? 0f : -Mathf.Clamp(vy, -12f, 12f) * 1.3f;
+            float pitchT = grounded ? -Mathf.Atan(lv != null ? lv.SlopeAt(z) : 0f) * Mathf.Rad2Deg : -Mathf.Clamp(vy, -12f, 12f) * 1.3f;
             if (sliding) pitchT = 14f;
             pitchSm = Mathf.Lerp(pitchSm, pitchT, k);
             vis.Root.localRotation = Quaternion.Euler(pitchSm, yawSm, rollSm);

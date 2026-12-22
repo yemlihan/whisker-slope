@@ -38,7 +38,7 @@ namespace WhiskerSlope.Track
             {
                 finishObj = Art.SpawnFinish(lv.roadWidth);
                 finishObj.transform.SetParent(transform, false);
-                finishObj.transform.position = new Vector3(0f, 0f, lv.FinishZ);
+                finishObj.transform.position = new Vector3(0f, lv.SurfaceAt(lv.FinishZ), lv.FinishZ);
             }
             UpdateTrack(0f);
         }
@@ -131,13 +131,30 @@ namespace WhiskerSlope.Track
 
             float rw = lv.roadWidth;
             float rh = rw * 0.5f;
-            float zc = ch.z0 + L * 0.5f;
-            AddBlock(ch, "blk_road", new Vector3(0f, -0.1f, zc), new Vector3(rw, 0.2f, L));
-            AddBlock(ch, "blk_walk", new Vector3(-(rh + 2f), 0f, zc), new Vector3(4f, 0.3f, L));
-            AddBlock(ch, "blk_walk", new Vector3(rh + 2f, 0f, zc), new Vector3(4f, 0.3f, L));
-            AddBlock(ch, "blk_ground", new Vector3(0f, -0.5f, zc), new Vector3(90f, 0.6f, L));
-            for (int d = 0; d < 3; d++)
-                AddBlock(ch, "blk_dash", new Vector3(0f, 0.02f, ch.z0 + 4f + d * 8f), new Vector3(0.25f, 0.04f, 3f));
+            int ci = Mathf.Clamp(idx, 0, lv.chunks.Length - 1);
+            float gapM = lv.GapOfChunk(ci);
+            float slope = lv.SlopeOfChunk(ci);
+            float h0 = lv.H0OfChunk(ci);
+            float zs = ch.z0 + gapM;                 // start of the solid part
+            float len = L - gapM;
+            if (len > 0.5f)
+            {
+                bool room = lv.KindAt(ci) == SegKind.Room;
+                float hE = h0 + slope * len;
+                AddTilted(ch, room ? "blk_floor" : "blk_road", 0f, rw, 0.2f, -0.1f, zs, len, h0, hE);
+                if (!room)
+                {
+                    AddTilted(ch, "blk_walk", -(rh + 2f), 4f, 0.3f, 0f, zs, len, h0, hE);
+                    AddTilted(ch, "blk_walk", rh + 2f, 4f, 0.3f, 0f, zs, len, h0, hE);
+                    AddTilted(ch, "blk_ground", 0f, 90f, 0.6f, -0.5f, zs, len, h0, hE);
+                }
+                else
+                {
+                    AddTilted(ch, "blk_wall", -(rh + 0.3f), 0.6f, 6f, 3f, zs, len, h0, hE);
+                    AddTilted(ch, "blk_wall", rh + 0.3f, 0.6f, 6f, 3f, zs, len, h0, hE);
+                    AddTilted(ch, "blk_ceiling", 0f, rw + 1.2f, 0.4f, 6.2f, zs, len, h0, hE);
+                }
+            }
 
             tmp.Clear();
             ChunkLayout.BuildDressing(lv, idx, tmp);
@@ -146,6 +163,22 @@ namespace WhiskerSlope.Track
             ChunkLayout.BuildObstacles(lv, idx, tmp);
             for (int i = 0; i < tmp.Count; i++) AddPlacement(ch, tmp[i], false);
             active.Add(ch);
+        }
+
+        /// A slab that follows the slope between heights hS and hE over [zStart, zStart+length].
+        void AddTilted(Chunk ch, string key, float cx, float width, float thick, float yOff, float zStart, float length, float hS, float hE)
+        {
+            float dh = hE - hS;
+            float len3 = Mathf.Sqrt(length * length + dh * dh);
+            float ang = Mathf.Atan2(-dh, length) * Mathf.Rad2Deg;
+            Obstacle o = Rent(key);
+            Transform t = o.transform;
+            t.position = new Vector3(cx, (hS + hE) * 0.5f + yOff, zStart + length * 0.5f);
+            t.rotation = Quaternion.Euler(ang, 0f, 0f);
+            t.localScale = new Vector3(width, thick, len3);
+            o.kind = ObstacleKind.Decor;
+            o.collected = false;
+            ch.items.Add(o);
         }
 
         void AddBlock(Chunk ch, string key, Vector3 pos, Vector3 scale)
@@ -166,10 +199,12 @@ namespace WhiskerSlope.Track
             Obstacle o = Rent(p.kind);
             float sx = p.sx > 0f ? p.sx : 1f;
             float sz = p.sz > 0f ? p.sz : 1f;
-            Vector3 pos = new Vector3(p.x, p.y, ch.z0 + p.z);
+            float gy = lv.SurfaceAt(ch.z0 + p.z);
+            Vector3 pos = new Vector3(p.x, gy + p.y, ch.z0 + p.z);
             Transform t = o.transform;
             t.position = pos;
-            t.rotation = Quaternion.Euler(0f, p.yaw, 0f);
+            float pitch = (p.kind == "coin" || p.kind == "ramp_marker") ? 0f : -Mathf.Atan(lv.SlopeAt(ch.z0 + p.z)) * Mathf.Rad2Deg;
+            t.rotation = Quaternion.Euler(pitch, 0f, 0f) * Quaternion.Euler(0f, p.yaw, 0f);
             Vector3 half = info.half;
             if (info.scalable) { t.localScale = new Vector3(sx, 1f, sz); half.x *= sx; half.z *= sz; }
             else t.localScale = Vector3.one;
@@ -177,7 +212,7 @@ namespace WhiskerSlope.Track
             o.collected = false;
             if (o.kind != ObstacleKind.Decor)
             {
-                o.SetBox(new Vector3(p.x, p.y + info.cy, ch.z0 + p.z), half);
+                o.SetBox(new Vector3(p.x, gy + p.y + info.cy, ch.z0 + p.z), half);
                 ch.colliders.Add(o);
             }
             ch.items.Add(o);
@@ -214,6 +249,9 @@ namespace WhiskerSlope.Track
                 case "blk_walk": return Art.Block(key, Art.Rgb(246, 249, 255));
                 case "blk_ground": return Art.Block(key, Art.Rgb(224, 234, 250));
                 case "blk_dash": return Art.Block(key, Art.Rgb(255, 245, 215));
+                case "blk_floor": return Art.Block(key, Art.Rgb(196, 150, 104));
+                case "blk_wall": return Art.Block(key, Art.Rgb(250, 236, 214));
+                case "blk_ceiling": return Art.Block(key, Art.Rgb(236, 224, 204));
                 default: return Art.Spawn(key);
             }
         }

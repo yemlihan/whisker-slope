@@ -23,11 +23,13 @@ namespace WhiskerSlope.UI
             {
                 var bgArt = UIB.Img(Rt, "SplashArt", art, Color.white, false);
                 UIB.Stretch(bgArt.rectTransform);
+                var fit = bgArt.gameObject.AddComponent<AspectRatioFitter>();   // cover the screen without stretching
+                fit.aspectMode = AspectRatioFitter.AspectMode.EnvelopeParent;
+                fit.aspectRatio = art.rect.width / art.rect.height;
                 bgArt.rectTransform.SetSiblingIndex(1);
             }
             else
             {
-                // snowy slope: two big tilted white drifts
                 var d1 = UIB.Img(Safe, "Drift1", UISprites.Gradient(Color.white, new Color(0.86f, 0.94f, 1f, 1f)), Color.white, false);
                 UIB.At(d1.rectTransform, 0.5f, 0f, 120, 300, 2200, 1100);
                 d1.rectTransform.localRotation = Quaternion.Euler(0, 0, 16f);
@@ -36,26 +38,28 @@ namespace WhiskerSlope.UI
                 d2.rectTransform.localRotation = Quaternion.Euler(0, 0, 9f);
             }
 
-            // two-line logo: gold + ice blue, fat navy outline, snow-white shine on top
-            var l1 = UIB.Txt(Safe, "LogoTop", "WHISKER", 210, new Color(1f, 0.78f, 0.12f, 1f), TextAnchor.MiddleCenter, true);
-            UIB.At(l1.rectTransform, 0.5f, 1f, 0, -380, 1000, 260);
-            var l2 = UIB.Txt(Safe, "LogoBottom", "SLOPE", 260, new Color(0.30f, 0.74f, 1f, 1f), TextAnchor.MiddleCenter, true);
-            UIB.At(l2.rectTransform, 0.5f, 1f, 0, -620, 1000, 320);
+            // two-line logo in the empty sky: gold + ice blue, fat navy outline
+            var l1 = UIB.Txt(Safe, "LogoTop", "WHISKER", 190, new Color(1f, 0.78f, 0.12f, 1f), TextAnchor.MiddleCenter, true);
+            UIB.At(l1.rectTransform, 0.5f, 1f, 0, -250, 1000, 230);
+            var l2 = UIB.Txt(Safe, "LogoBottom", "SLOPE", 240, new Color(0.30f, 0.74f, 1f, 1f), TextAnchor.MiddleCenter, true);
+            UIB.At(l2.rectTransform, 0.5f, 1f, 0, -470, 1000, 290);
             foreach (var t in new[] { l1, l2 })
             {
                 var sh = t.gameObject.AddComponent<Shadow>();
                 sh.effectColor = new Color(0.04f, 0.12f, 0.3f, 0.55f);
-                sh.effectDistance = new Vector2(0, -18);
+                sh.effectDistance = new Vector2(0, -16);
             }
 
-            // cat riding the tray, bobbing
-            var trayImg = UIB.Img(Safe, "Tray", UISprites.Rounded(null, new Color(0.86f, 0.88f, 0.92f, 1f), new Color(0.6f, 0.64f, 0.72f, 1f), UIC.Navy), Color.white, false);
-            UIB.At(trayImg.rectTransform, 0.5f, 0.5f, 0, -320, 620, 130);
-            trayImg.rectTransform.localRotation = Quaternion.Euler(0, 0, -6f);
-            catRt = UIIcons.Make("cat", Safe, 520);
-            UIB.At(catRt, 0.5f, 0.5f, 0, -80, 520, 520);
-            catRt.localRotation = Quaternion.Euler(0, 0, -6f);
-            trayRt = trayImg.rectTransform;
+            if (art == null)
+            {
+                var trayImg = UIB.Img(Safe, "Tray", UISprites.Rounded(null, new Color(0.86f, 0.88f, 0.92f, 1f), new Color(0.6f, 0.64f, 0.72f, 1f), UIC.Navy), Color.white, false);
+                UIB.At(trayImg.rectTransform, 0.5f, 0.5f, 0, -320, 620, 130);
+                trayImg.rectTransform.localRotation = Quaternion.Euler(0, 0, -6f);
+                catRt = UIIcons.Make("cat", Safe, 520);
+                UIB.At(catRt, 0.5f, 0.5f, 0, -80, 520, 520);
+                catRt.localRotation = Quaternion.Euler(0, 0, -6f);
+                trayRt = trayImg.rectTransform;
+            }
             var tag = UIB.LText(Safe, "Tagline", "splash.tagline", 52, UIC.Navy, TextAnchor.MiddleCenter, false);
             UIB.At(tag.GetComponent<RectTransform>(), 0.5f, 0f, 0, 400, 900, 90);
             var load = UIB.LText(Safe, "Loading", "generic.loading", 40, UIC.Navy, TextAnchor.MiddleCenter, false);

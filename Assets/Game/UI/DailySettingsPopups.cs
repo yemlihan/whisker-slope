@@ -10,12 +10,12 @@ namespace WhiskerSlope.UI
     public class DailyPopup : PopupBase
     {
         bool busy;
-        protected override Vector2 CardSize { get { return new Vector2(980, 1240); } }
+        protected override Vector2 CardSize { get { return new Vector2(980, 1380); } }
 
         protected override void Build(RectTransform card)
         {
-            var title = UIB.Banner(card, "Title", "daily.title", 700, 140, UIC.Purple, 70);
-            UIB.At(title.rectTransform, 0.5f, 1f, 0, 60, 700, 140);
+            var title = UIB.Banner(card, "Title", "daily.title", 760, 130, UIC.Purple, 58);
+            UIB.At(title.rectTransform, 0.5f, 1f, 0, 55, 760, 130);
             var close = GlossyButton.Create(card, "Close", BtnColor.Red, null, 100, 100, 40, "x", Close, false);
             UIB.At(close.GetComponent<RectTransform>(), 1f, 1f, 10, 30, 100, 100);
 
@@ -23,26 +23,24 @@ namespace WhiskerSlope.UI
             int today = daily != null ? Mathf.Clamp(daily.TodayIndex, 0, 6) : 0;
             bool can = daily != null && daily.CanClaim;
 
-            float cw = 200f, ch = 270f, gap = 20f;
-            float x0 = -(cw * 4f + gap * 3f) * 0.5f + cw * 0.5f;
-            for (int i = 0; i < 7; i++)
+            // 3 columns x 2 rows, then the big day 7 across the bottom
+            float cw = 270f, ch = 250f, gap = 20f;
+            for (int i = 0; i < 6; i++)
             {
-                float w = (i == 6) ? cw * 2f + gap : cw;
-                float cx;
-                float cy;
-                if (i < 4) { cx = x0 + i * (cw + gap); cy = -210f; }
-                else if (i < 6) { cx = x0 + (i - 4) * (cw + gap); cy = -210f - ch - gap; }
-                else { cx = x0 + 2f * (cw + gap) + (cw + gap) * 0.5f; cy = -210f - ch - gap; }
-                MakeDay(card, i, cx, cy, w, ch, today, can);
+                int col = i % 3, row = i / 3;
+                float cx = (col - 1) * (cw + gap);
+                float cy = -160f - row * (ch + gap);
+                MakeDay(card, i, cx, cy, cw, ch, today, can);
             }
+            MakeDay(card, 6, 0f, -160f - 2f * (ch + gap), cw * 3f + gap * 2f, 230f, today, can);
 
-            var claim = GlossyButton.Create(card, "Claim", BtnColor.Green, can ? "daily.claim" : "daily.claimed", 700, 180, 76, null, DoClaim, false);
-            UIB.At(claim.GetComponent<RectTransform>(), 0.5f, 0f, 0, 260, 700, 180);
+            var claim = GlossyButton.Create(card, "Claim", BtnColor.Green, can ? "daily.claim" : "daily.claimed", 700, 150, 60, null, DoClaim, false);
+            UIB.At(claim.GetComponent<RectTransform>(), 0.5f, 0f, 0, 215, 700, 150);
             claim.Interactable = can;
             claim.Pulse = can;
 
-            var dbl = GlossyButton.Create(card, "Double", BtnColor.Purple, "daily.double", 700, 140, 52, "ad", DoDouble, false);
-            UIB.At(dbl.GetComponent<RectTransform>(), 0.5f, 0f, 0, 90, 700, 140);
+            var dbl = GlossyButton.Create(card, "Double", BtnColor.Purple, "daily.double", 700, 110, 42, null, DoDouble, false);
+            UIB.At(dbl.GetComponent<RectTransform>(), 0.5f, 0f, 0, 70, 700, 110);
             dbl.Interactable = can && Services.Ads != null;
         }
 
@@ -50,11 +48,11 @@ namespace WhiskerSlope.UI
         {
             bool claimed = i < today;
             bool isToday = (i == today);
-            Color baseC = claimed ? new Color(0.78f, 0.85f, 0.78f, 1f) : (isToday ? new Color(1f, 0.93f, 0.6f, 1f) : UIC.Cream);
+            Color baseC = claimed ? new Color(0.74f, 0.82f, 0.76f, 1f) : (isToday ? new Color(0.62f, 0.9f, 0.45f, 1f) : (i == 6 ? new Color(1f, 0.86f, 0.4f, 1f) : new Color(0.82f, 0.9f, 1f, 1f)));
             var p = UIB.Img(card, "Day" + i, UISprites.Rounded(null, UIC.Lighten(baseC, 0.2f), baseC, isToday ? UIC.Orange : UIC.Navy), Color.white, false);
             UIB.At(p.rectTransform, 0.5f, 1f, cx, cy, w, h);
             p.rectTransform.pivot = new Vector2(0.5f, 1f);
-            var dt = UIB.LText(p.transform, "Day", "daily.day", 38, UIC.Navy, TextAnchor.MiddleCenter, false, i + 1);
+            var dt = UIB.LText(p.transform, "Day", "daily.day", 34, UIC.Navy, TextAnchor.MiddleCenter, false, i + 1);
             UIB.At(dt.GetComponent<RectTransform>(), 0.5f, 1f, 0, -10, w - 20, 56);
 
             string kind = "coin";
@@ -65,15 +63,20 @@ namespace WhiskerSlope.UI
                 kind = rw.type == CurrencyType.Gem ? "gem" : "coin";
                 amount = rw.amount;
             }
-            float isz = (i == 6) ? 130f : 100f;
+            float isz = (i == 6) ? 120f : 96f;
             var ic = UIIcons.Make(kind, p.transform, isz);
             UIB.At(ic, 0.5f, 0.5f, 0, 10, isz, isz);
-            var at = UIB.Txt(p.transform, "Amt", amount.ToString(), 44, Color.white, TextAnchor.MiddleCenter, true);
+            var at = UIB.Txt(p.transform, "Amt", amount.ToString(), 40, Color.white, TextAnchor.MiddleCenter, true);
             UIB.At(at.rectTransform, 0.5f, 0f, 0, 14, w - 20, 60);
             if (i == 6)
             {
                 var bp = UIB.LText(p.transform, "Big", "daily.big_prize", 34, UIC.Red, TextAnchor.MiddleCenter, false);
                 UIB.At(bp.GetComponent<RectTransform>(), 0.5f, 1f, 0, -62, w - 20, 50);
+            }
+            if (!claimed && !isToday)
+            {
+                var lk = UIIcons.Make("lock", p.transform, 62);
+                UIB.At(lk, 1f, 1f, -8, -8, 62, 62);
             }
             if (claimed)
             {

@@ -13,7 +13,7 @@ namespace WhiskerSlope.EditorTools
             if (!assetPath.StartsWith("Assets/Game/Resources/UI/")) return;
             string n = Path.GetFileNameWithoutExtension(assetPath);
             bool btn = n.StartsWith("btn_"), panel = n.StartsWith("panel_");
-            if (!(btn || panel || n.StartsWith("round_") || n.StartsWith("icon_") || n.StartsWith("hint_") || n.StartsWith("bar_") || n.StartsWith("counter_"))) return;
+            if (!(btn || panel || n.StartsWith("round_") || n.StartsWith("icon_") || n.StartsWith("hint_") || n.StartsWith("bar_") || n.StartsWith("counter_") || n.StartsWith("splash_"))) return;
 
             TextureImporter ti = (TextureImporter)assetImporter;
             ti.textureType = TextureImporterType.Sprite;

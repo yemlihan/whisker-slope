@@ -295,6 +295,46 @@
   {
    "k": "complete.air",
    "v": "Havada kalma bonusu: +{0}"
+  },
+  {
+   "k": "quests.title",
+   "v": "Günlük Görevler"
+  },
+  {
+   "k": "quest.coins",
+   "v": "{0} altın topla"
+  },
+  {
+   "k": "quest.speed",
+   "v": "{0} km/s hıza ulaş"
+  },
+  {
+   "k": "quest.levels",
+   "v": "{0} bölüm bitir"
+  },
+  {
+   "k": "quest.air",
+   "v": "Havada {0} sn geçir"
+  },
+  {
+   "k": "quest.turbo",
+   "v": "Turbo'yu {0} kez kullan"
+  },
+  {
+   "k": "quests.claim",
+   "v": "AL"
+  },
+  {
+   "k": "quests.done",
+   "v": "ALINDI"
+  },
+  {
+   "k": "quest.complete",
+   "v": "Görev tamamlandı!"
+  },
+  {
+   "k": "quests.short",
+   "v": "Görevler"
   }
  ]
 }

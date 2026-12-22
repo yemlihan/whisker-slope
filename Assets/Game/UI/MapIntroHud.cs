@@ -186,6 +186,9 @@ namespace WhiskerSlope.UI
         Text distText, airText;
         RectTransform bestMark;
         Image speedFill;
+        GameObject questToast;
+        Text questToastText;
+        float questToastT;
 
         protected override void Build()
         {
@@ -278,6 +281,17 @@ namespace WhiskerSlope.UI
             UIB.MirrorIfRtl(ring.rectTransform);
             UIB.MirrorIfRtl(turboGlow.rectTransform);
 
+            // quest-complete toast (below the distance + air texts)
+            var qt = UIB.Img(Safe, "QuestToast", UISprites.Pill(null, new Color(0.2f, 0.62f, 0.3f, 0.95f), new Color(0.14f, 0.48f, 0.22f, 0.95f), UIC.Navy), Color.white, false);
+            UIB.At(qt.rectTransform, 0.5f, 1f, 0, -350, 900, 100);
+            questToastText = UIB.Txt(qt.transform, "Txt", "", 38, Color.white, TextAnchor.MiddleCenter, true);
+            UIB.Stretch(questToastText.rectTransform);
+            questToastText.rectTransform.offsetMin = new Vector2(24, 6);
+            questToastText.rectTransform.offsetMax = new Vector2(-24, -6);
+            questToast = qt.gameObject;
+            questToast.SetActive(false);
+            WhiskerSlope.Economy.Quests.OnCompleted += OnQuestCompleted;
+
             // tutorial hint
             var hint = UIB.Img(Safe, "Hint", UISprites.Pill(null, new Color(0.1f, 0.2f, 0.38f, 0.92f), new Color(0.08f, 0.15f, 0.3f, 0.92f), UIC.Navy), Color.white, false);
             UIB.At(hint.rectTransform, 0.5f, 0.80f, 0, 0, 860, 110);
@@ -306,6 +320,7 @@ namespace WhiskerSlope.UI
             GameEvents.SpeedChanged -= OnSpeed;
             GameEvents.LevelStarted -= OnLevelStarted;
             GameEvents.AirTimeChanged -= OnAir;
+            WhiskerSlope.Economy.Quests.OnCompleted -= OnQuestCompleted;
             base.OnDestroy();
         }
 
@@ -316,6 +331,15 @@ namespace WhiskerSlope.UI
             if (ui.HasPopup<PausePopup>()) return;
             if (Services.Flow != null) Services.Flow.Pause();
             ui.OpenPopup<PausePopup>();
+        }
+
+        void OnQuestCompleted(int i)
+        {
+            if (questToast == null) return;
+            questToastText.text = Services.T("quest.complete") + " " + WhiskerSlope.Economy.Quests.Describe(i);
+            questToast.SetActive(true);
+            questToastT = 2.5f;
+            Sfx.Play("reward");
         }
 
         void OnTurbo() { if (Services.Flow != null) Services.Flow.ActivateTurbo(); }
@@ -424,6 +448,11 @@ namespace WhiskerSlope.UI
         void Update()
         {
             glowT += Time.unscaledDeltaTime;
+            if (questToastT > 0f)
+            {
+                questToastT -= Time.unscaledDeltaTime;
+                if (questToastT <= 0f && questToast != null) questToast.SetActive(false);
+            }
             float a = 0f;
             if (turboActive) a = 0.55f + 0.3f * Mathf.Sin(glowT * 10f);
             else if (charge >= 0.999f) a = 0.25f + 0.2f * Mathf.Sin(glowT * 6f);

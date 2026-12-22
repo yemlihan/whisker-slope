@@ -20,7 +20,7 @@ namespace WhiskerSlope.UI
 
         LocText levelText;
         Text tapText;
-        GameObject dailyDot, calDot;
+        GameObject dailyDot, calDot, questDot;
         Text offerTimer, calTimer;
         GameObject offerBtn, offerTimerBox, calBtn, calTimerBox;
         ProgressBar chestBar;
@@ -33,6 +33,7 @@ namespace WhiskerSlope.UI
         protected override void Build()
         {
             HomeUpgrades.HookEvents();
+            Quests.HookEvents();
 
             // whole-screen tap = play (sits behind every other button)
             var tap = UIB.Img(Rt, "TapPlay", UISprites.Solid(), new Color(0, 0, 0, 0), true);
@@ -59,10 +60,12 @@ namespace WhiskerSlope.UI
             BuildChest();
 
             // left column
-            Side("Shop", BtnColor.Orange, "home.shop", "shop", 300, () => ui.Show<ShopScreen>());
-            Side("Garage", BtnColor.Blue, "home.garage", "garage", 50, () => ui.Show<GarageScreen>());
-            var dg = Side("Daily", BtnColor.Purple, "home.daily", "daily", -200, () => ui.OpenPopup<DailyPopup>());
+            Side("Shop", BtnColor.Orange, "home.shop", "shop", 375, () => ui.Show<ShopScreen>());
+            Side("Garage", BtnColor.Blue, "home.garage", "garage", 125, () => ui.Show<GarageScreen>());
+            var dg = Side("Daily", BtnColor.Purple, "home.daily", "daily", -125, () => ui.OpenPopup<DailyPopup>());
             dailyDot = Dot(dg.transform);
+            var qb = Side("Quests", BtnColor.Green, "quests.short", "check", -375, () => ui.OpenPopup<QuestsPopup>());
+            questDot = Dot(qb.transform);
 
             // right column: events
             var off = Event("Offer", BtnColor.Orange, "offer.short", "cat", 360, () => ui.OpenPopup<OfferPopup>(), out offerTimer, out offerTimerBox, new Color(0.45f, 0.3f, 0.8f, 1f));
@@ -274,6 +277,12 @@ namespace WhiskerSlope.UI
             {
                 if (dailyDot.activeSelf != can) dailyDot.SetActive(can);
                 if (can) { float s = 1f + 0.15f * Mathf.Sin(t * 6f); dailyDot.transform.localScale = new Vector3(s, s, 1f); }
+            }
+            if (questDot != null)
+            {
+                bool qc = Quests.AnyClaimable;
+                if (questDot.activeSelf != qc) questDot.SetActive(qc);
+                if (qc) { float s = 1f + 0.15f * Mathf.Sin(t * 6f); questDot.transform.localScale = new Vector3(s, s, 1f); }
             }
             tick += Time.unscaledDeltaTime;
             if (tick > 0.5f && cards != null) { tick = 0f; Refresh(); }

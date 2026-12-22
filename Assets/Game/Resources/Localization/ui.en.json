@@ -295,6 +295,46 @@
   {
    "k": "complete.air",
    "v": "Air bonus: +{0}"
+  },
+  {
+   "k": "quests.title",
+   "v": "Daily Quests"
+  },
+  {
+   "k": "quest.coins",
+   "v": "Collect {0} coins"
+  },
+  {
+   "k": "quest.speed",
+   "v": "Reach {0} km/h"
+  },
+  {
+   "k": "quest.levels",
+   "v": "Finish {0} levels"
+  },
+  {
+   "k": "quest.air",
+   "v": "Spend {0} s in the air"
+  },
+  {
+   "k": "quest.turbo",
+   "v": "Use turbo {0} times"
+  },
+  {
+   "k": "quests.claim",
+   "v": "CLAIM"
+  },
+  {
+   "k": "quests.done",
+   "v": "DONE"
+  },
+  {
+   "k": "quest.complete",
+   "v": "Quest complete!"
+  },
+  {
+   "k": "quests.short",
+   "v": "Quests"
   }
  ]
 }

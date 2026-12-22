@@ -53,6 +53,10 @@ namespace WhiskerSlope.Core
         public int calOpenedMask = 0;                   // bit n = calendar day n+1 opened
         public bool calFinalClaimed = false;
         public float[] bestProgress = new float[20];   // best run progress per level (0..1)
+        public long questDay = -1;                      // UTC epoch day the current daily quests belong to
+        public int[] questProgress = new int[3];
+        public int[] questIds = new int[3];             // quest type per slot
+        public bool[] questClaimed = new bool[3];
         public long offerStartUnix = 0;                 // when the starter offer was first shown
     }
 

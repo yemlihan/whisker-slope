@@ -16,6 +16,7 @@ env:
 jobs:
   android:
     name: Android AAB
+    environment: APPSTOREWHISKER
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -52,6 +53,7 @@ jobs:
 
   ios:
     name: iOS Xcode project
+    environment: APPSTOREWHISKER
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

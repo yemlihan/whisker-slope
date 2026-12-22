@@ -12,7 +12,7 @@ namespace WhiskerSlope.UI
         LocText timer;
         bool busy;
 
-        protected override Vector2 CardSize { get { return new Vector2(940, 1380); } }
+        protected override Vector2 CardSize { get { return new Vector2(940, 1500); } }
 
         public static long SecondsLeft()
         {
@@ -33,47 +33,49 @@ namespace WhiskerSlope.UI
             SaveData d = Services.Save != null ? Services.Save.Data : null;
             if (d != null && d.offerStartUnix <= 0) { d.offerStartUnix = DateTimeOffset.UtcNow.ToUnixTimeSeconds(); Services.Save.Save(); }
 
-            var title = UIB.Banner(card, "Title", "offer.title", 820, 150, UIC.Orange, 66);
-            UIB.At(title.rectTransform, 0.5f, 1f, 0, 70, 820, 150);
+            var title = UIB.Banner(card, "Title", "offer.title", 840, 160, UIC.Orange, UIType.H1);
+            UIB.At(title.rectTransform, 0.5f, 1f, 0, 80, 840, 160);
             var close = GlossyButton.Create(card, "Close", BtnColor.Red, null, 100, 100, 40, "x", Close, false);
             UIB.At(close.GetComponent<RectTransform>(), 1f, 1f, 10, 30, 100, 100);
 
             var pill = UIB.Img(card, "TimerPill", UISprites.Rounded(null, Color.white, new Color(0.9f, 0.95f, 1f, 1f), UIC.Navy), Color.white, false);
-            UIB.At(pill.rectTransform, 0.5f, 1f, 0, -110, 560, 84);
-            timer = UIB.LText(pill.transform, "T", "offer.ends", 40, UIC.Navy, TextAnchor.MiddleCenter, false, "");
+            UIB.At(pill.rectTransform, 0.5f, 1f, 0, -110, 520, 76);
+            timer = UIB.LText(pill.transform, "T", "offer.ends", UIType.Label, UIC.Navy, TextAnchor.MiddleCenter, false, "");
             UIB.Stretch(timer.GetComponent<RectTransform>());
 
-            // hero: the cat on a pile of coins and gems
-            var cat = UIIcons.Make("cat", card, 420);
-            UIB.At(cat, 0.5f, 1f, 0, -250, 420, 420);
-            var g1 = UIIcons.Make("gem", card, 170); UIB.At(g1, 0.5f, 1f, -300, -560, 170, 170);
-            var c1 = UIIcons.Make("coin", card, 150); UIB.At(c1, 0.5f, 1f, 290, -540, 150, 150);
-            var g2 = UIIcons.Make("gem", card, 110); UIB.At(g2, 0.5f, 1f, -140, -640, 110, 110);
-            var c2 = UIIcons.Make("coin", card, 120); UIB.At(c2, 0.5f, 1f, 130, -650, 120, 120);
+            // hero: the cat sitting on a pile of coins, gems on both sides
+            var cat = UIIcons.Make("cat", card, 480);
+            UIB.At(cat, 0.5f, 1f, 0, -200, 480, 480);
+            var pile = UIIcons.Make("coins", card, 360);
+            UIB.At(pile, 0.5f, 1f, 0, -520, 360, 360);
+            var g1 = UIIcons.Make("gem", card, 170); UIB.At(g1, 0.5f, 1f, -330, -640, 170, 170);
+            var c1 = UIIcons.Make("coin", card, 150); UIB.At(c1, 0.5f, 1f, 330, -660, 150, 150);
 
             // contents panel
             var panel = UIB.Img(card, "Contents", UISprites.Rounded(null, new Color(0.13f, 0.32f, 0.2f, 1f), new Color(0.07f, 0.2f, 0.12f, 1f), new Color(1f, 0.9f, 0.2f, 1f)), Color.white, false);
-            UIB.At(panel.rectTransform, 0.5f, 1f, 0, -700, 800, 260);
-            Item(panel.transform, -260, "gem", "500");
+            UIB.At(panel.rectTransform, 0.5f, 1f, 0, -880, 840, 290);
+            Item(panel.transform, -280, "gem", "500");
             Item(panel.transform, 0, "coin", "5000");
-            Item(panel.transform, 260, "chest", "x1");
-            var best = UIB.LText(card, "Best", "offer.best", 40, UIC.Gold, TextAnchor.MiddleCenter, true);
-            UIB.At(best.GetComponent<RectTransform>(), 0.5f, 1f, 0, -990, 800, 70);
+            Item(panel.transform, 280, "chest", "x1");
+            var best = UIB.LText(card, "Best", "offer.best", UIType.Body, UIC.Gold, TextAnchor.MiddleCenter, true);
+            UIB.At(best.GetComponent<RectTransform>(), 0.5f, 1f, 0, -1190, 800, 60);
 
             string price = Services.Iap != null ? Services.Iap.GetLocalizedPrice(Products.StarterPack, "$2.99") : "$2.99";
-            var buy = GlossyButton.Create(card, "Buy", BtnColor.Green, null, 640, 160, 64, null, DoBuy, false);
-            UIB.At(buy.GetComponent<RectTransform>(), 0.5f, 0f, 0, 80, 640, 160);
+            var buy = GlossyButton.Create(card, "Buy", BtnColor.Green, null, 700, 170, UIType.H2, null, DoBuy, false);
+            UIB.At(buy.GetComponent<RectTransform>(), 0.5f, 0f, 0, 60, 700, 170);
             buy.Pulse = true;
-            var pt = UIB.Txt(buy.transform, "Price", price, 74, Color.white, TextAnchor.MiddleCenter, true);
+            var pt = UIB.Txt(buy.transform, "Price", price, UIType.H2, Color.white, TextAnchor.MiddleCenter, true);
             UIB.Stretch(pt.rectTransform);
+            pt.rectTransform.offsetMin = new Vector2(20, 10);
+            pt.rectTransform.offsetMax = new Vector2(-20, -10);
         }
 
         static void Item(Transform parent, float x, string icon, string text)
         {
-            var ic = UIIcons.Make(icon, parent, 120);
-            UIB.At(ic, 0.5f, 0.5f, x, 40, 120, 120);
-            var t = UIB.Txt(parent, "Amt", text, 60, Color.white, TextAnchor.MiddleCenter, true);
-            UIB.At(t.rectTransform, 0.5f, 0.5f, x, -75, 240, 80);
+            var ic = UIIcons.Make(icon, parent, 150);
+            UIB.At(ic, 0.5f, 1f, x, -16, 150, 150);
+            var t = UIB.Txt(parent, "Amt", text, UIType.H2, Color.white, TextAnchor.MiddleCenter, true);
+            UIB.At(t.rectTransform, 0.5f, 0f, x, 16, 260, 90);
         }
 
         float tick;

@@ -347,6 +347,14 @@
   {
    "k": "up.income.fx",
    "v": "+%{0} jeton"
+  },
+  {
+   "k": "reward.title",
+   "v": "Kazandın!"
+  },
+  {
+   "k": "reward.collect",
+   "v": "AL"
   }
  ]
 }

@@ -347,6 +347,14 @@
   {
    "k": "up.income.fx",
    "v": "+{0}% coins"
+  },
+  {
+   "k": "reward.title",
+   "v": "You got!"
+  },
+  {
+   "k": "reward.collect",
+   "v": "COLLECT"
   }
  ]
 }

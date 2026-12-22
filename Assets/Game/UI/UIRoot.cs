@@ -1,5 +1,6 @@
 // Whisker Slope - UI root: canvas, event system, screen manager, popup stack, game-flow wiring.
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -80,6 +81,9 @@ namespace WhiskerSlope.UI
         readonly Dictionary<Type, ScreenBase> screens = new Dictionary<Type, ScreenBase>();
         readonly List<PopupBase> popups = new List<PopupBase>();
         ScreenBase current;
+        Image fade;
+        bool transitioning;
+        const float FadeTime = 0.18f;
         public int CurrentLevel { get; private set; }
 
         public static UIRoot Create(GameObject root)
@@ -119,6 +123,8 @@ namespace WhiskerSlope.UI
             UIB.Stretch(PopupLayer);
             ToastLayer = UIB.Rect("Toasts", transform);
             UIB.Stretch(ToastLayer);
+            fade = UIB.Img(transform, "Fade", UISprites.Solid(), new Color(0, 0, 0, 0), false);
+            UIB.Stretch(fade.rectTransform);
             GameEvents.LevelStarted += OnLevelStarted;
             GameEvents.PlayerCrashed += OnCrashed;
             GameEvents.LevelCompleted += OnCompleted;
@@ -205,27 +211,74 @@ namespace WhiskerSlope.UI
             else done();
         }
 
-        public void GoHome()
+        public bool InTransition { get { return transitioning; } }
+
+        // fade to black, run the switch while the screen is hidden, fade back in; input is blocked meanwhile
+        void RunTransition(Action mid)
         {
-            CloseAllPopups();
-            if (Services.Flow != null) Services.Flow.GoHome();
-            Show<HomeScreen>();
+            if (transitioning) return;
+            StartCoroutine(TransitionRoutine(mid));
+        }
+
+        IEnumerator TransitionRoutine(Action mid)
+        {
+            transitioning = true;
+            fade.raycastTarget = true;
+            yield return FadeTo(1f);
+            try { if (mid != null) mid(); }
+            catch (Exception e) { Debug.LogException(e); }
+            yield return null;               // let one frame render under the black
+            yield return FadeTo(0f);
+            fade.raycastTarget = false;
+            transitioning = false;
+        }
+
+        IEnumerator FadeTo(float target)
+        {
+            float from = fade.color.a, t = 0f;
+            while (t < 1f)
+            {
+                t += Time.unscaledDeltaTime / FadeTime;
+                fade.color = new Color(0, 0, 0, Mathf.Lerp(from, target, Mathf.Clamp01(t)));
+                yield return null;
+            }
+            fade.color = new Color(0, 0, 0, target);
+        }
+
+        public void GoHome() { GoHome(null); }
+
+        public void GoHome(Action afterShown)
+        {
+            RunTransition(() =>
+            {
+                CloseAllPopups();
+                if (Services.Flow != null) Services.Flow.GoHome();
+                Show<HomeScreen>();
+                if (afterShown != null) afterShown();
+            });
         }
 
         public void BeginLevel(int index)
         {
-            CloseAllPopups();
-            CurrentLevel = index;
+            if (transitioning) return;
             if (Services.Flow == null) { Toast(Services.T("generic.loading")); return; }
-            Services.Flow.StartLevel(index);
-            EnterGameplay();
+            CurrentLevel = index;
+            RunTransition(() =>
+            {
+                CloseAllPopups();
+                Services.Flow.StartLevel(index);
+                EnterGameplay();
+            });
         }
 
         public void RetryLevel()
         {
-            CloseAllPopups();
-            if (Services.Flow != null) Services.Flow.Retry();
-            EnterGameplay();
+            RunTransition(() =>
+            {
+                CloseAllPopups();
+                if (Services.Flow != null) Services.Flow.Retry();
+                EnterGameplay();
+            });
         }
 
         public void EnterGameplay()
@@ -234,11 +287,12 @@ namespace WhiskerSlope.UI
             else Show<IntroOverlay>();
         }
 
+        // Flow.StartLevel/Retry raise LevelStarted before the flow state is final (Menu/Crashed); showing a screen here
+        // flashed the intro overlay on every retry. The caller (BeginLevel/RetryLevel) shows the right screen afterwards.
         void OnLevelStarted(int i)
         {
             CurrentLevel = i;
             CloseAllPopups();
-            EnterGameplay();
         }
 
         void OnCrashed(LevelResult r)
@@ -255,7 +309,7 @@ namespace WhiskerSlope.UI
 
         void Update()
         {
-            if (Input.GetKeyDown(KeyCode.Escape))
+            if (Input.GetKeyDown(KeyCode.Escape) && !transitioning)
             {
                 for (int i = popups.Count - 1; i >= 0; i--)
                 {

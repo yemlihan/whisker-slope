@@ -18,9 +18,9 @@ namespace WhiskerSlope.UI
 
             var resume = GlossyButton.Create(card, "Resume", BtnColor.Green, "pause.resume", 640, 180, 70, "play", DoResume, false);
             UIB.At(resume.GetComponent<RectTransform>(), 0.5f, 1f, 0, -150, 640, 180);
-            var retry = GlossyButton.Create(card, "Retry", BtnColor.Orange, "pause.retry", 640, 160, 60, "retry", () => { var u = ui; Close(); u.RetryLevel(); }, false);
+            var retry = GlossyButton.Create(card, "Retry", BtnColor.Orange, "pause.retry", 640, 160, 60, "retry", () => { ui.RetryLevel(); }, false);
             UIB.At(retry.GetComponent<RectTransform>(), 0.5f, 1f, 0, -360, 640, 160);
-            var home = GlossyButton.Create(card, "Home", BtnColor.Blue, "pause.home", 640, 160, 60, "home", () => { var u = ui; Close(); u.GoHome(); }, false);
+            var home = GlossyButton.Create(card, "Home", BtnColor.Blue, "pause.home", 640, 160, 60, "home", () => { ui.GoHome(null); }, false);
             UIB.At(home.GetComponent<RectTransform>(), 0.5f, 1f, 0, -550, 640, 160);
         }
 
@@ -53,7 +53,7 @@ namespace WhiskerSlope.UI
             bar.Value = r.progress;
 
             float y = -430f;
-            var again = GlossyButton.Create(card, "Again", BtnColor.Green, "oops.try_again", 700, 190, 64, "retry", () => { var u = ui; Close(); u.RetryLevel(); }, false);
+            var again = GlossyButton.Create(card, "Again", BtnColor.Green, "oops.try_again", 700, 190, 64, "retry", () => { ui.RetryLevel(); }, false);
             UIB.At(again.GetComponent<RectTransform>(), 0.5f, 1f, 0, y, 700, 200);
             again.Pulse = true;
             y -= 240f;
@@ -77,7 +77,7 @@ namespace WhiskerSlope.UI
                 UIB.At(hb.GetComponent<RectTransform>(), 0.5f, 0f, 0, 18, 600, 110);
             }
 
-            var home = GlossyButton.Create(card, "Home", BtnColor.Gray, null, 110, 110, 40, "home", () => { var u = ui; Close(); u.GoHome(); }, false);
+            var home = GlossyButton.Create(card, "Home", BtnColor.Gray, null, 110, 110, 40, "home", () => { ui.GoHome(null); }, false);
             UIB.At(home.GetComponent<RectTransform>(), 0f, 0f, 24, 24, 110, 110);
         }
 
@@ -113,14 +113,15 @@ namespace WhiskerSlope.UI
         GlossyButton doubleBtn;
         Image[] stars = new Image[3];
 
-        protected override Vector2 CardSize { get { return new Vector2(940, 1080); } }
+        protected override Vector2 CardSize { get { return new Vector2(940, 1060); } }
+        bool leaving;
 
         protected override void Build(RectTransform card)
         {
             if (Data is LevelResult) r = (LevelResult)Data;
             reward = r.baseReward + r.coinsCollected;
-            var title = UIB.Banner(card, "Title", "complete.title", 860, 120, UIC.Green, 54);
-            UIB.At(title.rectTransform, 0.5f, 1f, 0, 60, 860, 120);
+            var title = UIB.Banner(card, "Title", "complete.title", 860, 130, UIC.Green, UIType.H2);
+            UIB.At(title.rectTransform, 0.5f, 1f, 0, 65, 860, 130);
 
             for (int i = 0; i < 3; i++)
             {
@@ -132,28 +133,29 @@ namespace WhiskerSlope.UI
                 stars[i] = st;
             }
 
+            // reward row: coin icon on the left, amount to its right with a clear gap
             var row = UIB.Rect("RewardRow", card);
-            UIB.At(row, 0.5f, 1f, 0, -390, 520, 100);
-            var coin = UIIcons.Make("coin", row, 88);
-            UIB.At(coin, 0f, 0.5f, 90, 0, 88, 88);
-            rewardText = UIB.LText(row, "Reward", "complete.reward", 62, UIC.Gold, TextAnchor.MiddleLeft, true, reward);
-            UIB.At(rewardText.GetComponent<RectTransform>(), 0f, 0.5f, 150, 0, 340, 100);
+            UIB.At(row, 0.5f, 1f, 0, -350, 560, 110);
+            var coin = UIIcons.Make("coin", row, 100);
+            UIB.At(coin, 0f, 0.5f, 10, 0, 100, 100);
+            rewardText = UIB.LText(row, "Reward", "complete.reward", UIType.H1, UIC.Gold, TextAnchor.MiddleLeft, true, reward);
+            UIB.At(rewardText.GetComponent<RectTransform>(), 0f, 0.5f, 140, 0, 410, 110);
 
             if (r.airBonus > 0)
             {
-                var air = UIB.LText(card, "Air", "complete.air", 44, Color.white, TextAnchor.MiddleCenter, true, r.airBonus);
-                UIB.At(air.GetComponent<RectTransform>(), 0.5f, 1f, 0, -495, 700, 60);
+                var air = UIB.LText(card, "Air", "complete.air", UIType.Body, Color.white, TextAnchor.MiddleCenter, true, r.airBonus);
+                UIB.At(air.GetComponent<RectTransform>(), 0.5f, 1f, 0, -470, 800, 64);
             }
-            var next = GlossyButton.Create(card, "Next", BtnColor.Green, "complete.next", 700, 140, 54, null, DoNext, false);
-            UIB.At(next.GetComponent<RectTransform>(), 0.5f, 1f, 0, -580, 700, 140);
+            var next = GlossyButton.Create(card, "Next", BtnColor.Green, "complete.next", 700, 140, UIType.Button, null, DoNext, false);
+            UIB.At(next.GetComponent<RectTransform>(), 0.5f, 1f, 0, -565, 700, 140);
             next.Pulse = true;
 
-            doubleBtn = GlossyButton.Create(card, "Double", BtnColor.Purple, "complete.double", 700, 120, 44, null, DoDouble, false);
-            UIB.At(doubleBtn.GetComponent<RectTransform>(), 0.5f, 1f, 0, -750, 700, 120);
+            doubleBtn = GlossyButton.Create(card, "Double", BtnColor.Purple, "complete.double", 700, 120, UIType.ButtonSmall, null, DoDouble, false);
+            UIB.At(doubleBtn.GetComponent<RectTransform>(), 0.5f, 1f, 0, -740, 700, 120);
             if (Services.Ads == null || ServicesExt.Progress == null) doubleBtn.gameObject.SetActive(false);
 
-            var home = GlossyButton.Create(card, "Home", BtnColor.Blue, "complete.home", 700, 110, 42, null, DoHome, false);
-            UIB.At(home.GetComponent<RectTransform>(), 0.5f, 1f, 0, -900, 700, 110);
+            var home = GlossyButton.Create(card, "Home", BtnColor.Blue, "complete.home", 700, 120, UIType.ButtonSmall, null, DoHome, false);
+            UIB.At(home.GetComponent<RectTransform>(), 0.5f, 1f, 0, -890, 700, 120);
 
             StartCoroutine(AnimStars());
             StartCoroutine(CountUp());
@@ -222,24 +224,26 @@ namespace WhiskerSlope.UI
 
         void DoHome()
         {
+            if (leaving) return;
+            leaving = true;
             Apply(false);
-            var u = ui;
-            Close();
-            u.GoHome();
+            ui.GoHome(null);
         }
 
         public override void OnBack() { DoHome(); }
 
         void DoNext()
         {
+            if (leaving) return;
+            leaving = true;
             Apply(false);
             var u = ui;
             int next = r.levelIndex + 1;
             bool last = next >= UIData.LevelCount;
-            Close();
+            // the popup stays up until the screen fade hides it (no bare HUD flash)
             Action go = () =>
             {
-                if (last) { u.GoHome(); u.Show<MapScreen>(); }
+                if (last) u.GoHome(() => u.Show<MapScreen>());
                 else u.BeginLevel(next);
             };
             if (Services.Ads != null) Services.Ads.MaybeShowInterstitial("level_end", go);

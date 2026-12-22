@@ -101,7 +101,7 @@ namespace WhiskerSlope.UI
             bar.Value = opened / (float)CalendarData.Days;
             barText.text = opened + "/" + CalendarData.Days;
 
-            float w = 140f, h = 170f, gap = 12f;
+            float w = 140f, h = 190f, gap = 12f;
             for (int i = 0; i < CalendarData.Days; i++)
             {
                 int col = i % 6, row = i / 6;
@@ -123,13 +123,13 @@ namespace WhiskerSlope.UI
             GlossyButton.Attach(p, () => OnTile(idx));
 
             var ic = UIIcons.Make(special ? "gem" : "coin", p.transform, 70);
-            UIB.At(ic, 0.5f, 1f, 0, -14, 70, 70);
-            var num = UIB.Txt(p.transform, "N", (i + 1).ToString(), 56, Color.white, TextAnchor.MiddleCenter, true);
-            UIB.At(num.rectTransform, 0.5f, 0f, 0, 38, w, 64);
-            var amt = UIB.Txt(p.transform, "A", "+" + CalendarData.Amount(i), 28, UIC.Navy, TextAnchor.MiddleCenter, false);
-            UIB.At(amt.rectTransform, 0.5f, 0f, 0, 6, w, 36);
-            if (opened) { var ck = UIIcons.Make("check", p.transform, 80); UIB.At(ck, 0.5f, 0.5f, 0, 10, 80, 80); }
-            else if (!avail) { var lk = UIIcons.Make("lock", p.transform, 50); UIB.At(lk, 1f, 0f, -4, 4, 50, 50); }
+            UIB.At(ic, 0.5f, 1f, 0, -12, 70, 70);
+            var num = UIB.Txt(p.transform, "N", (i + 1).ToString(), UIType.Label, Color.white, TextAnchor.MiddleCenter, true);
+            UIB.At(num.rectTransform, 0.5f, 1f, 0, -88, w - 10, 48);
+            var amt = UIB.Txt(p.transform, "A", "+" + CalendarData.Amount(i), UIType.Small, UIC.Navy, TextAnchor.MiddleCenter, false);
+            UIB.At(amt.rectTransform, 0.5f, 0f, 0, 10, w - 10, 36);
+            if (opened) { var ck = UIIcons.Make("check", p.transform, 50); UIB.At(ck, 1f, 1f, -2, -2, 50, 50); }
+            else if (!avail) { var lk = UIIcons.Make("lock", p.transform, 44); UIB.At(lk, 1f, 1f, -4, -4, 44, 44); }
         }
 
         void FinalTile(float cy, bool ready)
@@ -168,8 +168,7 @@ namespace WhiskerSlope.UI
         {
             CalendarData.Grant(i);
             Sfx.Play("reward");
-            bool gem = CalendarData.IsGem(i);
-            ui.Toast(Services.T(gem ? "reward.gems" : "reward.coins", CalendarData.Amount(i)));
+            ui.OpenPopup<RewardPopup>(new RewardData { kind = CalendarData.IsGem(i) ? "gem" : "coin", amount = CalendarData.Amount(i) });
             Fill();
         }
 
@@ -179,7 +178,7 @@ namespace WhiskerSlope.UI
             if (CalendarData.OpenedCount() < CalendarData.Days) { ui.Toast(Services.T("cal.need")); return; }
             CalendarData.GrantFinal();
             Sfx.Play("win");
-            ui.Toast(Services.T("reward.gems", 100));
+            ui.OpenPopup<RewardPopup>(new RewardData { kind = "coin", amount = 3000, gems = 100 });
             Fill();
         }
     }

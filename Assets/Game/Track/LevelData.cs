@@ -38,6 +38,7 @@ namespace WhiskerSlope.Gameplay
         // ---- course shape (one entry per chunk; null arrays = flat ground) ----
         public SegKind[] kinds;
         public float[] slopes, gaps, h0, fall;
+        public float[] cx0, cdx;      // lateral centre of the road at chunk start / its shift over the chunk
 
         public const float Void = -9999f;
         public float FinishZ { get { return lengthM; } }
@@ -70,6 +71,52 @@ namespace WhiskerSlope.Gameplay
         {
             float g = GroundAt(z);
             return g <= Void + 1f ? H0OfChunk(Idx(z)) : g;
+        }
+
+        /// Lateral centre line of the road (curves).
+        public float CenterAt(float z)
+        {
+            if (cx0 == null) return 0f;
+            int i = Idx(z);
+            float local = Mathf.Clamp(z - i * ChunkLayout.ChunkLen, 0f, ChunkLayout.ChunkLen);
+            return cx0[i] + cdx[i] * (local / ChunkLayout.ChunkLen);
+        }
+
+        /// Heading of the road in degrees (0 = straight ahead).
+        public float YawAt(float z)
+        {
+            if (cdx == null) return 0f;
+            return Mathf.Atan2(cdx[Idx(z)], ChunkLayout.ChunkLen) * Mathf.Rad2Deg;
+        }
+
+        /// Gentle bends on stretches that are plain ground: ramps, gaps, rooms and pads stay straight.
+        public void ApplyCurves(System.Random rng, double chance)
+        {
+            int n = slopes.Length;
+            cx0 = new float[n]; cdx = new float[n];
+            float[] prof = { 1.2f, 2.6f, 4f, 4.8f, 4.8f, 4f, 2.6f, 1.2f };
+            float sign = rng.Next(2) == 0 ? 1f : -1f;
+            int c = 3;
+            while (c + prof.Length < n - 3)
+            {
+                bool ok = rng.NextDouble() < chance;
+                for (int k = -1; ok && k <= prof.Length; k++)
+                {
+                    int j = c + k;
+                    ChunkPattern pt = chunks[j];
+                    if (kinds[j] != SegKind.Slope || gaps[j] > 0f || pt == ChunkPattern.RampWithCoins || pt == ChunkPattern.RampAtEnd || pt == ChunkPattern.BoostPad) ok = false;
+                    if (j + 1 < n && (chunks[j + 1] == ChunkPattern.RampAtEnd || gaps[j + 1] > 0f)) ok = false;
+                }
+                if (ok)
+                {
+                    for (int k = 0; k < prof.Length; k++) cdx[c + k] = prof[k] * sign;
+                    sign = -sign;
+                    c += prof.Length + 1;
+                }
+                else c++;
+            }
+            float x = 0f;
+            for (int i = 0; i < n; i++) { cx0[i] = x; x += cdx[i]; }
         }
 
         public float SlopeAt(float z) { return slopes == null ? 0f : slopes[Idx(z)]; }
@@ -228,7 +275,7 @@ namespace WhiskerSlope.Gameplay
             if (i >= 5) allowed.Add(ChunkPattern.NarrowPassage);
             if (lv.difficulty >= 2) allowed.Add(ChunkPattern.CarsParked);
 
-            double breath = i < 5 ? 0.5 : (lv.difficulty == 3 ? 0.15 : 0.3);
+            double breath = i < 5 ? 0.7 : (lv.difficulty == 3 ? 0.35 : 0.55);
             int target = Mathf.CeilToInt((30f + 3f * i) * 22f / ChunkLayout.ChunkLen);   // seconds x typical m/s
             List<CourseChunk> c = new List<CourseChunk>(target + 16);
 
@@ -265,6 +312,7 @@ namespace WhiskerSlope.Gameplay
             int main = c.Count - 1;
             lv.lengthM = main * ChunkLayout.ChunkLen;
             lv.BuildCourse(c);
+            lv.ApplyCurves(rng, i == 0 ? 0.35 : 0.6);
             lv.totalCoins = ChunkLayout.CountCoins(lv);
             return lv;
         }

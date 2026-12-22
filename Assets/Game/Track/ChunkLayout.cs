@@ -60,7 +60,7 @@ namespace WhiskerSlope.Track
             {
                 case ChunkPattern.BoxesScattered:
                 {
-                    int n = 2 + d;
+                    int n = d >= 3 ? 3 : (d >= 2 ? 2 : 1);
                     float step = 17f / n;
                     for (int k = 0; k < n; k++)
                     {

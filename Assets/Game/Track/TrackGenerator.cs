@@ -38,7 +38,8 @@ namespace WhiskerSlope.Track
             {
                 finishObj = Art.SpawnFinish(lv.roadWidth);
                 finishObj.transform.SetParent(transform, false);
-                finishObj.transform.position = new Vector3(0f, lv.SurfaceAt(lv.FinishZ), lv.FinishZ);
+                finishObj.transform.position = new Vector3(lv.CenterAt(lv.FinishZ), lv.SurfaceAt(lv.FinishZ), lv.FinishZ);
+                finishObj.transform.rotation = Quaternion.Euler(0f, lv.YawAt(lv.FinishZ), 0f);
             }
             UpdateTrack(0f);
         }
@@ -173,8 +174,9 @@ namespace WhiskerSlope.Track
             float ang = Mathf.Atan2(-dh, length) * Mathf.Rad2Deg;
             Obstacle o = Rent(key);
             Transform t = o.transform;
-            t.position = new Vector3(cx, (hS + hE) * 0.5f + yOff, zStart + length * 0.5f);
-            t.rotation = Quaternion.Euler(ang, 0f, 0f);
+            float zm = zStart + length * 0.5f;
+            t.position = new Vector3(lv.CenterAt(zm) + cx, (hS + hE) * 0.5f + yOff, zm);
+            t.rotation = Quaternion.Euler(0f, lv.YawAt(zm), 0f) * Quaternion.Euler(ang, 0f, 0f);
             t.localScale = new Vector3(width, thick, len3);
             o.kind = ObstacleKind.Decor;
             o.collected = false;
@@ -200,11 +202,12 @@ namespace WhiskerSlope.Track
             float sx = p.sx > 0f ? p.sx : 1f;
             float sz = p.sz > 0f ? p.sz : 1f;
             float gy = lv.SurfaceAt(ch.z0 + p.z);
-            Vector3 pos = new Vector3(p.x, gy + p.y, ch.z0 + p.z);
+            float wx = lv.CenterAt(ch.z0 + p.z) + p.x;
+            Vector3 pos = new Vector3(wx, gy + p.y, ch.z0 + p.z);
             Transform t = o.transform;
             t.position = pos;
             float pitch = (p.kind == "coin" || p.kind == "ramp_marker") ? 0f : -Mathf.Atan(lv.SlopeAt(ch.z0 + p.z)) * Mathf.Rad2Deg;
-            t.rotation = Quaternion.Euler(pitch, 0f, 0f) * Quaternion.Euler(0f, p.yaw, 0f);
+            t.rotation = Quaternion.Euler(0f, lv.YawAt(ch.z0 + p.z), 0f) * Quaternion.Euler(pitch, 0f, 0f) * Quaternion.Euler(0f, p.yaw, 0f);
             Vector3 half = info.half;
             if (info.scalable) { t.localScale = new Vector3(sx, 1f, sz); half.x *= sx; half.z *= sz; }
             else t.localScale = Vector3.one;
@@ -212,7 +215,7 @@ namespace WhiskerSlope.Track
             o.collected = false;
             if (o.kind != ObstacleKind.Decor)
             {
-                o.SetBox(new Vector3(p.x, gy + p.y + info.cy, ch.z0 + p.z), half);
+                o.SetBox(new Vector3(wx, gy + p.y + info.cy, ch.z0 + p.z), half);
                 ch.colliders.Add(o);
             }
             ch.items.Add(o);

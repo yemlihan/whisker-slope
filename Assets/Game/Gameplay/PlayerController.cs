@@ -196,7 +196,7 @@ namespace WhiskerSlope.Gameplay
             {
                 // after a crash the cat can't recover: speed drains to zero in about 2.6 s, then the run ends
                 dieT += dt;
-                fr = Mathf.Max(fr, dieDecel);
+                fr = Mathf.Max(fr, dieDecel * Mathf.Lerp(1.45f, 0.65f, Mathf.Clamp01(dieT / 2.6f)));   // brakes hard, then eases to a stop
             }
             if (turboTimer > 0f)
             {
@@ -250,7 +250,7 @@ namespace WhiskerSlope.Gameplay
             // collisions
             float h = sliding ? SlideHeight : StandHeight;
             float rampY = 0f;
-            track.Query(x, y + 0.12f, z, HalfW, HalfD, h - 0.12f, hits);
+            track.Query(x + (lv != null ? lv.CenterAt(z) : 0f), y + 0.12f, z, HalfW, HalfD, h - 0.12f, hits);
             bool hitSolid = false;
             for (int i = 0; i < hits.Count; i++)
             {
@@ -335,6 +335,8 @@ namespace WhiskerSlope.Gameplay
             return g <= LevelData.Void + 1f ? lv.FallY(zz) : g;
         }
 
+        Vector3 WorldPos() { return new Vector3(x + (lv != null ? lv.CenterAt(z) : 0f), y, z); }
+
         void ReadTray()
         {
             IInventory inv = ServicesExt.Inventory;
@@ -402,7 +404,7 @@ namespace WhiskerSlope.Gameplay
                 vis.Root.localRotation = q;
                 vis.Root.localScale = Vector3.one;
             }
-            transform.position = new Vector3(x, y, z);
+            transform.position = WorldPos();
         }
 
         void FinishTick(float dt)
@@ -424,7 +426,7 @@ namespace WhiskerSlope.Gameplay
                 vis.Root.localScale = new Vector3(1f - s * 0.5f, 1f + s, 1f - s * 0.5f);
                 vis.Root.localRotation = Quaternion.Euler(0f, Mathf.Sin(crashT * 4f) * 25f, 0f);
             }
-            transform.position = new Vector3(x, y, z);
+            transform.position = WorldPos();
         }
 
         // ---------- visuals ----------
@@ -432,7 +434,8 @@ namespace WhiskerSlope.Gameplay
 
         void ApplyTransform(float dt, float lat, bool sliding)
         {
-            transform.position = new Vector3(x, y, z);
+            transform.position = WorldPos();
+            transform.rotation = Quaternion.Euler(0f, lv != null ? lv.YawAt(z) : 0f, 0f);
             if (vis == null) return;
             float k = 1f - Mathf.Exp(-12f * dt);
             rollSm = Mathf.Lerp(rollSm, -Mathf.Clamp(lat * 3f, -26f, 26f), k);

@@ -16,9 +16,26 @@ namespace WhiskerSlope.Economy
         public static float IncomeMul { get { return 1f + Level(Income) * 0.15f; } }
         public static float RocketSpeed { get { return Level(Rocket) * 1.5f; } }
 
-        /// Coin cost for glide/power/income, -1 at max.
-        public static int CoinCost(string id) { var inv = ServicesExt.Inventory; return inv != null ? inv.UpgradeCost(id) : -1; }
-        public static bool BuyCoin(string id) { var inv = ServicesExt.Inventory; return inv != null && inv.TryUpgrade(id); }
+        static readonly int[] CoinCosts = { 250, 600, 1200, 2500 };
+        /// Coin cost of the next level for glide/power/income, -1 at max.
+        public static int CoinCost(string id) { int l = Level(id); return l >= Max ? -1 : CoinCosts[l]; }
+        public static bool BuyCoin(string id)
+        {
+            int c = CoinCost(id);
+            if (c < 0 || Services.Wallet == null) return false;
+            if (!Services.Wallet.TrySpend(CurrencyType.Coin, c, "upgrade")) return false;
+            SetLevel(id, Level(id) + 1);
+            return true;
+        }
+        static void SetLevel(string id, int lv)
+        {
+            SaveData d = Services.Save.Data;
+            bool found = false;
+            for (int i = 0; i < d.upgradeLevels.Count; i++)
+                if (d.upgradeLevels[i].id == id) { var e = d.upgradeLevels[i]; e.level = lv; d.upgradeLevels[i] = e; found = true; break; }
+            if (!found) { var n = new UpgradeEntry(); n.id = id; n.level = lv; d.upgradeLevels.Add(n); }
+            Services.Save.Save();
+        }
 
         /// The rocket costs gems: 1, 2, 3, 4.
         public static int RocketCost { get { int l = Level(Rocket); return l >= Max ? -1 : l + 1; } }
@@ -28,12 +45,7 @@ namespace WhiskerSlope.Economy
             SaveData d = Services.Save != null ? Services.Save.Data : null;
             if (c < 0 || d == null || Services.Wallet == null) return false;
             if (!Services.Wallet.TrySpend(CurrencyType.Gem, c, "upgrade")) return false;
-            int lv = Level(Rocket) + 1;
-            bool found = false;
-            for (int i = 0; i < d.upgradeLevels.Count; i++)
-                if (d.upgradeLevels[i].id == Rocket) { var e = d.upgradeLevels[i]; e.level = lv; d.upgradeLevels[i] = e; found = true; break; }
-            if (!found) { var n = new UpgradeEntry(); n.id = Rocket; n.level = lv; d.upgradeLevels.Add(n); }
-            Services.Save.Save();
+            SetLevel(Rocket, Level(Rocket) + 1);
             return true;
         }
 

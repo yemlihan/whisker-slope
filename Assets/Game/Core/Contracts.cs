@@ -47,6 +47,7 @@ namespace WhiskerSlope.Core
         public long lastInterstitialUnix = 0;
         public bool consentAsked = false;
         public bool tutorialDone = false;
+        public long offerStartUnix = 0;                 // when the starter offer was first shown
     }
 
     // ---------- Services (implemented by Economy/Monetization/Analytics/Localization modules) ----------

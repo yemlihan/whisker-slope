@@ -179,6 +179,22 @@
   {
    "k": "complete.home",
    "v": "Home"
+  },
+  {
+   "k": "offer.title",
+   "v": "STARTER PACK"
+  },
+  {
+   "k": "offer.ends",
+   "v": "Ends in: {0}"
+  },
+  {
+   "k": "offer.best",
+   "v": "Best value!"
+  },
+  {
+   "k": "offer.short",
+   "v": "Offer"
   }
  ]
 }

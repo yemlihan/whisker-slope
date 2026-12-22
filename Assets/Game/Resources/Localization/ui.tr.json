@@ -179,6 +179,22 @@
   {
    "k": "complete.home",
    "v": "Ana sayfa"
+  },
+  {
+   "k": "offer.title",
+   "v": "BAŞLANGIÇ PAKETİ"
+  },
+  {
+   "k": "offer.ends",
+   "v": "Bitiyor: {0}"
+  },
+  {
+   "k": "offer.best",
+   "v": "En avantajlı!"
+  },
+  {
+   "k": "offer.short",
+   "v": "Fırsat"
   }
  ]
 }

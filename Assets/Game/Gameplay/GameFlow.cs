@@ -117,6 +117,7 @@ namespace WhiskerSlope.Gameplay
         public void ShowMenuStage()
         {
             WhiskerSlope.UI.TutorialOverlay.Close();
+            if (player != null && player.Visual != null) { player.Visual.BaseYaw = 0f; player.Visual.ResetPose(); }
             Time.timeScale = 1f;
             state = State.Menu;
             pendingCrashEvt = false; pendingDoneEvt = false;
@@ -163,6 +164,7 @@ namespace WhiskerSlope.Gameplay
             shake = 0f;
             track.Begin(level);
             player.SetLevel(level);
+            player.Visual.BaseYaw = 180f;    // back to the gameplay camera
             player.ShowIdle();               // cat waits on the tray until BeginRun()
             GameEvents.RaiseLevelStarted(currentLevel);
             Ev("level_start", 0f);
@@ -171,6 +173,7 @@ namespace WhiskerSlope.Gameplay
         void EnterIntro()
         {
             state = State.Intro;
+            player.Visual.BaseYaw = 180f;
             introT = 0f;
             camX = 0f;
             player.Visual.SetHop(0f);

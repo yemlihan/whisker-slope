@@ -185,7 +185,7 @@ namespace WhiskerSlope.Track
                     for (int k = 0; k <= 6; k++)
                     {
                         float y = 1f + 1.5f * Mathf.Sin(Mathf.PI * k / 6f);
-                        Coin(l, x, 6f + k * stepZ, y);
+                        Coin(l, Mathf.Clamp(x + 1.6f * Mathf.Sin(Mathf.PI * k / 3f), -hw, hw), 6f + k * stepZ, y);   // wavy line on the ground
                     }
                     break;
                 }
@@ -211,6 +211,16 @@ namespace WhiskerSlope.Track
             if (gm > 0f)
             {
                 for (int k = l.Count - 1; k >= start; k--) if (l[k].z < gm + 0.5f) l.RemoveAt(k);
+            }
+
+            // coins lie on the ground; only the ramp's flight path keeps them in the air
+            if (pat != ChunkPattern.RampWithCoins)
+            {
+                for (int k = start; k < l.Count; k++)
+                {
+                    if (l[k].kind != "coin") continue;
+                    Placement q = l[k]; q.y = 0.8f; l[k] = q;
+                }
             }
 
             // fewer coins (each is worth more): keep every second one

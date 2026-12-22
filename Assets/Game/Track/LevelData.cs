@@ -94,7 +94,7 @@ namespace WhiskerSlope.Gameplay
         {
             int n = slopes.Length;
             cx0 = new float[n]; cdx = new float[n];
-            float[] prof = { 1.2f, 2.6f, 4f, 4.8f, 4.8f, 4f, 2.6f, 1.2f };
+            float[] prof = { 2.2f, 4.8f, 7.2f, 8.6f, 8.6f, 7.2f, 4.8f, 2.2f };
             float sign = rng.Next(2) == 0 ? 1f : -1f;
             int c = 3;
             while (c + prof.Length < n - 3)
@@ -312,7 +312,7 @@ namespace WhiskerSlope.Gameplay
             int main = c.Count - 1;
             lv.lengthM = main * ChunkLayout.ChunkLen;
             lv.BuildCourse(c);
-            lv.ApplyCurves(rng, i == 0 ? 0.35 : 0.6);
+            lv.ApplyCurves(rng, i == 0 ? 0.6 : 0.75);
             lv.totalCoins = ChunkLayout.CountCoins(lv);
             return lv;
         }

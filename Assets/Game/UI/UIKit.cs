@@ -80,8 +80,8 @@ namespace WhiskerSlope.UI
             if (outline)
             {
                 var ol = rt.gameObject.AddComponent<Outline>();
-                ol.effectColor = UIC.Navy;
-                float d = Mathf.Max(2f, size * 0.05f);
+                ol.effectColor = new Color(0.07f, 0.15f, 0.30f, 0.9f);
+                float d = Mathf.Max(1.5f, size * 0.032f);
                 ol.effectDistance = new Vector2(d, -d);
             }
             return t;
@@ -280,8 +280,8 @@ namespace WhiskerSlope.UI
             var im = UIB.Img(parent, name, roundArt != null ? roundArt : UISprites.Button(color), Color.white, true);
             im.rectTransform.sizeDelta = new Vector2(w, h);
             var sd = im.gameObject.AddComponent<Shadow>();
-            sd.effectColor = new Color(0, 0, 0, 0.3f);
-            sd.effectDistance = new Vector2(0, -9);
+            sd.effectColor = new Color(0, 0, 0, 0.2f);
+            sd.effectDistance = new Vector2(0, -5);
             var btn = Attach(im, onClick);
             var rt = im.rectTransform;
 

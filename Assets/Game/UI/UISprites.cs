@@ -91,7 +91,7 @@ namespace WhiskerSlope.UI
             string key = Key(art, "r", top, bottom, outline);
             Sprite s;
             if (TryCache(key, art, out s)) return s;
-            s = GenRounded(128, 40, 7, top, bottom, outline, true);
+            s = GenRounded(128, 40, 4, top, bottom, outline, false);
             cache[key] = s;
             return s;
         }
@@ -101,7 +101,7 @@ namespace WhiskerSlope.UI
             string key = Key(art, "p", top, bottom, outline);
             Sprite s;
             if (TryCache(key, art, out s)) return s;
-            s = GenRounded(128, 63, 7, top, bottom, outline, true);
+            s = GenRounded(128, 63, 4, top, bottom, outline, false);
             cache[key] = s;
             return s;
         }
@@ -111,29 +111,27 @@ namespace WhiskerSlope.UI
             string key = Key(art, "c", top, bottom, outline);
             Sprite s;
             if (TryCache(key, art, out s)) return s;
-            s = GenRounded(128, 64, 7, top, bottom, outline, true);
+            s = GenRounded(128, 64, 4, top, bottom, outline, false);
             cache[key] = s;
             return s;
         }
 
         public static Sprite Button(BtnColor c)
         {
-            Color b = UIC.Base(c);
-            return Rounded("btn_" + c.ToString().ToLowerInvariant(), UIC.Lighten(b, 0.30f), UIC.Shade(b, 0.88f), UIC.Navy);
+            return Soft("sbtn_" + c, 40, UIC.Base(c), false);
         }
 
         public static Sprite RoundButton(BtnColor c)
         {
-            Color b = UIC.Base(c);
-            return Circle("btn_round_" + c.ToString().ToLowerInvariant(), UIC.Lighten(b, 0.30f), UIC.Shade(b, 0.88f), UIC.Navy);
+            return Soft("srnd_" + c, 64, UIC.Base(c), false);
         }
 
         public static Sprite Panel(Color baseColor)
         {
-            return Rounded("panel_" + ColorUtility.ToHtmlStringRGB(baseColor), UIC.Lighten(baseColor, 0.25f), baseColor, UIC.Navy);
+            return Soft("spnl_" + ColorUtility.ToHtmlStringRGB(baseColor), 36, baseColor, true);
         }
 
-        public static Sprite CreamPanel() { return Rounded("panel_cream", UIC.Cream, UIC.Shade(UIC.Cream, 0.93f), UIC.Navy); }
+        public static Sprite CreamPanel() { return Soft("scream", 36, UIC.Cream, true); }
 
         // white-based sprites meant to be tinted through Image.color
         public static Sprite WhitePill() { return Pill("white_pill", Color.white, new Color(0.86f, 0.86f, 0.86f, 1f), UIC.Navy); }
@@ -227,6 +225,52 @@ namespace WhiskerSlope.UI
         }
 
         // ---------- generators ----------
+        // Soft casual-game style: flat gradient, thin darker border of the same hue, subtle bottom lip, faint top highlight.
+        static Sprite Soft(string key, int radius, Color baseCol, bool panel)
+        {
+            Sprite sp;
+            if (cache.TryGetValue(key, out sp) && sp != null) return sp;
+            const int size = 128;
+            Color top = UIC.Lighten(baseCol, panel ? 0.06f : 0.16f);
+            Color bot = UIC.Shade(baseCol, panel ? 0.97f : 0.92f);
+            Color border = UIC.Shade(baseCol, panel ? 0.62f : 0.60f);
+            Color lip = UIC.Shade(baseCol, panel ? 0.86f : 0.76f);
+            int bw = panel ? 3 : 3;
+            float lipH = panel ? 0f : 13f;
+            var tex = new Texture2D(size, size, TextureFormat.RGBA32, false);
+            tex.wrapMode = TextureWrapMode.Clamp; tex.filterMode = FilterMode.Bilinear;
+            var px = new Color[size * size];
+            float half = size * 0.5f;
+            for (int y = 0; y < size; y++)
+                for (int x = 0; x < size; x++)
+                {
+                    float qx = Mathf.Abs(x + 0.5f - half) - (half - radius);
+                    float qy = Mathf.Abs(y + 0.5f - half) - (half - radius);
+                    float mx = Mathf.Max(qx, 0f), my = Mathf.Max(qy, 0f);
+                    float d = Mathf.Sqrt(mx * mx + my * my) + Mathf.Min(Mathf.Max(qx, qy), 0f) - radius;
+                    float cov = Mathf.Clamp01(0.5f - d);
+                    if (cov <= 0f) { px[y * size + x] = new Color(0, 0, 0, 0); continue; }
+                    float t = (y + 0.5f) / size;
+                    Color fill = Color.Lerp(bot, top, t);
+                    if (lipH > 0f)
+                    {
+                        float k = Mathf.Clamp01((lipH - y) / 2f + 0.5f);
+                        fill = Color.Lerp(fill, lip, k);
+                    }
+                    float hl = Mathf.Clamp01(-d - bw - 0.5f) * Mathf.Clamp01(bw + 3.5f + d) * Mathf.Clamp01((t - 0.75f) * 6f);
+                    fill = Color.Lerp(fill, Color.white, 0.28f * hl);
+                    float inside = Mathf.Clamp01(-d - bw + 0.5f);
+                    Color col = Color.Lerp(border, fill, inside);
+                    col.a = cov;
+                    px[y * size + x] = col;
+                }
+            tex.SetPixels(px); tex.Apply();
+            float b = Mathf.Min(radius, size / 2 - 1);
+            sp = Sprite.Create(tex, new Rect(0, 0, size, size), new Vector2(0.5f, 0.5f), 100f, 0, SpriteMeshType.FullRect, new Vector4(b, b, b, b));
+            cache[key] = sp;
+            return sp;
+        }
+
         static Sprite GenRounded(int size, int radius, int ol, Color top, Color bottom, Color outline, bool gloss)
         {
             var tex = new Texture2D(size, size, TextureFormat.RGBA32, false);

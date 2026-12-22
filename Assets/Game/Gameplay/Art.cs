@@ -226,6 +226,7 @@ namespace WhiskerSlope.Gameplay
                 body.transform.localRotation = rot;
                 body.transform.localScale = Vector3.one * k;
                 body.transform.localPosition = new Vector3(-rb.center.x * k, -rb.min.y * k, -rb.center.z * k);
+                wrap.AddComponent<CatLife>();
                 Debug.Log("Cat mesh " + mesh.name + " verts " + mesh.vertexCount + " size " + rb.size + " scale " + k);
                 return wrap;
             }

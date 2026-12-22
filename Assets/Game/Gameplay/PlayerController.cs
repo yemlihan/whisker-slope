@@ -13,6 +13,8 @@ namespace WhiskerSlope.Gameplay
     {
         // ---- tuning ----
         public const float Gravity = 26f;
+        public const float RampLaunchVy = 14f;
+        public const float RampFlightSpeed = 26.5f;   // typical speed right after a ramp boost (used to place flight coins)
         public const float JumpVel = 9.5f;
         public const float RampVel = 12.5f;
         public const float SlideTime = 0.8f;
@@ -272,7 +274,7 @@ namespace WhiskerSlope.Gameplay
                             if (t >= 0.85f)
                             {
                                 speed = Mathf.Min(MaxSpeed, speed + RampBoost * powerMul);
-                                Launch(Mathf.Clamp((speed * 0.62f + 1f) * powerMul, 9f, 26f));
+                                Launch(RampLaunchVy);                  // fixed kick: the flight arc is the same every time, so the coins can sit on it
                                 rampCd = 0.4f; rampY = 0f;
                                 squash = -1f;
                             }

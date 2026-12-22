@@ -46,6 +46,34 @@ namespace WhiskerSlope.Track
             return n;
         }
 
+        /// Coins along the (fixed) arc of a ramp jump: collectable going up, at the top and coming down.
+        static void FlightCoins(LevelData lv, int idx, List<Placement> l)
+        {
+            float L = ChunkLen;
+            for (int r = Mathf.Max(0, idx - 2); r <= idx; r++)
+            {
+                ChunkPattern pt = lv.chunks[r];
+                if (pt != ChunkPattern.RampWithCoins && pt != ChunkPattern.RampAtEnd) continue;
+                bool end = pt == ChunkPattern.RampAtEnd;
+                System.Random rng = new System.Random(lv.seed * 100003 + r * 7919 + 11);
+                float hw = lv.roadWidth * 0.5f - 0.8f;
+                float rx = end ? R(rng, -hw * 0.4f, hw * 0.4f) : R(rng, -hw * 0.5f, hw * 0.5f);
+                float zL = r * L + (end ? 19.2f : 6f) + 1.4f;
+                float y0 = lv.SurfaceAt(zL) + 0.7f;
+                float g = PlayerController.Gravity, vy = PlayerController.RampLaunchVy, vz = PlayerController.RampFlightSpeed;
+                float T = 2f * vy / g;
+                for (float t = 0.16f; t < T - 0.1f; t += 0.16f)
+                {
+                    float za = zL + vz * t;
+                    if (za < idx * L || za >= (idx + 1) * L) continue;
+                    float ya = y0 + vy * t - 0.5f * g * t * t;
+                    float rel = ya - lv.SurfaceAt(za);
+                    if (rel < 0.6f) continue;
+                    Add(l, "coin", rx, za - idx * L, rel, 1f, 1f, 0f, false);
+                }
+            }
+        }
+
         public static void BuildObstacles(LevelData lv, int idx, List<Placement> l)
         {
             if (lv == null || lv.chunks == null || idx < 0 || idx >= lv.chunks.Length) return;
@@ -97,14 +125,6 @@ namespace WhiskerSlope.Track
                     Add(l, "ramp_marker", rx, 6f, 0f, 1f, 1f, 0f, true);   // floating arrows above the ramp
                     // energy line leading into the ramp
                     for (float zz = 0.8f; zz < 5f; zz += 1.4f) Coin(l, rx, zz, 0.7f);
-                    float v = lv.baseSpeed * 1.25f;
-                    float launchZ = 7.4f;
-                    for (float zz = 9f; zz < 23f; zz += 2f)
-                    {
-                        float t = (zz - launchZ) / v;
-                        float yy = 0.8f + PlayerController.RampVel * t - 0.5f * PlayerController.Gravity * t * t;
-                        if (yy > 0.8f) Coin(l, rx, zz, yy + 0.5f);
-                    }
                     break;
                 }
                 case ChunkPattern.RampAtEnd:
@@ -214,13 +234,10 @@ namespace WhiskerSlope.Track
             }
 
             // coins lie on the ground; only the ramp's flight path keeps them in the air
-            if (pat != ChunkPattern.RampWithCoins)
+            for (int k = start; k < l.Count; k++)
             {
-                for (int k = start; k < l.Count; k++)
-                {
-                    if (l[k].kind != "coin") continue;
-                    Placement q = l[k]; q.y = 0.8f; l[k] = q;
-                }
+                if (l[k].kind != "coin") continue;
+                Placement q = l[k]; q.y = 0.8f; l[k] = q;
             }
 
             // fewer coins (each is worth more): keep every second one
@@ -230,6 +247,8 @@ namespace WhiskerSlope.Track
                 if (l[k].kind != "coin") continue;
                 if ((ci++ % 3) != 0) { l.RemoveAt(k); k--; }
             }
+
+            FlightCoins(lv, idx, l);   // coins on the arc of a ramp jump that started in an earlier chunk
         }
 
         static readonly string[] buildings = { "building_a", "building_b", "building_c" };

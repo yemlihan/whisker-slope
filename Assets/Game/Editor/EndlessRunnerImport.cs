@@ -94,6 +94,76 @@ namespace WhiskerSlope.EditorTools
             reg.cat = saved;
         }
 
+
+        // texture to use when the imported material came in without one (by model name)
+        static string TexFor(string model)
+        {
+            string m = model.ToLowerInvariant();
+            if (m.StartsWith("apartments") || m.StartsWith("house") || m.StartsWith("garage") || m.Contains("plaster")) return "PlasterAlbedo";
+            if (m.StartsWith("warehouse")) return "CorrugatedMetalAlbedo";
+            if (m.Contains("brickwall")) return "BrickWallAlbedo";
+            if (m.Contains("stonewall")) return "StoneWallAlbedo";
+            if (m.StartsWith("car01")) return "Car01Albedo";
+            if (m.StartsWith("car02")) return "Car02Albedo";
+            if (m.StartsWith("dumpster")) return "DumpsterAlbedo";
+            if (m.StartsWith("bin")) return "BinAlbedo";
+            if (m.StartsWith("skip")) return "SkipAlbedo";
+            if (m.StartsWith("tree")) return "TreeBranchAlbedo";
+            if (m.StartsWith("streetlight") || m.StartsWith("telegraph") || m.StartsWith("pipes")) return "PipeAlbedo";
+            if (m.StartsWith("roadworks")) return "WarningLightAlbedo";
+            if (m.StartsWith("wheelybin")) return "WheelyBinAlbedo";
+            return null;
+        }
+
+        static Texture2D FindTex(string name)
+        {
+            if (string.IsNullOrEmpty(name)) return null;
+            foreach (string g in AssetDatabase.FindAssets(name + " t:Texture2D", new[] { "Assets/ThirdParty/EndlessRunnerArt" }))
+            {
+                string p = AssetDatabase.GUIDToAssetPath(g);
+                if (Path.GetFileNameWithoutExtension(p) == name) return AssetDatabase.LoadAssetAtPath<Texture2D>(p);
+            }
+            return null;
+        }
+
+        /// The sample's materials are Built-in shaders and often lose their textures in URP (white or pink props).
+        /// Rebuild every material as URP/Lit with the original texture, or a texture picked by model name.
+        static void FixMaterials(GameObject inst, string model)
+        {
+            Shader lit = Shader.Find("Universal Render Pipeline/Lit");
+            if (lit == null) return;
+            Directory.CreateDirectory(Out + "Mats");
+            foreach (Renderer r in inst.GetComponentsInChildren<Renderer>())
+            {
+                Material[] mats = r.sharedMaterials;
+                for (int i = 0; i < mats.Length; i++)
+                {
+                    Material m = mats[i];
+                    Texture tex = null; Color col = Color.white;
+                    if (m != null)
+                    {
+                        if (m.HasProperty("_BaseMap")) tex = m.GetTexture("_BaseMap");
+                        if (tex == null && m.HasProperty("_MainTex")) tex = m.GetTexture("_MainTex");
+                        if (m.HasProperty("_BaseColor")) col = m.GetColor("_BaseColor");
+                        else if (m.HasProperty("_Color")) col = m.GetColor("_Color");
+                    }
+                    if (tex == null) tex = FindTex(TexFor(model));
+                    string nm = (m != null ? m.name : "mat") + "_" + model;
+                    string path = Out + "Mats/" + nm.Replace(" ", "_") + ".mat";
+                    Material nu = AssetDatabase.LoadAssetAtPath<Material>(path);
+                    if (nu == null) { nu = new Material(lit); AssetDatabase.CreateAsset(nu, path); }
+                    nu.shader = lit;
+                    nu.SetTexture("_BaseMap", tex);
+                    nu.SetColor("_BaseColor", tex != null ? Color.white : col);
+                    nu.SetFloat("_Smoothness", 0.1f);
+                    nu.SetFloat("_Metallic", 0f);
+                    EditorUtility.SetDirty(nu);
+                    mats[i] = nu;
+                }
+                r.sharedMaterials = mats;
+            }
+        }
+
         static GameObject Fit(GameObject src, string kind, float targetH)
         {
             GameObject root = new GameObject(kind);
@@ -101,6 +171,8 @@ namespace WhiskerSlope.EditorTools
             inst.transform.SetParent(root.transform, false);
             // strip colliders / lights from the sample art; our own AABB handles collision
             foreach (Collider c in inst.GetComponentsInChildren<Collider>()) Object.DestroyImmediate(c);
+
+            FixMaterials(inst, src.name);
 
             ArtInfo info = Art.Info(kind);
             Bounds b = Bnd(inst);

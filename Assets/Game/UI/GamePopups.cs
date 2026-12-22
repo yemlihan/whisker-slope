@@ -113,42 +113,42 @@ namespace WhiskerSlope.UI
         GlossyButton doubleBtn;
         Image[] stars = new Image[3];
 
-        protected override Vector2 CardSize { get { return new Vector2(940, 1160); } }
+        protected override Vector2 CardSize { get { return new Vector2(940, 1080); } }
 
         protected override void Build(RectTransform card)
         {
             if (Data is LevelResult) r = (LevelResult)Data;
             reward = r.baseReward;
-            var title = UIB.Banner(card, "Title", "complete.title", 780, 150, UIC.Green, 76);
-            UIB.At(title.rectTransform, 0.5f, 1f, 0, 70, 780, 150);
+            var title = UIB.Banner(card, "Title", "complete.title", 860, 120, UIC.Green, 54);
+            UIB.At(title.rectTransform, 0.5f, 1f, 0, 60, 860, 120);
 
             for (int i = 0; i < 3; i++)
             {
-                float sz = (i == 1) ? 270f : 220f;
+                float sz = (i == 1) ? 230f : 180f;
                 var st = UIB.Img(card, "Star" + i, UISprites.Star(i < r.stars), Color.white, false);
-                UIB.At(st.rectTransform, 0.5f, 1f, (i - 1) * 260f, (i == 1) ? -110f : -150f, sz, sz);
+                UIB.At(st.rectTransform, 0.5f, 1f, (i - 1) * 230f, (i == 1) ? -90f : -120f, sz, sz);
                 st.rectTransform.pivot = new Vector2(0.5f, 1f);
                 st.rectTransform.localScale = Vector3.zero;
                 stars[i] = st;
             }
 
             var row = UIB.Rect("RewardRow", card);
-            UIB.At(row, 0.5f, 1f, 0, -430, 600, 120);
-            var coin = UIIcons.Make("coin", row, 110);
-            UIB.At(coin, 0f, 0.5f, 60, 0, 110, 110);
-            rewardText = UIB.LText(row, "Reward", "complete.reward", 90, UIC.Gold, TextAnchor.MiddleLeft, true, reward);
-            UIB.At(rewardText.GetComponent<RectTransform>(), 0f, 0.5f, 190, 0, 400, 120);
+            UIB.At(row, 0.5f, 1f, 0, -390, 520, 100);
+            var coin = UIIcons.Make("coin", row, 88);
+            UIB.At(coin, 0f, 0.5f, 90, 0, 88, 88);
+            rewardText = UIB.LText(row, "Reward", "complete.reward", 62, UIC.Gold, TextAnchor.MiddleLeft, true, reward);
+            UIB.At(rewardText.GetComponent<RectTransform>(), 0f, 0.5f, 150, 0, 340, 100);
 
-            var next = GlossyButton.Create(card, "Next", BtnColor.Green, "complete.next", 720, 200, 84, "play", DoNext, false);
-            UIB.At(next.GetComponent<RectTransform>(), 0.5f, 1f, 0, -600, 720, 200);
+            var next = GlossyButton.Create(card, "Next", BtnColor.Green, "complete.next", 700, 140, 54, null, DoNext, false);
+            UIB.At(next.GetComponent<RectTransform>(), 0.5f, 1f, 0, -520, 700, 140);
             next.Pulse = true;
 
-            doubleBtn = GlossyButton.Create(card, "Double", BtnColor.Purple, "complete.double", 720, 160, 56, "ad", DoDouble, false);
-            UIB.At(doubleBtn.GetComponent<RectTransform>(), 0.5f, 1f, 0, -820, 720, 160);
+            doubleBtn = GlossyButton.Create(card, "Double", BtnColor.Purple, "complete.double", 700, 120, 44, null, DoDouble, false);
+            UIB.At(doubleBtn.GetComponent<RectTransform>(), 0.5f, 1f, 0, -700, 700, 120);
             if (Services.Ads == null || ServicesExt.Progress == null) doubleBtn.gameObject.SetActive(false);
 
-            var home = GlossyButton.Create(card, "Home", BtnColor.Blue, null, 120, 120, 40, "home", DoHome, false);
-            UIB.At(home.GetComponent<RectTransform>(), 0.5f, 0f, 0, 40, 120, 120);
+            var home = GlossyButton.Create(card, "Home", BtnColor.Blue, "complete.home", 700, 110, 42, null, DoHome, false);
+            UIB.At(home.GetComponent<RectTransform>(), 0.5f, 1f, 0, -860, 700, 110);
 
             StartCoroutine(AnimStars());
             StartCoroutine(CountUp());

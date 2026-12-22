@@ -122,14 +122,12 @@ namespace WhiskerSlope.Track
                     float rx = R(rng, -hw * 0.5f, hw * 0.5f);
                     float rs = 1.7f;                                   // wide ramp: easy to steer onto
                     Add(l, "ramp", rx, 6f, 0f, rs, 1f, 0f, false);
-                    Add(l, "ramp_marker", rx, 6f, 0f, 1f, 1f, 0f, true);   // floating arrows above the ramp
                     break;
                 }
                 case ChunkPattern.RampAtEnd:
                 {
                     float rx = R(rng, -hw * 0.4f, hw * 0.4f);
                     Add(l, "ramp", rx, 19.2f, 0f, 2.0f, 1f, 0f, false);
-                    Add(l, "ramp_marker", rx, 19.2f, 0f, 1f, 1f, 0f, true);
                     for (float zz = 3f; zz < 17f; zz += 3.2f) Coin(l, rx, zz, 0.7f);
                     break;
                 }

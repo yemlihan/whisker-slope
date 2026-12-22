@@ -175,6 +175,10 @@
   {
    "k": "notif.back.body",
    "v": "Yeni yamaçlar seni bekliyor. Bir tur atalım mı?"
+  },
+  {
+   "k": "complete.home",
+   "v": "Ana sayfa"
   }
  ]
 }

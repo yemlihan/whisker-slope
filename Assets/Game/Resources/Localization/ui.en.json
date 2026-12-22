@@ -175,6 +175,10 @@
   {
    "k": "notif.back.body",
    "v": "New slopes are waiting. Ready for a run?"
+  },
+  {
+   "k": "complete.home",
+   "v": "Home"
   }
  ]
 }

@@ -210,16 +210,34 @@ namespace WhiskerSlope.Gameplay
                 GameObject inst = Object.Instantiate(model);
                 inst.transform.SetParent(wrap.transform, false);
                 inst.transform.localRotation = Quaternion.Euler(0f, CatModelYaw, 0f);
+                bool any = false;
+                Bounds b = new Bounds();
                 Renderer[] rs = inst.GetComponentsInChildren<Renderer>(true);
-                if (rs.Length > 0)
+                for (int i = 0; i < rs.Length; i++)
                 {
-                    Bounds b = rs[0].bounds;
-                    for (int i = 1; i < rs.Length; i++) b.Encapsulate(rs[i].bounds);
-                    float h = Mathf.Max(0.001f, b.size.y);
-                    float k = CatModelHeight / h;
+                    Mesh m = null;
+                    SkinnedMeshRenderer smr = rs[i] as SkinnedMeshRenderer;
+                    if (smr != null) m = smr.sharedMesh;
+                    else { MeshFilter mf = rs[i].GetComponent<MeshFilter>(); if (mf != null) m = mf.sharedMesh; }
+                    if (m == null) continue;
+                    Matrix4x4 mx = rs[i].transform.localToWorldMatrix;
+                    Bounds lb = m.bounds;
+                    for (int c = 0; c < 8; c++)
+                    {
+                        Vector3 corner = lb.center + Vector3.Scale(lb.extents, new Vector3((c & 1) == 0 ? -1 : 1, (c & 2) == 0 ? -1 : 1, (c & 4) == 0 ? -1 : 1));
+                        Vector3 w = mx.MultiplyPoint3x4(corner);
+                        if (!any) { b = new Bounds(w, Vector3.zero); any = true; } else b.Encapsulate(w);
+                    }
+                }
+                if (any && b.size.y > 1e-5f)
+                {
+                    float k = CatModelHeight / b.size.y;
                     inst.transform.localScale = Vector3.one * k;
                     inst.transform.localPosition = new Vector3(-b.center.x * k, -b.min.y * k, -b.center.z * k);
+                    Debug.Log("Cat model bounds " + b.size + " scale " + k);
                 }
+                else Debug.LogWarning("Cat model has no usable mesh bounds");
+                for (int i = 0; i < rs.Length; i++) { rs[i].enabled = true; if (rs[i] is SkinnedMeshRenderer) ((SkinnedMeshRenderer)rs[i]).updateWhenOffscreen = true; }
                 return wrap;
             }
             ArtRegistry reg = Registry;

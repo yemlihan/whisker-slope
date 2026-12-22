@@ -335,6 +335,18 @@
   {
    "k": "quests.short",
    "v": "Görevler"
+  },
+  {
+   "k": "up.glide.fx",
+   "v": "-%{0} sürtünme"
+  },
+  {
+   "k": "up.power.fx",
+   "v": "+%{0} fırlatma"
+  },
+  {
+   "k": "up.income.fx",
+   "v": "+%{0} jeton"
   }
  ]
 }

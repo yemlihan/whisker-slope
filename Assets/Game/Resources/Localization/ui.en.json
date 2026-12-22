@@ -335,6 +335,18 @@
   {
    "k": "quests.short",
    "v": "Quests"
+  },
+  {
+   "k": "up.glide.fx",
+   "v": "-{0}% friction"
+  },
+  {
+   "k": "up.power.fx",
+   "v": "+{0}% launch"
+  },
+  {
+   "k": "up.income.fx",
+   "v": "+{0}% coins"
   }
  ]
 }

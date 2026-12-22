@@ -16,6 +16,10 @@ namespace WhiskerSlope.UI
             public Image[] pips;
             public GlossyButton btn;
             public GameObject coinIcon;
+            public Image tray;
+            public GameObject fallback;
+            public string trayId;
+            public LocText fx;
         }
 
         LocText levelText;
@@ -50,27 +54,32 @@ namespace WhiskerSlope.UI
             var gems = CounterPill.Create(Safe, "Gems", "gem", 280, 96, true);
             UIB.At(gems.GetComponent<RectTransform>(), 0f, 1f, 430, -24, 280, 96);
             UIB.MirrorIfRtl(gems.GetComponent<RectTransform>());
-            var set = GlossyButton.Create(Safe, "Settings", BtnColor.Gray, null, 110, 110, 40, "gear", () => ui.OpenPopup<SettingsPopup>(), false);
-            UIB.At(set.GetComponent<RectTransform>(), 1f, 1f, -20, -16, 110, 110);
-            UIB.MirrorIfRtl(set.GetComponent<RectTransform>());
+            var ring = UIB.Img(Safe, "Settings", UISprites.FlatCircle(Color.white), new Color(1f, 1f, 1f, 0.55f), true);
+            UIB.At(ring.rectTransform, 1f, 1f, -28, -26, 92, 92);
+            UIB.MirrorIfRtl(ring.rectTransform);
+            GlossyButton.Attach(ring, () => ui.OpenPopup<SettingsPopup>());
+            var gin = UIB.Img(ring.transform, "In", UISprites.FlatCircle(new Color(0.1f, 0.14f, 0.22f, 1f)), new Color(1f, 1f, 1f, 0.9f), false);
+            UIB.At(gin.rectTransform, 0.5f, 0.5f, 0, 0, 82, 82);
+            var gic = UIIcons.Make("gear", gin.transform, 52);
+            UIB.At(gic, 0.5f, 0.5f, 0, 0, 52, 52);
 
             // level title + chest bar
-            levelText = UIB.LText(Safe, "Level", "home.level", 96, new Color(0.93f, 0.95f, 1f, 1f), TextAnchor.MiddleCenter, true, 1);
+            levelText = UIB.LText(Safe, "Level", "home.level", UIType.H1, new Color(0.93f, 0.95f, 1f, 1f), TextAnchor.MiddleCenter, true, 1);
             UIB.At(levelText.GetComponent<RectTransform>(), 0.5f, 1f, 0, -150, 700, 120);
             BuildChest();
 
             // left column
-            Side("Shop", BtnColor.Orange, "home.shop", "shop", 375, () => ui.Show<ShopScreen>());
-            Side("Garage", BtnColor.Blue, "home.garage", "garage", 125, () => ui.Show<GarageScreen>());
-            var dg = Side("Daily", BtnColor.Purple, "home.daily", "daily", -125, () => ui.OpenPopup<DailyPopup>());
+            Side("Shop", BtnColor.Orange, "home.shop", "shop", 285, () => ui.Show<ShopScreen>());
+            Side("Garage", BtnColor.Blue, "home.garage", "garage", 95, () => ui.Show<GarageScreen>());
+            var dg = Side("Daily", BtnColor.Purple, "home.daily", "daily", -95, () => ui.OpenPopup<DailyPopup>());
             dailyDot = Dot(dg.transform);
-            var qb = Side("Quests", BtnColor.Green, "quests.short", "check", -375, () => ui.OpenPopup<QuestsPopup>());
+            var qb = Side("Quests", BtnColor.Green, "quests.short", "check", -285, () => ui.OpenPopup<QuestsPopup>());
             questDot = Dot(qb.transform);
 
             // right column: events
-            var off = Event("Offer", BtnColor.Orange, "offer.short", "cat", 360, () => ui.OpenPopup<OfferPopup>(), out offerTimer, out offerTimerBox, new Color(0.45f, 0.3f, 0.8f, 1f));
+            var off = Event("Offer", BtnColor.Orange, "offer.short", "cat", 340, () => ui.OpenPopup<OfferPopup>(), out offerTimer, out offerTimerBox, new Color(0.45f, 0.3f, 0.8f, 1f));
             offerBtn = off.gameObject; off.Pulse = true;
-            var cal = Event("Calendar", BtnColor.Green, "cal.short", "calendar", 60, () => ui.OpenPopup<CalendarPopup>(), out calTimer, out calTimerBox, new Color(0.85f, 0.25f, 0.25f, 1f));
+            var cal = Event("Calendar", BtnColor.Green, "cal.short", "calendar", 100, () => ui.OpenPopup<CalendarPopup>(), out calTimer, out calTimerBox, new Color(0.85f, 0.25f, 0.25f, 1f));
             calBtn = cal.gameObject;
             calDot = Dot(cal.transform);
 
@@ -85,30 +94,30 @@ namespace WhiskerSlope.UI
             cards[2] = new Card { id = HomeUpgrades.Income, icon = "coin" };
             string[] keys = { "up.glide", "up.power", "up.income" };
             BtnColor[] cols = { BtnColor.Red, BtnColor.Blue, BtnColor.Orange };
-            for (int i = 0; i < 3; i++) BuildCard(cards[i], keys[i], cols[i], -330f + i * 330f);
+            for (int i = 0; i < 3; i++) BuildCard(cards[i], keys[i], cols[i], -316f + i * 316f);
 
-            tapText = UIB.Txt(Safe, "Tap", "", 72, Color.white, TextAnchor.MiddleCenter, true);
-            UIB.At(tapText.rectTransform, 0.5f, 0f, 0, 590, 900, 100);
+            tapText = UIB.Txt(Safe, "Tap", "", UIType.H2, Color.white, TextAnchor.MiddleCenter, true);
+            UIB.At(tapText.rectTransform, 0.5f, 0f, 0, 470, 600, 80);
             Refresh();
         }
 
         GlossyButton Side(string name, BtnColor col, string key, string icon, float y, System.Action act)
         {
-            var b = GlossyButton.Create(Safe, name, col, key, 190, 210, 32, icon, act, true);
-            UIB.At(b.GetComponent<RectTransform>(), 0f, 0.5f, 24, y, 190, 210);
+            var b = GlossyButton.Create(Safe, name, col, key, 150, 170, UIType.Label, icon, act, true);
+            UIB.At(b.GetComponent<RectTransform>(), 0f, 0.5f, 24, y, 150, 170);
             UIB.MirrorIfRtl(b.GetComponent<RectTransform>());
             return b;
         }
 
         GlossyButton Event(string name, BtnColor col, string key, string icon, float y, System.Action act, out Text timer, out GameObject box, Color timerCol)
         {
-            var b = GlossyButton.Create(Safe, name, col, key, 190, 210, 32, icon, act, true);
-            UIB.At(b.GetComponent<RectTransform>(), 1f, 0.5f, -24, y, 190, 210);
+            var b = GlossyButton.Create(Safe, name, col, key, 150, 170, UIType.Label, icon, act, true);
+            UIB.At(b.GetComponent<RectTransform>(), 1f, 0.5f, -24, y, 150, 170);
             UIB.MirrorIfRtl(b.GetComponent<RectTransform>());
             var bx = UIB.Img(Safe, name + "Timer", UISprites.Pill(null, timerCol, UIC.Shade(timerCol, 0.8f), UIC.Navy), Color.white, false);
-            UIB.At(bx.rectTransform, 1f, 0.5f, -24, y - 236, 190, 56);
+            UIB.At(bx.rectTransform, 1f, 0.5f, -24, y - 118, 150, 50);
             UIB.MirrorIfRtl(bx.rectTransform);
-            timer = UIB.Txt(bx.transform, "T", "", 32, Color.white, TextAnchor.MiddleCenter, true);
+            timer = UIB.Txt(bx.transform, "T", "", UIType.Small, Color.white, TextAnchor.MiddleCenter, true);
             UIB.Stretch(timer.rectTransform);
             box = bx.gameObject;
             return b;
@@ -130,9 +139,9 @@ namespace WhiskerSlope.UI
             chestBar = ProgressBar.Create(bg.transform, "Bar", 400, 60, UIC.Green);
             UIB.At(chestBar.GetComponent<RectTransform>(), 1f, 0.5f, -26, 0, 400, 60);
             chestBarObj = chestBar.gameObject;
-            chestCount = UIB.Txt(chestBar.transform, "C", "", 38, Color.white, TextAnchor.MiddleCenter, true);
+            chestCount = UIB.Txt(chestBar.transform, "C", "", UIType.ButtonSmall, Color.white, TextAnchor.MiddleCenter, true);
             UIB.Stretch(chestCount.rectTransform);
-            var ob = GlossyButton.Create(bg.transform, "Open", BtnColor.Green, "chest.open", 400, 84, 48, null, OpenChest, false);
+            var ob = GlossyButton.Create(bg.transform, "Open", BtnColor.Green, "chest.open", 400, 84, UIType.Button, null, OpenChest, false);
             UIB.At(ob.GetComponent<RectTransform>(), 1f, 0.5f, -26, 0, 400, 84);
             ob.Pulse = true;
             chestOpen = ob.gameObject;
@@ -146,29 +155,30 @@ namespace WhiskerSlope.UI
         void BuildRocket()
         {
             var p = UIB.Img(Safe, "Rocket", UISprites.Rounded(null, new Color(0.3f, 0.5f, 0.8f, 1f), new Color(0.2f, 0.38f, 0.65f, 1f), UIC.Navy), Color.white, false);
-            UIB.At(p.rectTransform, 1f, 0.5f, -24, -330, 190, 300);
+            UIB.At(p.rectTransform, 1f, 0.5f, -24, -250, 150, 270);
             UIB.MirrorIfRtl(p.rectTransform);
             var art = UIB.Img(p.transform, "Art", UISprites.Rounded(null, new Color(0.85f, 0.93f, 1f, 1f), new Color(0.7f, 0.84f, 0.98f, 1f), UIC.Navy), Color.white, false);
-            UIB.At(art.rectTransform, 0.5f, 1f, 0, -10, 160, 150);
-            var ic = UIIcons.Make("rocket", art.transform, 110);
-            UIB.At(ic, 0.5f, 0.5f, 0, 0, 110, 110);
+            UIB.At(art.rectTransform, 0.5f, 1f, 0, -44, 130, 110);
+            var ic = UIIcons.Make("rocket", art.transform, 84);
+            UIB.At(ic, 0.5f, 0.5f, 0, 0, 84, 84);
             rocket.level = Badge(p.transform);
-            var title = UIB.LText(p.transform, "T", "up.rocket", 30, Color.white, TextAnchor.MiddleCenter, true);
-            UIB.At(title.GetComponent<RectTransform>(), 0.5f, 1f, 0, -166, 180, 40);
-            rocket.btn = GlossyButton.Create(p.transform, "Up", BtnColor.Blue, null, 170, 78, 30, null, () => Buy(rocket), false);
-            UIB.At(rocket.btn.GetComponent<RectTransform>(), 0.5f, 0f, 0, 10, 170, 78);
-            rocket.price = UIB.Txt(rocket.btn.transform, "P", "", 36, Color.white, TextAnchor.MiddleCenter, true);
+            var title = UIB.LText(p.transform, "T", "up.rocket", UIType.Label, Color.white, TextAnchor.MiddleCenter, true);
+            UIB.At(title.GetComponent<RectTransform>(), 0.5f, 1f, -16, -6, 90, 38);
+            rocket.btn = GlossyButton.Create(p.transform, "Up", BtnColor.Blue, null, 134, 70, UIType.ButtonSmall, null, () => Buy(rocket), false);
+            UIB.At(rocket.btn.GetComponent<RectTransform>(), 0.5f, 0f, 0, 10, 134, 70);
+            rocket.price = UIB.Txt(rocket.btn.transform, "P", "", UIType.ButtonSmall, Color.white, TextAnchor.MiddleCenter, true);
             UIB.Stretch(rocket.price.rectTransform);
             rocket.price.rectTransform.offsetMin = new Vector2(46, 0);
-            var gi = UIIcons.Make("gem", rocket.btn.transform, 52);
-            UIB.At(gi, 0f, 0.5f, 14, 0, 52, 52);
+            var gi = UIIcons.Make("gem", rocket.btn.transform, 44);
+            UIB.At(gi, 0f, 0.5f, 10, 0, 44, 44);
+            rocket.coinIcon = gi.gameObject;
         }
 
         Text Badge(Transform parent)
         {
             var b = UIB.Img(parent, "Badge", UISprites.FlatCircle(new Color(0.12f, 0.16f, 0.25f, 1f)), Color.white, false);
-            UIB.At(b.rectTransform, 1f, 1f, 8, 8, 64, 64);
-            var t = UIB.Txt(b.transform, "L", "0", 38, Color.white, TextAnchor.MiddleCenter, true);
+            UIB.At(b.rectTransform, 1f, 1f, 8, 8, 60, 60);
+            var t = UIB.Txt(b.transform, "L", "0", UIType.Label, Color.white, TextAnchor.MiddleCenter, true);
             UIB.Stretch(t.rectTransform);
             return t;
         }
@@ -176,30 +186,52 @@ namespace WhiskerSlope.UI
         void BuildCard(Card c, string key, BtnColor col, float x)
         {
             var p = UIB.Img(Safe, "Card" + c.id, UISprites.Rounded(null, new Color(0.32f, 0.5f, 0.78f, 1f), new Color(0.22f, 0.38f, 0.64f, 1f), UIC.Navy), Color.white, false);
-            UIB.At(p.rectTransform, 0.5f, 0f, x, 50, 310, 450);
-            var title = UIB.LText(p.transform, "T", key, 40, Color.white, TextAnchor.MiddleCenter, true);
-            UIB.At(title.GetComponent<RectTransform>(), 0.5f, 1f, -18, -10, 240, 56);
+            UIB.At(p.rectTransform, 0.5f, 0f, x, 40, 300, 400);
+            var title = UIB.LText(p.transform, "T", key, UIType.Label, Color.white, TextAnchor.MiddleCenter, true);
+            UIB.At(title.GetComponent<RectTransform>(), 0.5f, 1f, -22, -10, 220, 44);
             c.level = Badge(p.transform);
             var art = UIB.Img(p.transform, "Art", UISprites.Rounded(null, new Color(0.9f, 0.96f, 1f, 1f), new Color(0.75f, 0.88f, 1f, 1f), UIC.Navy), Color.white, false);
-            UIB.At(art.rectTransform, 0.5f, 1f, 0, -70, 270, 190);
-            var ic = UIIcons.Make(c.icon, art.transform, 130);
-            UIB.At(ic, 0.5f, 0.5f, 0, 0, 130, 130);
+            UIB.At(art.rectTransform, 0.5f, 1f, 0, -62, 270, 160);
+            var ic = UIIcons.Make(c.icon, art.transform, 110);
+            UIB.At(ic, 0.5f, 0.5f, 0, 0, 110, 110);
+            c.fallback = ic.gameObject;
+            c.tray = UIB.Img(art.transform, "Tray", null, Color.white, false);
+            c.tray.preserveAspect = true;
+            UIB.At(c.tray.rectTransform, 0.5f, 0.5f, 0, 0, 230, 140);
+            c.tray.enabled = false;
+            var sb = UIB.Img(art.transform, "Stat", UISprites.FlatCircle(new Color(0.12f, 0.16f, 0.25f, 1f)), Color.white, false);
+            UIB.At(sb.rectTransform, 0f, 0f, 8, 8, 56, 56);
+            var si = UIIcons.Make(c.icon, sb.transform, 36);
+            UIB.At(si, 0.5f, 0.5f, 0, 0, 36, 36);
+            c.fx = UIB.LText(p.transform, "Fx", key + ".fx", UIType.Small, new Color(0.85f, 0.95f, 1f, 1f), TextAnchor.MiddleCenter, true, 0);
+            UIB.At(c.fx.GetComponent<RectTransform>(), 0.5f, 1f, 0, -228, 280, 40);
             c.pips = new Image[HomeUpgrades.Max];
-            float pw = 56f, pg = 8f, total = HomeUpgrades.Max * pw + (HomeUpgrades.Max - 1) * pg;
+            float pw = 54f, pg = 8f, total = HomeUpgrades.Max * pw + (HomeUpgrades.Max - 1) * pg;
             for (int i = 0; i < HomeUpgrades.Max; i++)
             {
                 var pip = UIB.Img(p.transform, "Pip" + i, UISprites.Flat(UIC.Gray), Color.white, false);
-                UIB.At(pip.rectTransform, 0.5f, 0f, -total * 0.5f + pw * 0.5f + i * (pw + pg), 120, pw, 38);
+                UIB.At(pip.rectTransform, 0.5f, 0f, -total * 0.5f + pw * 0.5f + i * (pw + pg), 104, pw, 26);
                 c.pips[i] = pip;
             }
-            c.btn = GlossyButton.Create(p.transform, "Up", col, null, 270, 96, 40, null, () => Buy(c), false);
-            UIB.At(c.btn.GetComponent<RectTransform>(), 0.5f, 0f, 0, 14, 270, 96);
-            c.price = UIB.Txt(c.btn.transform, "P", "", 44, Color.white, TextAnchor.MiddleCenter, true);
+            c.btn = GlossyButton.Create(p.transform, "Up", col, null, 270, 80, UIType.ButtonSmall, null, () => Buy(c), false);
+            UIB.At(c.btn.GetComponent<RectTransform>(), 0.5f, 0f, 0, 14, 270, 80);
+            c.price = UIB.Txt(c.btn.transform, "P", "", UIType.ButtonSmall, Color.white, TextAnchor.MiddleCenter, true);
             UIB.Stretch(c.price.rectTransform);
-            c.price.rectTransform.offsetMin = new Vector2(60, 0);
-            var ci = UIIcons.Make("coin", c.btn.transform, 60);
-            UIB.At(ci, 0f, 0.5f, 22, 0, 60, 60);
+            c.price.rectTransform.offsetMin = new Vector2(64, 0);
+            var ci = UIIcons.Make("coin", c.btn.transform, 48);
+            UIB.At(ci, 0f, 0.5f, 22, 0, 48, 48);
             c.coinIcon = ci.gameObject;
+        }
+
+        static string TraySprite(string trayId)
+        {
+            switch (trayId)
+            {
+                case "tray_skate": return "icon_tray_skate";
+                case "tray_carpet": return "icon_tray_carpet";
+                case "tray_pizza": return "icon_tray_red";
+                default: return "icon_tray_blue";
+            }
         }
 
         void Buy(Card c)
@@ -219,10 +251,25 @@ namespace WhiskerSlope.UI
                 for (int i = 0; i < c.pips.Length; i++) c.pips[i].color = i < lv ? Color.white : new Color(1f, 1f, 1f, 1f);
             if (c.pips != null)
                 for (int i = 0; i < c.pips.Length; i++) c.pips[i].sprite = UISprites.Flat(i < lv ? on : UIC.Gray);
+            if (!c.gems)
+            {
+                var inv = ServicesExt.Inventory;
+                string tid = inv != null ? inv.EquippedTray : "tray_silver";
+                if (c.trayId != tid || c.tray.sprite == null)
+                {
+                    c.trayId = tid;
+                    var sp = Resources.Load<Sprite>("UI/" + TraySprite(tid));
+                    c.tray.sprite = sp;
+                    c.tray.enabled = sp != null;
+                    c.fallback.SetActive(sp == null);
+                }
+                int per = c.id == HomeUpgrades.Glide ? 5 : c.id == HomeUpgrades.Power ? 6 : 15;
+                c.fx.SetKey(c.id == HomeUpgrades.Glide ? "up.glide.fx" : c.id == HomeUpgrades.Power ? "up.power.fx" : "up.income.fx", Mathf.Min(lv + 1, HomeUpgrades.Max) * per);
+            }
             int cost = c.gems ? HomeUpgrades.RocketCost : HomeUpgrades.CoinCost(c.id);
             bool max = cost < 0;
             c.price.text = max ? Services.T("up.max") : cost.ToString();
-            c.price.rectTransform.offsetMin = new Vector2(max ? 0 : (c.gems ? 46 : 60), 0);
+            c.price.rectTransform.offsetMin = new Vector2(max ? 0 : (c.gems ? 46 : 64), 0);
             if (c.coinIcon != null) c.coinIcon.SetActive(!max);
             c.btn.Interactable = !max;
         }

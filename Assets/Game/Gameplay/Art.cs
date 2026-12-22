@@ -237,7 +237,9 @@ namespace WhiskerSlope.Gameplay
                     Debug.Log("Cat model bounds " + b.size + " scale " + k);
                 }
                 else Debug.LogWarning("Cat model has no usable mesh bounds");
-                for (int i = 0; i < rs.Length; i++) { rs[i].enabled = true; if (rs[i] is SkinnedMeshRenderer) ((SkinnedMeshRenderer)rs[i]).updateWhenOffscreen = true; }
+                Material furMat = Mat(Rgb(240, 150, 55));
+                Debug.Log("Cat model renderers: " + rs.Length);
+                for (int i = 0; i < rs.Length; i++) { rs[i].sharedMaterial = furMat; rs[i].gameObject.SetActive(true); rs[i].enabled = true; if (rs[i] is SkinnedMeshRenderer) ((SkinnedMeshRenderer)rs[i]).updateWhenOffscreen = true; }
                 return wrap;
             }
             ArtRegistry reg = Registry;

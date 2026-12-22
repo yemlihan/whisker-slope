@@ -123,8 +123,6 @@ namespace WhiskerSlope.Track
                     float rs = 1.7f;                                   // wide ramp: easy to steer onto
                     Add(l, "ramp", rx, 6f, 0f, rs, 1f, 0f, false);
                     Add(l, "ramp_marker", rx, 6f, 0f, 1f, 1f, 0f, true);   // floating arrows above the ramp
-                    // energy line leading into the ramp
-                    for (float zz = 0.8f; zz < 5f; zz += 1.4f) Coin(l, rx, zz, 0.7f);
                     break;
                 }
                 case ChunkPattern.RampAtEnd:

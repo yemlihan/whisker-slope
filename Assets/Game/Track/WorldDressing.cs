@@ -20,8 +20,8 @@ namespace WhiskerSlope.Track
             RenderSettings.fog = true;
             RenderSettings.fogMode = FogMode.Linear;
             RenderSettings.fogColor = SkyColor;
-            RenderSettings.fogStartDistance = 70f;
-            RenderSettings.fogEndDistance = 190f;
+            RenderSettings.fogStartDistance = 130f;
+            RenderSettings.fogEndDistance = 320f;
             RenderSettings.ambientMode = UnityEngine.Rendering.AmbientMode.Flat;
             RenderSettings.ambientLight = new Color(0.80f, 0.82f, 0.88f, 1f);
             if (sun != null)

@@ -159,6 +159,22 @@
   {
    "k": "intro.tap",
    "v": "DOKUN VE KAY!"
+  },
+  {
+   "k": "notif.daily.title",
+   "v": "Günlük ödülün hazır!"
+  },
+  {
+   "k": "notif.daily.body",
+   "v": "Kediyle kaymaya gel, ödülünü al."
+  },
+  {
+   "k": "notif.back.title",
+   "v": "Kedi seni özledi"
+  },
+  {
+   "k": "notif.back.body",
+   "v": "Yeni yamaçlar seni bekliyor. Bir tur atalım mı?"
   }
  ]
 }

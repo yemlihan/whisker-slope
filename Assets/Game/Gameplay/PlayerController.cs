@@ -238,6 +238,7 @@ namespace WhiskerSlope.Gameplay
                 {
                     float pen = gnd - y;
                     y = gnd; vy = 0f; grounded = true; squash = 1f;
+                    Sfx.Play("land");
                     if (pen > 1.2f && !dying && invuln <= 0f)
                     {
                         // slammed into the far wall of a gap
@@ -274,6 +275,7 @@ namespace WhiskerSlope.Gameplay
                             if (t >= 0.85f)
                             {
                                 speed = Mathf.Min(MaxSpeed, speed + RampBoost * powerMul);
+                                Sfx.Play("whoosh");
                                 Launch(RampLaunchVy);                  // fixed kick: the flight arc is the same every time, so the coins can sit on it
                                 rampCd = 0.4f; rampY = 0f;
                                 squash = -1f;
@@ -283,6 +285,7 @@ namespace WhiskerSlope.Gameplay
                     case ObstacleKind.Boost:
                         if (grounded && rampCd <= 0f && !dying)
                         {
+                            Sfx.Play("pad");
                             speed = Mathf.Min(MaxSpeed, speed + 7f * powerMul);
                             rampCd = 0.5f; squash = -0.6f;
                         }

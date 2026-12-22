@@ -113,7 +113,7 @@ namespace WhiskerSlope.UI
         GlossyButton doubleBtn;
         Image[] stars = new Image[3];
 
-        protected override Vector2 CardSize { get { return new Vector2(940, 1340); } }
+        protected override Vector2 CardSize { get { return new Vector2(940, 1160); } }
 
         protected override void Build(RectTransform card)
         {
@@ -133,24 +133,25 @@ namespace WhiskerSlope.UI
             }
 
             var row = UIB.Rect("RewardRow", card);
-            UIB.At(row, 0.5f, 1f, 0, -450, 600, 120);
+            UIB.At(row, 0.5f, 1f, 0, -430, 600, 120);
             var coin = UIIcons.Make("coin", row, 110);
             UIB.At(coin, 0f, 0.5f, 60, 0, 110, 110);
             rewardText = UIB.LText(row, "Reward", "complete.reward", 90, UIC.Gold, TextAnchor.MiddleLeft, true, reward);
             UIB.At(rewardText.GetComponent<RectTransform>(), 0f, 0.5f, 190, 0, 400, 120);
 
             var next = GlossyButton.Create(card, "Next", BtnColor.Green, "complete.next", 720, 200, 84, "play", DoNext, false);
-            UIB.At(next.GetComponent<RectTransform>(), 0.5f, 1f, 0, -640, 720, 200);
+            UIB.At(next.GetComponent<RectTransform>(), 0.5f, 1f, 0, -600, 720, 200);
             next.Pulse = true;
 
             doubleBtn = GlossyButton.Create(card, "Double", BtnColor.Purple, "complete.double", 720, 160, 56, "ad", DoDouble, false);
-            UIB.At(doubleBtn.GetComponent<RectTransform>(), 0.5f, 1f, 0, -880, 720, 160);
+            UIB.At(doubleBtn.GetComponent<RectTransform>(), 0.5f, 1f, 0, -820, 720, 160);
             if (Services.Ads == null || ServicesExt.Progress == null) doubleBtn.gameObject.SetActive(false);
 
             var home = GlossyButton.Create(card, "Home", BtnColor.Blue, null, 120, 120, 40, "home", DoHome, false);
             UIB.At(home.GetComponent<RectTransform>(), 0.5f, 0f, 0, 40, 120, 120);
 
             StartCoroutine(AnimStars());
+            StartCoroutine(CountUp());
         }
 
         IEnumerator AnimStars()
@@ -161,6 +162,7 @@ namespace WhiskerSlope.UI
                 yield return new WaitForSecondsRealtime(0.3f);
                 if (stars[i] == null) yield break;
                 bool earned = i < r.stars;
+                if (earned) Sfx.Play("star");
                 float t = 0f;
                 while (t < 1f)
                 {
@@ -172,6 +174,20 @@ namespace WhiskerSlope.UI
                     yield return null;
                 }
             }
+        }
+
+        IEnumerator CountUp()
+        {
+            yield return new WaitForSecondsRealtime(0.9f);
+            float t = 0f; int shown = 0;
+            while (t < 1f && rewardText != null)
+            {
+                t += Time.unscaledDeltaTime / 0.9f;
+                int v = Mathf.RoundToInt(Mathf.Lerp(0, reward, Mathf.Clamp01(t)));
+                if (v != shown) { shown = v; rewardText.SetKey("complete.reward", v); if (v % 3 == 0) Sfx.Play("click"); }
+                yield return null;
+            }
+            if (rewardText != null) { rewardText.SetKey("complete.reward", reward); Sfx.Play("reward"); }
         }
 
         void Apply(bool doubled)

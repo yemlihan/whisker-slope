@@ -17,6 +17,8 @@ namespace WhiskerSlope.Core
 
             // Order matters. Each Create/Install method is static and idempotent.
             WhiskerSlope.Economy.ServiceInstaller.Install(root);   // Agent B: save, wallet, config, loc, ads, iap, analytics, consent, inventory, daily, progress
+            Sfx.Ensure();
+            WhiskerSlope.Meta.Notifier.Ensure();
             WhiskerSlope.Gameplay.GameFlow.Create(root);           // Agent A: sets Services.Flow, builds stage/camera, shows menu stage
             WhiskerSlope.UI.UIRoot.Create(root);                   // Agent C: canvas + all screens, shows Splash then Home
         }

@@ -159,6 +159,22 @@
   {
    "k": "intro.tap",
    "v": "TAP TO SLIDE!"
+  },
+  {
+   "k": "notif.daily.title",
+   "v": "Your daily reward is ready!"
+  },
+  {
+   "k": "notif.daily.body",
+   "v": "Come slide with the cat and collect it."
+  },
+  {
+   "k": "notif.back.title",
+   "v": "The cat misses you"
+  },
+  {
+   "k": "notif.back.body",
+   "v": "New slopes are waiting. Ready for a run?"
   }
  ]
 }

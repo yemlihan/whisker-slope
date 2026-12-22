@@ -234,7 +234,8 @@ namespace WhiskerSlope.UI
     // ---------- glossy button ----------
     public class GlossyButton : MonoBehaviour, IPointerDownHandler, IPointerUpHandler, IPointerExitHandler, IPointerClickHandler
     {
-        public static event Action ClickSound;   // hook: audio module can subscribe
+        public static event Action ClickSound;   // raised on every button press (Sfx plays the click)
+        public static void RaiseClick() { if (ClickSound != null) ClickSound(); }
 
         public Action OnClick;
         public Image Bg;

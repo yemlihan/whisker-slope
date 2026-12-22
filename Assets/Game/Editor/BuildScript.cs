@@ -96,6 +96,18 @@ namespace WhiskerSlope.EditorTools
             });
         }
 
+        [MenuItem("Whisker Slope/Build iOS (Xcode project)")]
+        public static void BuildIOSFromMenu()
+        {
+            int n = EditorPrefs.GetInt("WS_iosBuild", 0) + 1;
+            EditorPrefs.SetInt("WS_iosBuild", n);
+            Environment.SetEnvironmentVariable("BUILD_NUMBER", n.ToString());
+            if (EditorUserBuildSettings.activeBuildTarget != BuildTarget.iOS)
+                EditorUserBuildSettings.SwitchActiveBuildTarget(BuildTargetGroup.iOS, BuildTarget.iOS);
+            BuildIOSXcodeProject();
+            Debug.Log("[WhiskerSlope] iOS Xcode project ready: " + Path.GetFullPath("Builds/iOS") + " build " + n);
+        }
+
         public static void BuildIOSXcodeProject()
         {
             ProjectSetup.Configure();

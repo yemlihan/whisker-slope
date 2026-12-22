@@ -36,12 +36,14 @@ namespace WhiskerSlope.UI
     public class OopsPopup : PopupBase
     {
         LevelResult r;
-        protected override Vector2 CardSize { get { return new Vector2(860, OopsHeight()); } }
+        protected override Vector2 CardSize { get { return new Vector2(780, OopsHeight()); } }
+        bool ShowContinue { get { return Services.Flow != null && Services.Flow.CanContinueThisRun && Services.Ads != null; } }
+        bool ShowHelp { get { return ServicesExt.Progress != null && Data is LevelResult && ServicesExt.Progress.ShouldOfferHelp(((LevelResult)Data).levelIndex) && Services.Ads != null; } }
         float OopsHeight()
         {
-            float h = 360f + 220f + 120f + 120f + 60f;
-            if (Services.Flow != null && Services.Flow.CanContinueThisRun && Services.Ads != null) h += 160f;
-            if (ServicesExt.Progress != null && Data is LevelResult && ServicesExt.Progress.ShouldOfferHelp(((LevelResult)Data).levelIndex) && Services.Ads != null) h += 150f;
+            float h = 340f + 150f + 28f + 84f + 56f;   // header + retry + gap + home + bottom pad
+            if (ShowContinue) h += 92f + 22f;
+            if (ShowHelp) h += 92f + 22f;
             return h;
         }
         public override void OnBack() { }
@@ -49,41 +51,38 @@ namespace WhiskerSlope.UI
         protected override void Build(RectTransform card)
         {
             if (Data is LevelResult) r = (LevelResult)Data;
-            var title = UIB.Banner(card, "Title", "oops.title", 600, 140, UIC.Red, UIType.H1);
-            UIB.At(title.rectTransform, 0.5f, 1f, 0, 70, 600, 140);
+            var title = UIB.Banner(card, "Title", "oops.title", 460, 110, UIC.Red, UIType.H2);
+            UIB.At(title.rectTransform, 0.5f, 1f, 0, 55, 460, 110);
 
             int pct = Mathf.RoundToInt(Mathf.Clamp01(r.progress) * 100f);
-            var pt = UIB.LText(card, "Pct", "oops.progress", 110, UIC.Orange, TextAnchor.MiddleCenter, true, pct);
-            UIB.At(pt.GetComponent<RectTransform>(), 0.5f, 1f, 0, -110, 500, 130);
-            var bar = ProgressBar.Create(card, "Bar", 600, 44, UIC.Orange);
-            UIB.At(bar.GetComponent<RectTransform>(), 0.5f, 1f, 0, -270, 600, 44);
+            var pt = UIB.LText(card, "Pct", "oops.progress", 96, UIC.Orange, TextAnchor.MiddleCenter, true, pct);
+            UIB.At(pt.GetComponent<RectTransform>(), 0.5f, 1f, 0, -105, 500, 120);
+            var bar = ProgressBar.Create(card, "Bar", 520, 30, UIC.Orange);
+            UIB.At(bar.GetComponent<RectTransform>(), 0.5f, 1f, 0, -235, 520, 30);
             bar.Value = r.progress;
 
-            float y = -360f;
-            var again = GlossyButton.Create(card, "Again", BtnColor.Green, "oops.try_again", 700, 190, UIType.Button, "retry", () => { ui.RetryLevel(); }, false);
-            UIB.At(again.GetComponent<RectTransform>(), 0.5f, 1f, 0, y, 700, 190);
+            float y = -325f;
+            var again = GlossyButton.Create(card, "Again", BtnColor.Green, "oops.try_again", 560, 150, UIType.Button, null, () => { ui.RetryLevel(); }, false);
+            UIB.At(again.GetComponent<RectTransform>(), 0.5f, 1f, 0, y, 560, 150);
             again.Pulse = true;
-            y -= 220f;
+            y -= 150f + 28f;
 
-            bool canContinue = Services.Flow != null && Services.Flow.CanContinueThisRun && Services.Ads != null;
-            if (canContinue)
+            if (ShowContinue)
             {
-                var cont = GlossyButton.Create(card, "Continue", BtnColor.Blue, "oops.continue_ad", 700, 130, UIType.ButtonSmall, "ad", DoContinue, false);
-                UIB.At(cont.GetComponent<RectTransform>(), 0.5f, 1f, 0, y, 700, 130);
-                y -= 160f;
+                var cont = GlossyButton.Create(card, "Continue", BtnColor.Blue, "oops.continue_ad", 560, 92, UIType.ButtonSmall, "ad", DoContinue, false);
+                UIB.At(cont.GetComponent<RectTransform>(), 0.5f, 1f, 0, y, 560, 92);
+                y -= 92f + 22f;
             }
 
-            bool help = ServicesExt.Progress != null && ServicesExt.Progress.ShouldOfferHelp(r.levelIndex) && Services.Ads != null;
-            if (help)
+            if (ShowHelp)
             {
-                var hb = GlossyButton.Create(card, "Shield", BtnColor.Purple, "oops.help_shield", 700, 120, UIType.ButtonSmall, "ad", DoShield, false);
-                UIB.At(hb.GetComponent<RectTransform>(), 0.5f, 1f, 0, y, 700, 120);
-                y -= 150f;
+                var hb = GlossyButton.Create(card, "Shield", BtnColor.Purple, "oops.help_shield", 560, 92, UIType.ButtonSmall, "ad", DoShield, false);
+                UIB.At(hb.GetComponent<RectTransform>(), 0.5f, 1f, 0, y, 560, 92);
+                y -= 92f + 22f;
             }
 
-            var home = GlossyButton.Create(card, "Home", BtnColor.Gray, "pause.home", 700, 120, UIType.ButtonSmall, "home", () => { ui.GoHome(null); }, false);
-            UIB.At(home.GetComponent<RectTransform>(), 0.5f, 1f, 0, y, 700, 120);
-            y -= 120f;
+            var home = GlossyButton.Create(card, "Home", BtnColor.Gray, "pause.home", 360, 84, UIType.ButtonSmall, null, () => { ui.GoHome(null); }, false);
+            UIB.At(home.GetComponent<RectTransform>(), 0.5f, 1f, 0, y, 360, 84);
         }
 
         void DoContinue()

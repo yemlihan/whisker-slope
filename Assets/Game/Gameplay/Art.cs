@@ -197,8 +197,31 @@ namespace WhiskerSlope.Gameplay
             return root;
         }
 
+        /// Height (world units) of the seated Meshy cat and the yaw that makes it face +Z. Tweak if it looks wrong.
+        public const float CatModelHeight = 1.25f;
+        public const float CatModelYaw = 0f;
+
         public static GameObject SpawnCat()
         {
+            GameObject model = Resources.Load<GameObject>("Models/GingerCat");
+            if (model != null)
+            {
+                GameObject wrap = new GameObject("CatModel");
+                GameObject inst = Object.Instantiate(model);
+                inst.transform.SetParent(wrap.transform, false);
+                inst.transform.localRotation = Quaternion.Euler(0f, CatModelYaw, 0f);
+                Renderer[] rs = inst.GetComponentsInChildren<Renderer>(true);
+                if (rs.Length > 0)
+                {
+                    Bounds b = rs[0].bounds;
+                    for (int i = 1; i < rs.Length; i++) b.Encapsulate(rs[i].bounds);
+                    float h = Mathf.Max(0.001f, b.size.y);
+                    float k = CatModelHeight / h;
+                    inst.transform.localScale = Vector3.one * k;
+                    inst.transform.localPosition = new Vector3(-b.center.x * k, -b.min.y * k, -b.center.z * k);
+                }
+                return wrap;
+            }
             ArtRegistry reg = Registry;
             if (reg != null && reg.cat != null) return Object.Instantiate(reg.cat);
             return null;

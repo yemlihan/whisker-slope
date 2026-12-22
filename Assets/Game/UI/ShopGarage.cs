@@ -23,7 +23,7 @@ namespace WhiskerSlope.UI
             g.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
             g.constraintCount = 2;
             g.childAlignment = TextAnchor.UpperCenter;
-            g.padding = new RectOffset(20, 20, 20, 60);
+            g.padding = new RectOffset(30, 30, 20, 80);
             var fit = content.gameObject.AddComponent<ContentSizeFitter>();
             fit.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
             fit.horizontalFit = ContentSizeFitter.FitMode.Unconstrained;
@@ -35,9 +35,17 @@ namespace WhiskerSlope.UI
             for (int i = content.childCount - 1; i >= 0; i--) UnityEngine.Object.Destroy(content.GetChild(i).gameObject);
         }
 
-        public static Image Card(Transform parent, string name, bool highlight)
+        /// Soft round backdrop behind an item/product icon (top-centered).
+        public static void IconDisc(Transform card, float topOffset, float size, Color tint)
         {
-            Color b = highlight ? new Color(1f, 0.93f, 0.62f, 1f) : UIC.Cream;
+            var d = UIB.Img(card, "IconDisc", UISprites.FlatCircle(tint), Color.white, false);
+            UIB.At(d.rectTransform, 0.5f, 1f, 0, topOffset, size, size);
+            d.rectTransform.SetAsFirstSibling();
+        }
+
+        public static Image Card(Transform parent, string name, bool highlight, bool locked = false)
+        {
+            Color b = highlight ? new Color(1f, 0.93f, 0.62f, 1f) : (locked ? new Color(0.8f, 0.85f, 0.92f, 1f) : UIC.Cream);
             var im = UIB.Img(parent, name, UISprites.Rounded(null, UIC.Lighten(b, 0.2f), UIC.Shade(b, 0.94f), highlight ? UIC.Orange : UIC.Navy), Color.white, true);
             return im;
         }
@@ -193,32 +201,33 @@ namespace WhiskerSlope.UI
         {
             var c = CardKit.Card(content, "Card_" + productId, highlight);
             var rt = c.rectTransform;
-            var ic = UIIcons.Make(icon, rt, starter ? 190 : 210);
-            UIB.At(ic, 0.5f, 1f, 0, starter ? -70 : -50, 210, 210);
+            CardKit.IconDisc(rt, -36, 250, new Color(0.88f, 0.94f, 1f, 1f));
+            var ic = UIIcons.Make(icon, rt, 190);
+            UIB.At(ic, 0.5f, 1f, 0, -66, 190, 190);
             if (amount != null)
             {
                 var t = UIB.Txt(rt, "Amount", amount, 84, UIC.Navy, TextAnchor.MiddleCenter, false);
-                UIB.At(t.rectTransform, 0.5f, 0.5f, 0, -30, 400, 100);
+                UIB.At(t.rectTransform, 0.5f, 0f, 0, 170, 400, 100);
             }
             else if (starter)
             {
                 var t = UIB.LText(rt, "Name", "shop.starter_pack", 52, UIC.Navy, TextAnchor.MiddleCenter, false);
-                UIB.At(t.GetComponent<RectTransform>(), 0.5f, 0.5f, 0, -10, 410, 70);
+                UIB.At(t.GetComponent<RectTransform>(), 0.5f, 0f, 0, 232, 410, 52);
                 var gi = UIIcons.Make("gem", rt, 56);
-                UIB.At(gi, 0f, 0.5f, 60, -80, 56, 56);
+                UIB.At(gi, 0f, 0f, 40, 170, 56, 56);
                 var gt = UIB.Txt(rt, "Gems", "500", 40, UIC.Navy, TextAnchor.MiddleLeft, false);
-                UIB.At(gt.rectTransform, 0f, 0.5f, 125, -80, 90, 56);
+                UIB.At(gt.rectTransform, 0f, 0f, 100, 170, 90, 56);
                 var ci = UIIcons.Make("coin", rt, 56);
-                UIB.At(ci, 0.5f, 0.5f, 10, -80, 56, 56);
+                UIB.At(ci, 0.5f, 0f, 0, 170, 56, 56);
                 var ct = UIB.Txt(rt, "Coins", "5,000", 40, UIC.Navy, TextAnchor.MiddleLeft, false);
-                UIB.At(ct.rectTransform, 0.5f, 0.5f, 75, -80, 130, 56);
+                UIB.At(ct.rectTransform, 0.5f, 0f, 70, 170, 130, 56);
                 var tr = CardKit.ItemIcon("tray_skate", rt, 80);
-                UIB.At(tr, 1f, 0.5f, -20, -80, 80, 80);
+                UIB.At(tr, 1f, 0f, -20, 160, 80, 80);
             }
             else
             {
                 var t = UIB.LText(rt, "Name", "shop.no_ads", 60, UIC.Navy, TextAnchor.MiddleCenter, false);
-                UIB.At(t.GetComponent<RectTransform>(), 0.5f, 0.5f, 0, -30, 410, 80);
+                UIB.At(t.GetComponent<RectTransform>(), 0.5f, 0f, 0, 180, 410, 80);
             }
             string price = fallbackPrice;
             if (Services.Iap != null) price = Services.Iap.GetLocalizedPrice(productId, fallbackPrice);
@@ -255,10 +264,11 @@ namespace WhiskerSlope.UI
                 var d = def;
                 var c = CardKit.Card(content, "Card_" + d.id, false);
                 var rt = c.rectTransform;
-                var ic = CardKit.ItemIcon(d.id, rt, 240);
-                UIB.At(ic, 0.5f, 1f, 0, -30, 240, 240);
-                var nm = UIB.LText(rt, "Name", d.nameKey, 46, UIC.Navy, TextAnchor.MiddleCenter, false);
-                UIB.At(nm.GetComponent<RectTransform>(), 0.5f, 0.5f, 0, -50, 410, 70);
+                CardKit.IconDisc(rt, -36, 250, new Color(0.88f, 0.94f, 1f, 1f));
+                var ic = CardKit.ItemIcon(d.id, rt, 210);
+                UIB.At(ic, 0.5f, 1f, 0, -56, 210, 210);
+                var nm = UIB.LText(rt, "Name", d.nameKey, UIType.Body, UIC.Navy, TextAnchor.MiddleCenter, false);
+                UIB.At(nm.GetComponent<RectTransform>(), 0.5f, 0f, 0, 170, 410, 70);
                 if (inv.Owns(d.id))
                 {
                     var ow = GlossyButton.Create(rt, "Owned", BtnColor.Gray, "generic.owned", 380, 120, 48, "check", null, false);
@@ -317,7 +327,7 @@ namespace WhiskerSlope.UI
 
             var sr = CardKit.GridScroll(Safe, 740, 20, out content);
             var g = content.GetComponent<GridLayoutGroup>();
-            g.cellSize = new Vector2(450, 660);
+            g.cellSize = new Vector2(450, 640);
 
             if (ServicesExt.Inventory != null) { invHooked = ServicesExt.Inventory; invHooked.OnChanged += Refresh; }
         }
@@ -364,12 +374,14 @@ namespace WhiskerSlope.UI
             bool owned = inv.Owns(d.id);
             bool isTray = d.type == ItemType.Tray;
             bool equipped = isTray ? inv.EquippedTray == d.id : inv.EquippedCostume == d.id;
-            var c = CardKit.Card(content, "Item_" + d.id, equipped);
+            bool locked = !owned && d.unlockLevel > 0 && highest < d.unlockLevel;
+            var c = CardKit.Card(content, "Item_" + d.id, equipped, locked);
             var rt = c.rectTransform;
-            var nm = UIB.LText(rt, "Name", d.nameKey, 42, UIC.Navy, TextAnchor.MiddleCenter, false);
-            UIB.At(nm.GetComponent<RectTransform>(), 0.5f, 1f, 0, -14, 420, 60);
-            var ic = CardKit.ItemIcon(d.id, rt, 200);
-            UIB.At(ic, 0.5f, 1f, 0, -80, 200, 200);
+            var nm = UIB.LText(rt, "Name", d.nameKey, UIType.Label + 4, UIC.Navy, TextAnchor.MiddleCenter, false);
+            UIB.At(nm.GetComponent<RectTransform>(), 0.5f, 1f, 0, -16, 410, 56);
+            CardKit.IconDisc(rt, -80, 230, locked ? new Color(0.7f, 0.76f, 0.86f, 1f) : new Color(0.88f, 0.94f, 1f, 1f));
+            var ic = CardKit.ItemIcon(d.id, rt, 190);
+            UIB.At(ic, 0.5f, 1f, 0, -100, 190, 190);
 
             string id = d.id;
             float y = 24f;
@@ -405,12 +417,12 @@ namespace WhiskerSlope.UI
                 for (int p = 0; p < 4; p++)
                 {
                     var pip = UIB.Img(rt, "Pip" + p, UISprites.FlatCircle(p < lvl ? UIC.Gold : UIC.Gray), Color.white, false);
-                    UIB.At(pip.rectTransform, 0.5f, 0f, (p - 1.5f) * 70f, 246, 50, 50);
+                    UIB.At(pip.rectTransform, 0.5f, 0f, (p - 1.5f) * 64f, 260, 44, 44);
                 }
                 if (cost < 0)
                 {
                     var mx = UIB.LText(rt, "Max", "generic.max", 44, UIC.Orange, TextAnchor.MiddleCenter, true);
-                    UIB.At(mx.GetComponent<RectTransform>(), 0.5f, 0f, 0, 146, 380, 56);
+                    UIB.At(mx.GetComponent<RectTransform>(), 0.5f, 0f, 0, 152, 380, 56);
                 }
                 else
                 {
@@ -418,7 +430,7 @@ namespace WhiskerSlope.UI
                     {
                         if (ServicesExt.Inventory == null || !ServicesExt.Inventory.TryUpgrade(id)) ui.Toast(Services.T("shop.not_enough_coins"));
                     }, false);
-                    UIB.At(up.GetComponent<RectTransform>(), 0.5f, 0f, 0, 140, 380, 90);
+                    UIB.At(up.GetComponent<RectTransform>(), 0.5f, 0f, 0, 146, 380, 90);
                     var cl = UIB.Txt(up.transform, "Cost", cost.ToString(), 36, Color.white, TextAnchor.MiddleRight, true);
                     UIB.At(cl.rectTransform, 1f, 0.5f, -16, 0, 120, 60);
                 }

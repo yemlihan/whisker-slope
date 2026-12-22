@@ -15,12 +15,12 @@ namespace WhiskerSlope.Economy
         public Inventory()
         {
             _items.Add(Def("tray_silver", ItemType.Tray, 0, 0, 0, true));
-            _items.Add(Def("tray_skate", ItemType.Tray, 100, 0, 0, false));
-            _items.Add(Def("tray_carpet", ItemType.Tray, 150, 0, 0, false));
-            _items.Add(Def("tray_pizza", ItemType.Tray, 150, 0, 0, false));
-            _items.Add(Def("cos_chef", ItemType.Costume, 0, 3000, 0, false));
-            _items.Add(Def("cos_sunglasses", ItemType.Costume, 0, 4000, 0, false));
-            _items.Add(Def("cos_scarf_blue", ItemType.Costume, 0, 2500, 0, false));
+            _items.Add(Def("tray_skate", ItemType.Tray, 130, 0, 0, false));
+            _items.Add(Def("tray_carpet", ItemType.Tray, 200, 0, 0, false));
+            _items.Add(Def("tray_pizza", ItemType.Tray, 200, 0, 0, false));
+            _items.Add(Def("cos_chef", ItemType.Costume, 0, 4000, 0, false));
+            _items.Add(Def("cos_sunglasses", ItemType.Costume, 0, 5200, 0, false));
+            _items.Add(Def("cos_scarf_blue", ItemType.Costume, 0, 3300, 0, false));
         }
 
         private static ShopItemDef Def(string id, ItemType type, int gems, int coins, int unlock, bool free)

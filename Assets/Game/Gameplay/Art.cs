@@ -203,43 +203,30 @@ namespace WhiskerSlope.Gameplay
 
         public static GameObject SpawnCat()
         {
-            GameObject model = Resources.Load<GameObject>("Models/GingerCat");
-            if (model != null)
+            Mesh[] cm = Resources.LoadAll<Mesh>("Models/GingerCat");
+            if (cm != null && cm.Length > 0 && cm[0] != null)
             {
+                Mesh mesh = cm[0];
                 GameObject wrap = new GameObject("CatModel");
-                GameObject inst = Object.Instantiate(model);
-                inst.transform.SetParent(wrap.transform, false);
-                inst.transform.localRotation = Quaternion.Euler(0f, CatModelYaw, 0f) * Quaternion.Euler(-90f, 0f, 0f);
-                bool any = false;
-                Bounds b = new Bounds();
-                Renderer[] rs = inst.GetComponentsInChildren<Renderer>(true);
-                for (int i = 0; i < rs.Length; i++)
+                GameObject body = new GameObject("CatBody");
+                body.transform.SetParent(wrap.transform, false);
+                body.AddComponent<MeshFilter>().sharedMesh = mesh;
+                MeshRenderer mr = body.AddComponent<MeshRenderer>();
+                mr.sharedMaterial = Mat(Rgb(240, 150, 55));
+                Quaternion rot = Quaternion.Euler(0f, CatModelYaw, 0f) * Quaternion.Euler(-90f, 0f, 0f);
+                Bounds lb = mesh.bounds;
+                Bounds rb = new Bounds();
+                for (int c = 0; c < 8; c++)
                 {
-                    Mesh m = null;
-                    SkinnedMeshRenderer smr = rs[i] as SkinnedMeshRenderer;
-                    if (smr != null) m = smr.sharedMesh;
-                    else { MeshFilter mf = rs[i].GetComponent<MeshFilter>(); if (mf != null) m = mf.sharedMesh; }
-                    if (m == null) continue;
-                    Matrix4x4 mx = rs[i].transform.localToWorldMatrix;
-                    Bounds lb = m.bounds;
-                    for (int c = 0; c < 8; c++)
-                    {
-                        Vector3 corner = lb.center + Vector3.Scale(lb.extents, new Vector3((c & 1) == 0 ? -1 : 1, (c & 2) == 0 ? -1 : 1, (c & 4) == 0 ? -1 : 1));
-                        Vector3 w = mx.MultiplyPoint3x4(corner);
-                        if (!any) { b = new Bounds(w, Vector3.zero); any = true; } else b.Encapsulate(w);
-                    }
+                    Vector3 corner = lb.center + Vector3.Scale(lb.extents, new Vector3((c & 1) == 0 ? -1 : 1, (c & 2) == 0 ? -1 : 1, (c & 4) == 0 ? -1 : 1));
+                    Vector3 w = rot * corner;
+                    if (c == 0) rb = new Bounds(w, Vector3.zero); else rb.Encapsulate(w);
                 }
-                if (any && b.size.y > 1e-5f)
-                {
-                    float k = CatModelHeight / b.size.y;
-                    inst.transform.localScale = Vector3.one * k;
-                    inst.transform.localPosition = new Vector3(-b.center.x * k, -b.min.y * k, -b.center.z * k);
-                    Debug.Log("Cat model bounds " + b.size + " scale " + k);
-                }
-                else Debug.LogWarning("Cat model has no usable mesh bounds");
-                Material furMat = Mat(Rgb(240, 150, 55));
-                Debug.Log("Cat model renderers: " + rs.Length);
-                for (int i = 0; i < rs.Length; i++) { rs[i].sharedMaterial = furMat; rs[i].gameObject.SetActive(true); rs[i].enabled = true; if (rs[i] is SkinnedMeshRenderer) ((SkinnedMeshRenderer)rs[i]).updateWhenOffscreen = true; }
+                float k = CatModelHeight / Mathf.Max(0.001f, rb.size.y);
+                body.transform.localRotation = rot;
+                body.transform.localScale = Vector3.one * k;
+                body.transform.localPosition = new Vector3(-rb.center.x * k, -rb.min.y * k, -rb.center.z * k);
+                Debug.Log("Cat mesh " + mesh.name + " verts " + mesh.vertexCount + " size " + rb.size + " scale " + k);
                 return wrap;
             }
             ArtRegistry reg = Registry;

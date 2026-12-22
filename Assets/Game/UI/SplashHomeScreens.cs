@@ -9,19 +9,55 @@ namespace WhiskerSlope.UI
     public class SplashScreen : ScreenBase
     {
         ProgressBar bar;
+        RectTransform catRt, trayRt;
         float t;
         bool done;
         const float Dur = 1.5f;
 
         protected override void Build()
         {
-            UIB.GradientBg(Rt, new Color(0.55f, 0.82f, 1f, 1f), new Color(0.88f, 0.96f, 1f, 1f), 1f);
-            var logo = UIB.LText(Safe, "Logo", "splash.title", 190, Color.white, TextAnchor.MiddleCenter, true);
-            UIB.At(logo.GetComponent<RectTransform>(), 0.5f, 0.5f, 0, 330, 1000, 480);
-            var cat = UIIcons.Make("cat", Safe, 400);
-            UIB.At(cat, 0.5f, 0.5f, 0, -120, 400, 400);
-            var tag = UIB.LText(Safe, "Tagline", "splash.tagline", 54, UIC.Navy, TextAnchor.MiddleCenter, false);
-            UIB.At(tag.GetComponent<RectTransform>(), 0.5f, 0.5f, 0, -400, 900, 90);
+            UIB.GradientBg(Rt, new Color(0.36f, 0.68f, 0.98f, 1f), new Color(0.80f, 0.93f, 1f, 1f), 1f);
+            // your own painted splash (Gemini) goes to Resources/UI/splash_bg.png and replaces the drawn scene below
+            Sprite art = Resources.Load<Sprite>("UI/splash_bg");
+            if (art != null)
+            {
+                var bgArt = UIB.Img(Rt, "SplashArt", art, Color.white, false);
+                UIB.Stretch(bgArt.rectTransform);
+                bgArt.rectTransform.SetSiblingIndex(1);
+            }
+            else
+            {
+                // snowy slope: two big tilted white drifts
+                var d1 = UIB.Img(Safe, "Drift1", UISprites.Gradient(Color.white, new Color(0.86f, 0.94f, 1f, 1f)), Color.white, false);
+                UIB.At(d1.rectTransform, 0.5f, 0f, 120, 300, 2200, 1100);
+                d1.rectTransform.localRotation = Quaternion.Euler(0, 0, 16f);
+                var d2 = UIB.Img(Safe, "Drift2", UISprites.Gradient(new Color(0.93f, 0.97f, 1f, 1f), new Color(0.78f, 0.89f, 1f, 1f)), Color.white, false);
+                UIB.At(d2.rectTransform, 0.5f, 0f, -260, -140, 2200, 800);
+                d2.rectTransform.localRotation = Quaternion.Euler(0, 0, 9f);
+            }
+
+            // two-line logo: gold + ice blue, fat navy outline, snow-white shine on top
+            var l1 = UIB.Txt(Safe, "LogoTop", "WHISKER", 210, new Color(1f, 0.78f, 0.12f, 1f), TextAnchor.MiddleCenter, true);
+            UIB.At(l1.rectTransform, 0.5f, 1f, 0, -380, 1000, 260);
+            var l2 = UIB.Txt(Safe, "LogoBottom", "SLOPE", 260, new Color(0.30f, 0.74f, 1f, 1f), TextAnchor.MiddleCenter, true);
+            UIB.At(l2.rectTransform, 0.5f, 1f, 0, -620, 1000, 320);
+            foreach (var t in new[] { l1, l2 })
+            {
+                var sh = t.gameObject.AddComponent<Shadow>();
+                sh.effectColor = new Color(0.04f, 0.12f, 0.3f, 0.55f);
+                sh.effectDistance = new Vector2(0, -18);
+            }
+
+            // cat riding the tray, bobbing
+            var trayImg = UIB.Img(Safe, "Tray", UISprites.Rounded(null, new Color(0.86f, 0.88f, 0.92f, 1f), new Color(0.6f, 0.64f, 0.72f, 1f), UIC.Navy), Color.white, false);
+            UIB.At(trayImg.rectTransform, 0.5f, 0.5f, 0, -320, 620, 130);
+            trayImg.rectTransform.localRotation = Quaternion.Euler(0, 0, -6f);
+            catRt = UIIcons.Make("cat", Safe, 520);
+            UIB.At(catRt, 0.5f, 0.5f, 0, -80, 520, 520);
+            catRt.localRotation = Quaternion.Euler(0, 0, -6f);
+            trayRt = trayImg.rectTransform;
+            var tag = UIB.LText(Safe, "Tagline", "splash.tagline", 52, UIC.Navy, TextAnchor.MiddleCenter, false);
+            UIB.At(tag.GetComponent<RectTransform>(), 0.5f, 0f, 0, 400, 900, 90);
             var load = UIB.LText(Safe, "Loading", "generic.loading", 40, UIC.Navy, TextAnchor.MiddleCenter, false);
             UIB.At(load.GetComponent<RectTransform>(), 0.5f, 0f, 0, 290, 700, 60);
             bar = ProgressBar.Create(Safe, "Bar", 700, 54, UIC.Green);
@@ -34,6 +70,7 @@ namespace WhiskerSlope.UI
         {
             if (done) return;
             t += Time.unscaledDeltaTime;
+            if (catRt != null) { float bob = Mathf.Sin(t * 4f) * 14f; catRt.anchoredPosition = new Vector2(0, -80 + bob); }
             if (bar != null) bar.Value = Mathf.Clamp01(t / Dur);
             if (t >= Dur)
             {

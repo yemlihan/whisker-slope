@@ -130,7 +130,7 @@ namespace WhiskerSlope.EditorTools
         /// Rebuild every material as URP/Lit with the original texture, or a texture picked by model name.
         static void FixMaterials(GameObject inst, string model)
         {
-            Shader lit = Shader.Find("Universal Render Pipeline/Lit");
+            Shader lit = Shader.Find("Whisker Slope/VertexLit");   // shows the vertex colours the sample models are painted with
             if (lit == null) return;
             Directory.CreateDirectory(Out + "Mats");
             foreach (Renderer r in inst.GetComponentsInChildren<Renderer>())
@@ -155,8 +155,6 @@ namespace WhiskerSlope.EditorTools
                     nu.shader = lit;
                     nu.SetTexture("_BaseMap", tex);
                     nu.SetColor("_BaseColor", tex != null ? Color.white : col);
-                    nu.SetFloat("_Smoothness", 0.1f);
-                    nu.SetFloat("_Metallic", 0f);
                     EditorUtility.SetDirty(nu);
                     mats[i] = nu;
                 }

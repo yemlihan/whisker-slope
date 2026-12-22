@@ -6,7 +6,7 @@ namespace WhiskerSlope.Track
     /// Sky color, fog, lights and the snow particle system (all placeholder, code-built).
     public static class WorldDressing
     {
-        public static readonly Color SkyColor = new Color(0.99f, 0.66f, 0.55f, 1f);
+        public static readonly Color SkyColor = new Color(0.55f, 0.78f, 0.97f, 1f);
 
         public static void SetupEnvironment(Camera cam, Light sun)
         {
@@ -20,10 +20,10 @@ namespace WhiskerSlope.Track
             RenderSettings.fog = true;
             RenderSettings.fogMode = FogMode.Linear;
             RenderSettings.fogColor = SkyColor;
-            RenderSettings.fogStartDistance = 55f;
-            RenderSettings.fogEndDistance = 165f;
+            RenderSettings.fogStartDistance = 70f;
+            RenderSettings.fogEndDistance = 190f;
             RenderSettings.ambientMode = UnityEngine.Rendering.AmbientMode.Flat;
-            RenderSettings.ambientLight = new Color(0.78f, 0.72f, 0.80f, 1f);
+            RenderSettings.ambientLight = new Color(0.80f, 0.82f, 0.88f, 1f);
             if (sun != null)
             {
                 sun.type = LightType.Directional;

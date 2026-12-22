@@ -63,7 +63,7 @@ namespace WhiskerSlope.Gameplay
             sunObj.transform.SetParent(stage.transform, false);
             sun = sunObj.AddComponent<Light>();
             WorldDressing.SetupEnvironment(cam, sun);
-            WorldDressing.CreateSnow(camObj.transform);
+            // (snow belongs to the snow world, not the city)
 
             GameObject trackObj = new GameObject("WS_Track");
             trackObj.transform.SetParent(stage.transform, false);

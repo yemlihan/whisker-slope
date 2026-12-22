@@ -197,12 +197,48 @@ namespace WhiskerSlope.Gameplay
             return root;
         }
 
+        /// Pre-painted ginger cat (vertex colours baked offline, upright, facing +Z, 1.25 tall, feet at y=0).
+        static GameObject SpawnPaintedCat()
+        {
+            TextAsset ta = Resources.Load<TextAsset>("Models/GingerCatPainted");
+            Shader sh = Shader.Find("Whisker Slope/CatVertex");
+            if (ta == null || sh == null) return null;
+            byte[] b = ta.bytes;
+            int nv = System.BitConverter.ToInt32(b, 0);
+            int ni = System.BitConverter.ToInt32(b, 4);
+            int o = 8;
+            Vector3[] pos = new Vector3[nv];
+            Vector3[] nrm = new Vector3[nv];
+            Color32[] col = new Color32[nv];
+            for (int i = 0; i < nv; i++, o += 12) pos[i] = new Vector3(System.BitConverter.ToSingle(b, o), System.BitConverter.ToSingle(b, o + 4), System.BitConverter.ToSingle(b, o + 8));
+            for (int i = 0; i < nv; i++, o += 12) nrm[i] = new Vector3(System.BitConverter.ToSingle(b, o), System.BitConverter.ToSingle(b, o + 4), System.BitConverter.ToSingle(b, o + 8));
+            for (int i = 0; i < nv; i++, o += 4) col[i] = new Color32(b[o], b[o + 1], b[o + 2], b[o + 3]);
+            int[] idx = new int[ni];
+            System.Buffer.BlockCopy(b, o, idx, 0, ni * 4);
+            Mesh mesh = new Mesh();
+            mesh.name = "GingerCatPainted";
+            mesh.indexFormat = UnityEngine.Rendering.IndexFormat.UInt32;
+            mesh.vertices = pos; mesh.normals = nrm; mesh.colors32 = col; mesh.triangles = idx;
+            mesh.RecalculateBounds();
+            GameObject wrap = new GameObject("CatModel");
+            GameObject body = new GameObject("CatBody");
+            body.transform.SetParent(wrap.transform, false);
+            body.AddComponent<MeshFilter>().sharedMesh = mesh;
+            MeshRenderer mr = body.AddComponent<MeshRenderer>();
+            mr.sharedMaterial = new Material(sh);
+            wrap.AddComponent<CatLife>();
+            Debug.Log("Painted cat verts " + nv + " tris " + (ni / 3));
+            return wrap;
+        }
+
         /// Height (world units) of the seated Meshy cat and the yaw that makes it face +Z. Tweak if it looks wrong.
         public const float CatModelHeight = 1.25f;
         public const float CatModelYaw = -90f;
 
         public static GameObject SpawnCat()
         {
+            GameObject painted = SpawnPaintedCat();
+            if (painted != null) return painted;
             Mesh[] cm = Resources.LoadAll<Mesh>("Models/GingerCat");
             if (cm != null && cm.Length > 0 && cm[0] != null)
             {

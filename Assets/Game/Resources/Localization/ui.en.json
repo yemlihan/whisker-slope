@@ -139,6 +139,10 @@
   {
    "k": "tutorial.turbo",
    "v": "Fill the bar, then tap TURBO!"
+  },
+  {
+   "k": "tutorial.ramp",
+   "v": "Hit the ramps to keep your speed!"
   }
  ]
 }

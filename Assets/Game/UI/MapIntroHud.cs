@@ -289,8 +289,8 @@ namespace WhiskerSlope.UI
             hints.Clear();
             hintIndex = 0;
             hintTimer = 0f;
-            if (i == 0) { hints.Add("tutorial.swipe_sides"); hints.Add("tutorial.turbo"); }
-            else if (i == 1) { hints.Add("tutorial.swipe_up"); hints.Add("tutorial.swipe_down"); }
+            if (i == 0) { hints.Add("tutorial.swipe_sides"); hints.Add("tutorial.ramp"); hints.Add("tutorial.turbo"); }
+            else if (i == 1) { hints.Add("tutorial.ramp"); }
             else if (i == 2) { hints.Add("tutorial.swipe_sides"); hints.Add("tutorial.turbo"); }
             ShowHint();
         }

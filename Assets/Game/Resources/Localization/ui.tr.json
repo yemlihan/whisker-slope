@@ -139,6 +139,10 @@
   {
    "k": "tutorial.turbo",
    "v": "Barı doldur, sonra TURBO'ya dokun!"
+  },
+  {
+   "k": "tutorial.ramp",
+   "v": "Hızını korumak için rampalara gir!"
   }
  ]
 }

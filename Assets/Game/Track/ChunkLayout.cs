@@ -66,7 +66,6 @@ namespace WhiskerSlope.Track
                         float z = 4f + k * step + R(rng, 0f, step * 0.4f);
                         float x = R(rng, -hw, hw);
                         string kind = "box";
-                        if (lv.index >= 1 && rng.NextDouble() < 0.3) kind = lowKinds[rng.Next(lowKinds.Length)];
                         Obj(l, kind, x, z);
                         if (k % 2 == 0)
                         {
@@ -92,8 +91,11 @@ namespace WhiskerSlope.Track
                 case ChunkPattern.RampWithCoins:
                 {
                     float rx = R(rng, -hw * 0.5f, hw * 0.5f);
-                    Obj(l, "ramp", rx, 6f);
-                    float v = lv.baseSpeed * 1.07f;
+                    float rs = 1.7f;                                   // wide ramp: easy to steer onto
+                    Add(l, "ramp", rx, 6f, 0f, rs, 1f, 0f, false);
+                    // energy line leading into the ramp
+                    for (float zz = 0.8f; zz < 5f; zz += 1.4f) Coin(l, rx, zz, 0.7f);
+                    float v = lv.baseSpeed * 1.25f;
                     float launchZ = 7.4f;
                     for (float zz = 9f; zz < 23f; zz += 2f)
                     {

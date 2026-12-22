@@ -88,24 +88,13 @@ namespace WhiskerSlope.Gameplay
 
             System.Random rng = new System.Random(i * 7919 + 17);
             List<ChunkPattern> allowed = new List<ChunkPattern>();
+            // momentum game: only side-dodging obstacles (no jump / duck), ramps are the rhythm
             allowed.Add(ChunkPattern.BoxesScattered);
-            if (i >= 1) allowed.Add(ChunkPattern.JumpBarrier);
-            if (i >= 2) allowed.Add(ChunkPattern.LowBridge);
-            if (i >= 3) allowed.Add(ChunkPattern.RampWithCoins);
-            if (i >= 4) allowed.Add(ChunkPattern.CarsParked);
-            if (i >= 5) allowed.Add(ChunkPattern.Zigzag);
-            if (i >= 6) allowed.Add(ChunkPattern.NarrowPassage);
-            if (lv.difficulty >= 2)
-            {
-                allowed.Add(ChunkPattern.BoxesScattered);
-                if (i >= 5) allowed.Add(ChunkPattern.Zigzag);
-            }
-
-            ChunkPattern[] intro =
-            {
-                ChunkPattern.BoxesScattered, ChunkPattern.JumpBarrier, ChunkPattern.LowBridge,
-                ChunkPattern.RampWithCoins, ChunkPattern.CoinArc
-            };
+            if (i >= 1) allowed.Add(ChunkPattern.CarsParked);
+            if (i >= 3) allowed.Add(ChunkPattern.Zigzag);
+            if (i >= 5) allowed.Add(ChunkPattern.NarrowPassage);
+            if (lv.difficulty >= 2) allowed.Add(ChunkPattern.CarsParked);
+            int rampGap = i < 10 ? 2 : 3;          // a ramp every 2 (later 3) chunks
 
             double breath = 0.3;
             if (i < 5) breath = 0.5;
@@ -117,9 +106,8 @@ namespace WhiskerSlope.Gameplay
             {
                 ChunkPattern p;
                 if (c == 0 || c >= main) p = ChunkPattern.Empty;
-                else if (c == 1) p = ChunkPattern.CoinLine;
+                else if (c % rampGap == 1) p = ChunkPattern.RampWithCoins;
                 else if (prev == ChunkPattern.RampWithCoins) p = ChunkPattern.CoinLine;
-                else if (i < 5 && c % 3 == 2) p = intro[i];
                 else if (rng.NextDouble() < breath)
                 {
                     int r = rng.Next(4);

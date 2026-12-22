@@ -25,7 +25,16 @@ namespace WhiskerSlope.Gameplay
         public const float CoinCharge = 0.05f;
         public const float SpeedRamp = 0.15f;      // +15% speed by the end of a level
         public const float MaxLateralSpeed = 11f;  // metres/second side to side
-        public const float MaxLead = 1.4f;         // how far the finger target may lead the cat
+        public const float MaxLead = 1.4f;
+        // momentum model: speed bleeds away, ramps give it back, running dry ends the run
+        public const float Friction = 2.8f;        // m/s lost per second on the ground
+        public const float AirFriction = 0.8f;     // much less while flying
+        public const float RampBoost = 9f;         // m/s added by a ramp launch
+        public const float MaxSpeed = 30f;
+        public const float StopSpeed = 4f;         // below this (after the grace period) the cat stalls
+        public const float StallGrace = 3f;
+        public const float HitPenalty = 0.45f;     // fraction of speed lost when bumping into something
+        public const float StartBoost = 1.3f;      // start speed = level base speed x this         // how far the finger target may lead the cat
 
         public event System.Action Crashed;
         public event System.Action Finished;
@@ -40,6 +49,7 @@ namespace WhiskerSlope.Gameplay
         public int RunPickups { get { return pickups; } }
         public bool HasShield { get { return shield; } }
         public bool IsCrashed { get { return crashed; } }
+        public bool Stalled { get { return stalled; } }
         public bool IsFinished { get { return finished; } }
         public bool IsRunning { get { return running; } }
         public CatVisual Visual { get { return vis; } }
@@ -50,7 +60,8 @@ namespace WhiskerSlope.Gameplay
         readonly List<Obstacle> hits = new List<Obstacle>(16);
 
         float x, y, z, vy, speed, targetX, xVel;
-        bool grounded = true, running, crashed, finished, shield, queuedSlide, subscribed;
+        bool grounded = true, running, crashed, finished, shield, queuedSlide, subscribed, stalled;
+        float runT;
         float slideTimer, slideBlend, squash, invuln, turboTimer, charge, rampCd, jumpBuf;
         float rollSm, yawSm, pitchSm, idleT, crashT, crashSpin;
         int pickups, coinValue = 5;
@@ -112,7 +123,8 @@ namespace WhiskerSlope.Gameplay
             pickups = 0;
             int cpp = Services.Config != null ? Services.Config.CoinsPerPickup : 5;
             coinValue = cpp > 0 ? cpp : 1;
-            speed = level.baseSpeed;
+            speed = level.baseSpeed * StartBoost;
+            stalled = false; runT = 0f;
             havePointer = false;
             GameEvents.RaiseTurboCharge(0f);
             GameEvents.RaiseTurboActive(false);
@@ -126,7 +138,8 @@ namespace WhiskerSlope.Gameplay
             crashed = false; finished = false; running = true;
             z = Mathf.Max(0f, newZ);
             y = 0f; vy = 0f; grounded = true; slideTimer = 0f; queuedSlide = false;
-            speed = lv != null ? lv.baseSpeed : 14f;
+            speed = (lv != null ? lv.baseSpeed : 14f) * StartBoost;
+            stalled = false; runT = 0f;
             invuln = 2f;
             crashSpin = 0f;
             if (vis != null) { vis.SetDizzy(false, 0f); vis.Root.localRotation = Quaternion.identity; }
@@ -172,15 +185,15 @@ namespace WhiskerSlope.Gameplay
             ReadInput(dt);
 
             // speed
-            float prog = Mathf.Clamp01(z / Mathf.Max(1f, lv.FinishZ));
-            float target = lv.baseSpeed * (1f + SpeedRamp * prog);
+            runT += dt;
+            float fr = (grounded ? Friction : AirFriction) * (1f + 0.08f * lv.difficulty);
             if (turboTimer > 0f)
             {
                 turboTimer -= dt;
-                target *= TurboMult;
+                speed += 16f * dt;                       // turbo pushes hard against friction
                 if (turboTimer <= 0f) { turboTimer = 0f; GameEvents.RaiseTurboActive(false); }
             }
-            speed = Mathf.MoveTowards(speed, target, dt * 18f);
+            speed = Mathf.Clamp(speed - fr * dt, 0f, MaxSpeed);
             z += speed * dt;
 
             // lateral
@@ -231,7 +244,12 @@ namespace WhiskerSlope.Gameplay
                         {
                             float t = Mathf.Clamp01((z - o.min.z) / Mathf.Max(0.01f, o.max.z - o.min.z));
                             rampY = Mathf.Max(rampY, t * 0.8f);
-                            if (t >= 0.85f) { Launch(RampVel); rampCd = 0.4f; rampY = 0f; }
+                            if (t >= 0.85f)
+                            {
+                                Launch(RampVel); rampCd = 0.4f; rampY = 0f;
+                                speed = Mathf.Min(MaxSpeed, speed + RampBoost);
+                                squash = -1f;
+                            }
                         }
                         break;
                     case ObstacleKind.Solid:
@@ -251,8 +269,16 @@ namespace WhiskerSlope.Gameplay
             if (hitSolid && invuln <= 0f)
             {
                 if (shield) { shield = false; invuln = 1.2f; squash = 1f; }
-                else { DoCrash(); return; }
+                else
+                {
+                    // bumping costs speed instead of ending the run
+                    speed *= (1f - HitPenalty);
+                    invuln = 1.0f; squash = 1f;
+                    if (vis != null) vis.SetAnim("Hit");
+                }
             }
+
+            if (runT > StallGrace && grounded && speed < StopSpeed) { stalled = true; DoCrash(true); return; }
 
             if (z >= lv.FinishZ)
             {
@@ -293,14 +319,14 @@ namespace WhiskerSlope.Gameplay
             }
         }
 
-        void DoCrash()
+        void DoCrash(bool stall)
         {
             crashed = true;
             crashT = 0f;
-            crashSpin = 900f;
+            crashSpin = stall ? 0f : 900f;
             slideTimer = 0f;
             if (turboTimer > 0f) { turboTimer = 0f; GameEvents.RaiseTurboActive(false); }
-            if (vis != null) { vis.SetDizzy(true, 0f); vis.SetAnim("Death_1"); }
+            if (vis != null) { if (!stall) vis.SetDizzy(true, 0f); vis.SetAnim(stall ? "Hit" : "Death_1"); }
             if (Crashed != null) Crashed();
         }
 
@@ -431,20 +457,6 @@ namespace WhiskerSlope.Gameplay
                 lastPos = pos;
                 anchorT += dt;
 
-                // vertical swipe = mostly-vertical movement, clearly longer than any sideways drift
-                float thr = Mathf.Max(70f, Screen.height * 0.05f);
-                float dy = pos.y - anchorY;
-                float dx = pos.x - anchorX;
-                if (Mathf.Abs(dy) > thr && Mathf.Abs(dy) > Mathf.Abs(dx) * 1.4f)
-                {
-                    if (dy > 0f) Jump(); else Slide();
-                    anchorY = pos.y; anchorX = pos.x; anchorT = 0f;
-                }
-                else if (Mathf.Abs(dx) > thr * 1.2f || anchorT > 0.25f)
-                {
-                    // steering or lingering: restart the swipe window so slow drift never adds up
-                    anchorY = pos.y; anchorX = pos.x; anchorT = 0f;
-                }
             }
 
             // keyboard fallback (editor / desktop)
@@ -452,8 +464,6 @@ namespace WhiskerSlope.Gameplay
             if (Input.GetKey(KeyCode.LeftArrow) || Input.GetKey(KeyCode.A)) kx -= 1f;
             if (Input.GetKey(KeyCode.RightArrow) || Input.GetKey(KeyCode.D)) kx += 1f;
             targetX += kx * 7f * dt;
-            if (Input.GetKeyDown(KeyCode.UpArrow) || Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.W)) Jump();
-            if (Input.GetKeyDown(KeyCode.DownArrow) || Input.GetKeyDown(KeyCode.S)) Slide();
             if (Input.GetKeyDown(KeyCode.T)) ActivateTurbo();
         }
     }

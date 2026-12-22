@@ -244,7 +244,7 @@ namespace WhiskerSlope.Gameplay
             {
                 case ArtKind.Box: return I(ObstacleKind.Solid, 0.6f, 0.6f, 0.6f, 0.6f, false);
                 case ArtKind.Car: return I(ObstacleKind.Solid, 1.0f, 0.7f, 2.2f, 0.7f, false);
-                case ArtKind.Ramp: return I(ObstacleKind.Ramp, 1.4f, 0.4f, 2.0f, 0.4f, false);
+                case ArtKind.Ramp: return I(ObstacleKind.Ramp, 1.4f, 0.4f, 2.0f, 0.4f, true);
                 case ArtKind.Bin: return I(ObstacleKind.Low, 0.4f, 0.5f, 0.4f, 0.5f, false);
                 case ArtKind.Hydrant: return I(ObstacleKind.Low, 0.3f, 0.45f, 0.3f, 0.45f, false);
                 case ArtKind.Bench: return I(ObstacleKind.Low, 1.0f, 0.4f, 0.4f, 0.4f, false);

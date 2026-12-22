@@ -200,7 +200,7 @@ namespace WhiskerSlope.Gameplay
         /// Textured ginger cat (mesh + painted 2048 texture baked offline; upright, facing +Z, 1.25 tall, feet at y=0).
         static GameObject SpawnPaintedCat()
         {
-            TextAsset ta = Resources.Load<TextAsset>("Models/GingerCatTex");
+            TextAsset ta = Resources.Load<TextAsset>("Models/GingerCatMesh");
             Texture2D tex = Resources.Load<Texture2D>("Models/GingerCatTex");
             Shader sh = Shader.Find("Whisker Slope/CatTex");
             if (ta == null || sh == null) return null;

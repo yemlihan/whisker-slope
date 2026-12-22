@@ -38,6 +38,11 @@ namespace WhiskerSlope.Economy
         }
 
         // ---- chest: fills by one per finished level ----
+        public static float Best(int level)
+        {
+            var sd = Services.Save != null ? Services.Save.Data : null;
+            return sd != null && sd.bestProgress != null && level >= 0 && level < sd.bestProgress.Length ? sd.bestProgress[level] : 0f;
+        }
         public static int ChestProgress { get { return Services.Save != null ? Services.Save.Data.chestProgress : 0; } }
         public static bool ChestReady { get { return ChestProgress >= ChestNeeded; } }
         static bool hooked;
@@ -45,6 +50,15 @@ namespace WhiskerSlope.Economy
         {
             if (hooked) return;
             hooked = true;
+            System.Action<LevelResult> best = r =>
+            {
+                var sd = Services.Save != null ? Services.Save.Data : null;
+                if (sd == null || r.levelIndex < 0) return;
+                if (sd.bestProgress == null || sd.bestProgress.Length < 20) System.Array.Resize(ref sd.bestProgress, 20);
+                if (r.levelIndex < sd.bestProgress.Length && r.progress > sd.bestProgress[r.levelIndex]) { sd.bestProgress[r.levelIndex] = r.progress; Services.Save.Save(); }
+            };
+            GameEvents.PlayerCrashed += best;
+            GameEvents.LevelCompleted += best;
             GameEvents.LevelCompleted += r =>
             {
                 if (Services.Save == null) return;

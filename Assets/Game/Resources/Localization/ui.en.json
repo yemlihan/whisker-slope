@@ -283,6 +283,18 @@
   {
    "k": "chest.continue",
    "v": "CONTINUE"
+  },
+  {
+   "k": "hud.best",
+   "v": "BEST"
+  },
+  {
+   "k": "hud.air",
+   "v": "Air time: +{0}"
+  },
+  {
+   "k": "complete.air",
+   "v": "Air bonus: +{0}"
   }
  ]
 }

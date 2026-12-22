@@ -18,6 +18,7 @@ namespace WhiskerSlope.Core
         public int coinsCollected;  // coins picked up during the run
         public int stars;           // 0..3 (3 only when completed)
         public int baseReward;      // coins granted for completion (before x2)
+        public int airBonus;        // coins earned from air time (already included in coinsCollected)
     }
 
     [Serializable]
@@ -51,6 +52,7 @@ namespace WhiskerSlope.Core
         public long calStartDay = -1;                   // epoch day the winter calendar began
         public int calOpenedMask = 0;                   // bit n = calendar day n+1 opened
         public bool calFinalClaimed = false;
+        public float[] bestProgress = new float[20];   // best run progress per level (0..1)
         public long offerStartUnix = 0;                 // when the starter offer was first shown
     }
 
@@ -146,6 +148,8 @@ namespace WhiskerSlope.Core
         public static event Action<bool> TurboActiveChanged;
         public static event Action<float> SpeedChanged;               // km/h for HUD
         public static event Action GamePaused, GameResumed;
+        public static event Action<float> AirTimeChanged;             // seconds in the air this jump, -1 when landed
+        public static void RaiseAirTime(float s) => AirTimeChanged?.Invoke(s);
 
         public static void RaiseLevelStarted(int i) => LevelStarted?.Invoke(i);
         public static void RaiseLevelCompleted(LevelResult r) => LevelCompleted?.Invoke(r);

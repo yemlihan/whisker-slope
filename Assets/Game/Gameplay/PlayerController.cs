@@ -51,6 +51,9 @@ namespace WhiskerSlope.Gameplay
         public float TurboCharge { get { return charge; } }
         public int RunCoins { get { return pickups * coinValue; } }
         public int RunPickups { get { return pickups; } }
+        public float AirTime { get { return airTotal; } }
+        public const float AirCoinsPerSec = 10f;
+        float airTotal, airNow;
         public bool HasShield { get { return shield; } }
         public bool IsCrashed { get { return crashed; } }
         public bool Stalled { get { return stalled; } }
@@ -126,7 +129,7 @@ namespace WhiskerSlope.Gameplay
             ShowIdle();
             running = true;
             shield = withShield;
-            pickups = 0;
+            pickups = 0; airTotal = 0f; airNow = 0f;
             int cpp = Services.Config != null ? Services.Config.CoinsPerPickup : 5;
             coinValue = Mathf.Max(1, Mathf.RoundToInt((cpp > 0 ? cpp : 1) * WhiskerSlope.Economy.HomeUpgrades.IncomeMul));
             speed = level.baseSpeed * StartBoost + WhiskerSlope.Economy.HomeUpgrades.RocketSpeed;
@@ -229,6 +232,7 @@ namespace WhiskerSlope.Gameplay
             {
                 vy -= Gravity * dt;
                 y += vy * dt;
+                if (running && !dying) { airNow += dt; airTotal += dt; if (airNow > 0.35f) GameEvents.RaiseAirTime(airNow); }
                 SetCharge(charge + AirChargePerSec * dt);
                 if (inVoid)
                 {
@@ -239,6 +243,7 @@ namespace WhiskerSlope.Gameplay
                     float pen = gnd - y;
                     y = gnd; vy = 0f; grounded = true; squash = 1f;
                     Sfx.Play("land");
+                    if (airNow > 0f) { airNow = 0f; GameEvents.RaiseAirTime(-1f); }
                     if (pen > 1.2f && !dying && invuln <= 0f)
                     {
                         // slammed into the far wall of a gap

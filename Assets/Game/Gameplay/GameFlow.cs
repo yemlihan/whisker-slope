@@ -221,7 +221,8 @@ namespace WhiskerSlope.Gameplay
             r.completed = completed;
             float fz = level != null ? Mathf.Max(1f, level.FinishZ) : 1f;
             r.progress = completed ? 1f : Mathf.Clamp01(player.Z / fz);
-            r.coinsCollected = player.RunCoins;
+            r.airBonus = Mathf.RoundToInt(player.AirTime * WhiskerSlope.Gameplay.PlayerController.AirCoinsPerSec);
+            r.coinsCollected = player.RunCoins + r.airBonus;
             r.baseReward = completed ? 100 + 10 * currentLevel : 0;
             r.stars = 0;
             if (completed)

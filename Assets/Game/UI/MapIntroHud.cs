@@ -182,7 +182,10 @@ namespace WhiskerSlope.UI
         int hintIndex;
         string guideKey;          // contextual guide (levels 1-2) that overrides the rotating hints
         float guideT;
-        float lastProgress;
+        float lastProgress, finishZ = 1f;
+        Text distText, airText;
+        RectTransform bestMark;
+        Image speedFill;
 
         protected override void Build()
         {
@@ -197,10 +200,21 @@ namespace WhiskerSlope.UI
             levelText = UIB.LText(Safe, "Level", "home.level", 46, Color.white, TextAnchor.MiddleCenter, true, 1);
             UIB.At(levelText.GetComponent<RectTransform>(), 0.5f, 1f, 0, -22, 360, 70);
 
+            // vertical progress bar on the right edge (a horizontal bar turned 90 degrees; 0% bottom, 100% top)
             bar = ProgressBar.Create(Safe, "Progress", 760, 44, UIC.Green);
-            UIB.At(bar.GetComponent<RectTransform>(), 0.5f, 1f, 0, -150, 760, 44);
+            var brt = bar.GetComponent<RectTransform>();
+            UIB.At(brt, 1f, 0.5f, -50, 320, 760, 44);
+            brt.localRotation = Quaternion.Euler(0, 0, 90);
             var flag = UIIcons.Make("flag", bar.transform, 90);
             UIB.At(flag, 1f, 0.5f, 30, 14, 90, 90);
+            flag.localRotation = Quaternion.Euler(0, 0, -90);
+            var bm = UIB.Img(bar.transform, "Best", UISprites.Solid(), new Color(1f, 1f, 1f, 0.95f), false);
+            bestMark = bm.rectTransform;
+            bestMark.anchorMin = new Vector2(0, 0.5f); bestMark.anchorMax = new Vector2(0, 0.5f);
+            bestMark.sizeDelta = new Vector2(6, 90);
+            var bt = UIB.LText(bm.transform, "T", "hud.best", 28, Color.white, TextAnchor.MiddleCenter, true);
+            UIB.At(bt.GetComponent<RectTransform>(), 0.5f, 0f, -50, -26, 120, 34);
+            bt.GetComponent<RectTransform>().localRotation = Quaternion.Euler(0, 0, -90);
             var pawBg = UIB.Img(bar.transform, "Paw", UISprites.RoundButton(BtnColor.Orange), Color.white, false);
             paw = pawBg.rectTransform;
             paw.anchorMin = new Vector2(0, 0.5f);
@@ -209,10 +223,27 @@ namespace WhiskerSlope.UI
             paw.sizeDelta = new Vector2(80, 80);
             var pi = UIIcons.Make("paw", paw, 48);
             UIB.At(pi, 0.5f, 0.5f, 0, 0, 48, 48);
+            paw.localRotation = Quaternion.Euler(0, 0, -90);
 
-            var sp = UIB.Img(Safe, "Speed", UISprites.Pill(null, UIC.Dark, UIC.Shade(UIC.Dark, 0.7f), UIC.Navy), Color.white, false);
-            UIB.At(sp.rectTransform, 0.5f, 1f, 0, -230, 280, 68);
-            speedText = UIB.LText(sp.transform, "Txt", "hud.kmh", 38, Color.white, TextAnchor.MiddleCenter, true, 0);
+            distText = UIB.Txt(Safe, "Dist", "0m", 84, Color.white, TextAnchor.MiddleCenter, true);
+            UIB.At(distText.rectTransform, 0.5f, 1f, 0, -110, 600, 110);
+            airText = UIB.Txt(Safe, "Air", "", 62, UIC.Gold, TextAnchor.MiddleCenter, true);
+            UIB.At(airText.rectTransform, 0.5f, 1f, 0, -230, 800, 90);
+            airText.gameObject.SetActive(false);
+
+            // speedometer ring, bottom left
+            var sp = UIB.Img(Safe, "Speed", UISprites.Circle(null, UIC.Dark, UIC.Shade(UIC.Dark, 0.6f), UIC.Navy), Color.white, false);
+            UIB.At(sp.rectTransform, 0f, 0.22f, 24, 0, 210, 210);
+            UIB.MirrorIfRtl(sp.rectTransform);
+            speedFill = UIB.Img(sp.transform, "Fill", UISprites.Circle(null, UIC.Lighten(UIC.Blue, 0.4f), UIC.Blue, UIC.Blue), Color.white, false);
+            UIB.Stretch(speedFill.rectTransform);
+            speedFill.rectTransform.offsetMin = new Vector2(8, 8); speedFill.rectTransform.offsetMax = new Vector2(-8, -8);
+            speedFill.type = Image.Type.Filled; speedFill.fillMethod = Image.FillMethod.Radial360;
+            speedFill.fillOrigin = (int)Image.Origin360.Bottom; speedFill.fillClockwise = true; speedFill.fillAmount = 0f;
+            var inner = UIB.Img(sp.transform, "Inner", UISprites.Circle(null, UIC.Dark, UIC.Shade(UIC.Dark, 0.7f), UIC.Dark), Color.white, false);
+            UIB.Stretch(inner.rectTransform);
+            inner.rectTransform.offsetMin = new Vector2(26, 26); inner.rectTransform.offsetMax = new Vector2(-26, -26);
+            speedText = UIB.LText(inner.transform, "Txt", "hud.kmh", 40, Color.white, TextAnchor.MiddleCenter, true, 0);
             UIB.Stretch(speedText.GetComponent<RectTransform>());
 
             // turbo (right side, kept off the bottom corners)
@@ -263,6 +294,7 @@ namespace WhiskerSlope.UI
             GameEvents.TurboActiveChanged += OnTurboActive;
             GameEvents.SpeedChanged += OnSpeed;
             GameEvents.LevelStarted += OnLevelStarted;
+            GameEvents.AirTimeChanged += OnAir;
         }
 
         protected override void OnDestroy()
@@ -273,6 +305,7 @@ namespace WhiskerSlope.UI
             GameEvents.TurboActiveChanged -= OnTurboActive;
             GameEvents.SpeedChanged -= OnSpeed;
             GameEvents.LevelStarted -= OnLevelStarted;
+            GameEvents.AirTimeChanged -= OnAir;
             base.OnDestroy();
         }
 
@@ -298,6 +331,13 @@ namespace WhiskerSlope.UI
             turboActive = false;
             lastKmh = -1;
             levelText.SetKey("home.level", i + 1);
+            finishZ = Mathf.Max(1f, WhiskerSlope.Gameplay.LevelCatalog.Get(i).FinishZ);
+            distText.text = "0m";
+            airText.gameObject.SetActive(false);
+            float bw = ((RectTransform)bar.transform).rect.width; if (bw <= 1f) bw = 760f;
+            float best = WhiskerSlope.Economy.HomeUpgrades.Best(i);
+            bestMark.gameObject.SetActive(best > 0.02f && best < 0.99f);
+            bestMark.anchoredPosition = new Vector2(Mathf.Lerp(30f, bw - 30f, best), 0f);
             hints.Clear();
             hintIndex = 0;
             hintTimer = 0f;
@@ -322,6 +362,7 @@ namespace WhiskerSlope.UI
         void OnProgress(float p)
         {
             bar.Value = p; SetPaw(p);
+            distText.text = Mathf.RoundToInt(p * finishZ) + "m";
             lastProgress = p;
             if (level > 1 || guideT > 0f) return;           // guide only on the first two levels
             WhiskerSlope.Gameplay.LevelData lv = WhiskerSlope.Gameplay.LevelCatalog.Get(level);
@@ -344,6 +385,13 @@ namespace WhiskerSlope.UI
         }
         void OnCharge(float c) { charge = Mathf.Clamp01(c); turboFill.fillAmount = charge; }
         void OnTurboActive(bool a) { turboActive = a; }
+        void OnAir(float s)
+        {
+            if (s < 0f) { airText.gameObject.SetActive(false); return; }
+            airText.gameObject.SetActive(true);
+            airText.text = Services.T("hud.air", Mathf.RoundToInt(s * WhiskerSlope.Gameplay.PlayerController.AirCoinsPerSec));
+        }
+
         void OnSpeed(float kmh)
         {
             int k = Mathf.RoundToInt(kmh);
@@ -351,6 +399,7 @@ namespace WhiskerSlope.UI
             int prevKmh = lastKmh;
             lastKmh = k;
             speedText.SetKey("hud.kmh", k);
+            speedFill.fillAmount = Mathf.Clamp01(kmh / (WhiskerSlope.Gameplay.PlayerController.MaxSpeed * 3.6f));
             if (level <= 1 && prevKmh >= 0)
             {
                 if (k - prevKmh >= 18) SetGuide("tutorial.ramp_good", 3f);                              // just hit a ramp

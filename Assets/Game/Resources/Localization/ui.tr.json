@@ -283,6 +283,18 @@
   {
    "k": "chest.continue",
    "v": "DEVAM"
+  },
+  {
+   "k": "hud.best",
+   "v": "REKOR"
+  },
+  {
+   "k": "hud.air",
+   "v": "Havada: +{0}"
+  },
+  {
+   "k": "complete.air",
+   "v": "Havada kalma bonusu: +{0}"
   }
  ]
 }

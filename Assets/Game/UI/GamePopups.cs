@@ -118,7 +118,7 @@ namespace WhiskerSlope.UI
         protected override void Build(RectTransform card)
         {
             if (Data is LevelResult) r = (LevelResult)Data;
-            reward = r.baseReward;
+            reward = r.baseReward + r.coinsCollected;
             var title = UIB.Banner(card, "Title", "complete.title", 860, 120, UIC.Green, 54);
             UIB.At(title.rectTransform, 0.5f, 1f, 0, 60, 860, 120);
 
@@ -139,16 +139,21 @@ namespace WhiskerSlope.UI
             rewardText = UIB.LText(row, "Reward", "complete.reward", 62, UIC.Gold, TextAnchor.MiddleLeft, true, reward);
             UIB.At(rewardText.GetComponent<RectTransform>(), 0f, 0.5f, 150, 0, 340, 100);
 
+            if (r.airBonus > 0)
+            {
+                var air = UIB.LText(card, "Air", "complete.air", 44, Color.white, TextAnchor.MiddleCenter, true, r.airBonus);
+                UIB.At(air.GetComponent<RectTransform>(), 0.5f, 1f, 0, -495, 700, 60);
+            }
             var next = GlossyButton.Create(card, "Next", BtnColor.Green, "complete.next", 700, 140, 54, null, DoNext, false);
-            UIB.At(next.GetComponent<RectTransform>(), 0.5f, 1f, 0, -520, 700, 140);
+            UIB.At(next.GetComponent<RectTransform>(), 0.5f, 1f, 0, -580, 700, 140);
             next.Pulse = true;
 
             doubleBtn = GlossyButton.Create(card, "Double", BtnColor.Purple, "complete.double", 700, 120, 44, null, DoDouble, false);
-            UIB.At(doubleBtn.GetComponent<RectTransform>(), 0.5f, 1f, 0, -700, 700, 120);
+            UIB.At(doubleBtn.GetComponent<RectTransform>(), 0.5f, 1f, 0, -750, 700, 120);
             if (Services.Ads == null || ServicesExt.Progress == null) doubleBtn.gameObject.SetActive(false);
 
             var home = GlossyButton.Create(card, "Home", BtnColor.Blue, "complete.home", 700, 110, 42, null, DoHome, false);
-            UIB.At(home.GetComponent<RectTransform>(), 0.5f, 1f, 0, -860, 700, 110);
+            UIB.At(home.GetComponent<RectTransform>(), 0.5f, 1f, 0, -900, 700, 110);
 
             StartCoroutine(AnimStars());
             StartCoroutine(CountUp());
@@ -207,7 +212,7 @@ namespace WhiskerSlope.UI
                 if (ok)
                 {
                     Apply(true);
-                    reward = r.baseReward * 2;
+                    reward = (r.baseReward + r.coinsCollected) * 2;
                     rewardText.SetKey("complete.reward", reward);
                     doubleBtn.gameObject.SetActive(false);
                 }

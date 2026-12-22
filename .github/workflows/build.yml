@@ -9,14 +9,13 @@ on:
 # Android signing (optional for debug-signed test builds, REQUIRED for Play): ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASS, ANDROID_KEYALIAS_NAME, ANDROID_KEYALIAS_PASS
 # Repository variables (Settings > Secrets and variables > Actions > Variables): UNITY_VERSION (e.g. 6000.0.58f2), APP_IDENTIFIER (e.g. com.yourstudio.whiskerslope)
 
-env:
-  UNITY_VERSION: ${{ vars.UNITY_VERSION || '6000.0.58f2' }}
-  WS_BUNDLE_ID: ${{ vars.APP_IDENTIFIER || 'com.yourstudio.whiskerslope' }}
-
 jobs:
   android:
     name: Android AAB
     environment: APPSTOREWHISKER
+    env:
+      UNITY_VERSION: ${{ vars.UNITY_VERSION || '6000.7.1f1' }}
+      WS_BUNDLE_ID: ${{ vars.APP_IDENTIFIER || 'com.yemlihan.whiskerslope' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -54,6 +53,9 @@ jobs:
   ios:
     name: iOS Xcode project
     environment: APPSTOREWHISKER
+    env:
+      UNITY_VERSION: ${{ vars.UNITY_VERSION || '6000.7.1f1' }}
+      WS_BUNDLE_ID: ${{ vars.APP_IDENTIFIER || 'com.yemlihan.whiskerslope' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

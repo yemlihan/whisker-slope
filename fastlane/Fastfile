@@ -7,7 +7,7 @@ platform :ios do
   lane :beta do
     project_dir = ENV["XCODE_PROJECT_DIR"] || "build/iOS"
     project = File.join(project_dir, "Unity-iPhone.xcodeproj")
-    app_id = ENV["APP_IDENTIFIER"] || "com.yourstudio.whiskerslope"
+    app_id = ENV["APP_IDENTIFIER"] || "com.yemlihan.whiskerslope"
 
     api_key = app_store_connect_api_key(
       key_id: ENV["ASC_KEY_ID"],
@@ -58,7 +58,7 @@ platform :android do
     upload_to_play_store(
       track: "internal",
       aab: aab,
-      package_name: ENV["APP_IDENTIFIER"] || "com.yourstudio.whiskerslope",
+      package_name: ENV["APP_IDENTIFIER"] || "com.yemlihan.whiskerslope",
       json_key_data: ENV["PLAY_SERVICE_ACCOUNT_JSON"],
       release_status: ENV["PLAY_RELEASE_STATUS"] || "completed",   # use "draft" until the app has had its first release
       skip_upload_metadata: true,

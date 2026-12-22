@@ -228,7 +228,7 @@ namespace WhiskerSlope.Track
             for (int k = start; k < l.Count; k++)
             {
                 if (l[k].kind != "coin") continue;
-                if ((ci++ & 1) == 1) { l.RemoveAt(k); k--; }
+                if ((ci++ % 3) != 0) { l.RemoveAt(k); k--; }
             }
         }
 

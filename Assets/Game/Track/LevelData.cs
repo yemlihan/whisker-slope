@@ -89,34 +89,39 @@ namespace WhiskerSlope.Gameplay
             return Mathf.Atan2(cdx[Idx(z)], ChunkLayout.ChunkLen) * Mathf.Rad2Deg;
         }
 
-        /// Gentle bends on stretches that are plain ground: ramps, gaps, rooms and pads stay straight.
+        /// Bends on free stretches of plain ground; ramps, gaps, rooms and pads stay straight.
         public void ApplyCurves(System.Random rng, double chance)
         {
             int n = slopes.Length;
             cx0 = new float[n]; cdx = new float[n];
-            float[] prof = { 2.2f, 4.8f, 7.2f, 8.6f, 8.6f, 7.2f, 4.8f, 2.2f };
             float sign = rng.Next(2) == 0 ? 1f : -1f;
-            int c = 3;
-            while (c + prof.Length < n - 3)
+            int c = 2;
+            while (c < n - 2)
             {
-                bool ok = rng.NextDouble() < chance;
-                for (int k = -1; ok && k <= prof.Length; k++)
+                if (!Free(c)) { c++; continue; }
+                int e = c;
+                while (e + 1 < n - 2 && Free(e + 1)) e++;
+                int len = e - c + 1;
+                if (len >= 4 && rng.NextDouble() < chance)
                 {
-                    int j = c + k;
-                    ChunkPattern pt = chunks[j];
-                    if (kinds[j] != SegKind.Slope || gaps[j] > 0f || pt == ChunkPattern.RampWithCoins || pt == ChunkPattern.RampAtEnd || pt == ChunkPattern.BoostPad) ok = false;
-                    if (j + 1 < n && (chunks[j + 1] == ChunkPattern.RampAtEnd || gaps[j + 1] > 0f)) ok = false;
-                }
-                if (ok)
-                {
-                    for (int k = 0; k < prof.Length; k++) cdx[c + k] = prof[k] * sign;
+                    int m = Mathf.Min(len, 6);
+                    int s0 = c + (len - m) / 2;
+                    for (int k = 0; k < m; k++) cdx[s0 + k] = sign * 9f * Mathf.Sin(Mathf.PI * (k + 0.5f) / m);
                     sign = -sign;
-                    c += prof.Length + 1;
                 }
-                else c++;
+                c = e + 1;
             }
             float x = 0f;
             for (int i = 0; i < n; i++) { cx0[i] = x; x += cdx[i]; }
+        }
+
+        bool Free(int j)
+        {
+            ChunkPattern pt = chunks[j];
+            if (kinds[j] != SegKind.Slope || gaps[j] > 0f) return false;
+            if (pt == ChunkPattern.RampWithCoins || pt == ChunkPattern.RampAtEnd || pt == ChunkPattern.BoostPad) return false;
+            if (j + 1 < chunks.Length && (chunks[j + 1] == ChunkPattern.RampAtEnd || gaps[j + 1] > 0f)) return false;
+            return true;
         }
 
         public float SlopeAt(float z) { return slopes == null ? 0f : slopes[Idx(z)]; }
@@ -229,7 +234,7 @@ namespace WhiskerSlope.Gameplay
             for (int k = 0; k < n; k++)
             {
                 ChunkPattern p;
-                if (rng.NextDouble() < breath) p = rng.Next(2) == 0 ? ChunkPattern.CoinLine : ChunkPattern.CoinArc;
+                if (rng.NextDouble() < breath) p = rng.NextDouble() < 0.55 ? ChunkPattern.Empty : (rng.Next(2) == 0 ? ChunkPattern.CoinLine : ChunkPattern.CoinArc);
                 else p = Pick(rng, allowed);
                 Add(l, SegKind.Slope, slope, p, 0f, 0f);
             }
@@ -240,7 +245,8 @@ namespace WhiskerSlope.Gameplay
         {
             for (int k = 0; k < n; k++)
             {
-                ChunkPattern p = rng.NextDouble() < breath + 0.2 ? ChunkPattern.CoinLine : Pick(rng, allowed);
+                double r = rng.NextDouble();
+                ChunkPattern p = r < 0.4 ? ChunkPattern.Empty : (r < 0.8 ? ChunkPattern.CoinLine : Pick(rng, allowed));
                 Add(l, SegKind.Slope, 0.0f, p, 0f, 0f);
             }
         }
@@ -275,7 +281,7 @@ namespace WhiskerSlope.Gameplay
             if (i >= 5) allowed.Add(ChunkPattern.NarrowPassage);
             if (lv.difficulty >= 2) allowed.Add(ChunkPattern.CarsParked);
 
-            double breath = i < 5 ? 0.7 : (lv.difficulty == 3 ? 0.35 : 0.55);
+            double breath = i < 5 ? 0.8 : (lv.difficulty == 3 ? 0.5 : 0.7);
             int target = Mathf.CeilToInt((30f + 3f * i) * 22f / ChunkLayout.ChunkLen);   // seconds x typical m/s
             List<CourseChunk> c = new List<CourseChunk>(target + 16);
 

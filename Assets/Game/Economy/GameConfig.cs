@@ -11,7 +11,7 @@ namespace WhiskerSlope.Economy
         public int interstitialMinSeconds = 90;
         public int noAdsUntilLevel = 5;
         public int failsBeforeHelp = 3;
-        public int coinsPerPickup = 10;
+        public int coinsPerPickup = 25;
     }
 
     /// Defaults from the contract. Remote Config stub: set RemoteJsonProvider (e.g. returning the Firebase

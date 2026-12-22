@@ -443,7 +443,7 @@ namespace WhiskerSlope.Gameplay
             vis.Root.localRotation = Quaternion.Euler(pitchSm, yawSm, rollSm);
 
             slideBlend = Mathf.MoveTowards(slideBlend, sliding ? 1f : 0f, dt * 9f);
-            vis.SetAnim(sliding ? "Sliding" : (!grounded ? "Jump" : "runLoop"));
+            vis.SetAnim(CatVisual.RidePose);          // the cat rides the tray sitting, no running
             squash = Mathf.MoveTowards(squash, 0f, dt * 5f);
             float sy = (1f - squash * 0.3f) * (1f - 0.45f * slideBlend);
             float sxz = 1f + squash * 0.25f + 0.1f * slideBlend;

@@ -352,8 +352,8 @@ namespace WhiskerSlope.Gameplay
                 float u = Mathf.Clamp01(introT / IntroLength);
                 float s = u * u * (3f - 2f * u);
                 camGY = pp.y; camLY = level != null ? level.SurfaceAt(pp.z + 9f) : pp.y;
-                pos = Vector3.Lerp(pp + new Vector3(3.2f, 2f, -5f), BehindPos(pp, 0f, camGY), s);
-                look = Vector3.Lerp(pp + new Vector3(0f, 0.9f, 0f), BehindLook(pp, camLY), s);
+                pos = Vector3.Lerp(pp + new Vector3(3.2f, 2f, -5f), BehindPos(pp, 0f, camGY, 0f), s);
+                look = Vector3.Lerp(pp + new Vector3(0f, 0.9f, 0f), BehindLook(pp, camLY, 0f), s);
                 fovT = 58f;
             }
             else
@@ -363,8 +363,9 @@ namespace WhiskerSlope.Gameplay
                 float gl = level != null ? level.SurfaceAt(pp.z + 9f) : 0f;
                 camGY = Mathf.Lerp(camGY, gy, 1f - Exp6(dt));
                 camLY = Mathf.Lerp(camLY, gl, 1f - Exp6(dt));
-                pos = BehindPos(pp, camX, camGY);
-                look = BehindLook(pp, camLY);
+                float air = Mathf.Max(0f, pp.y - gy);          // height above the ground under the cat
+                pos = BehindPos(pp, camX, camGY, air);
+                look = BehindLook(pp, camLY, air);
                 float sp = Mathf.Clamp01((player.Speed - 12f) / 16f);
                 fovT = 60f + sp * 10f + (player.TurboActive ? 8f : 0f);
             }
@@ -388,14 +389,15 @@ namespace WhiskerSlope.Gameplay
         static float Exp6(float dt) { return Mathf.Exp(-6f * dt); }
 
         // gy = smoothed ground height under the cat, so jumps lift the camera only part of the way
-        static Vector3 BehindPos(Vector3 pp, float cx, float gy)
+        // air = cat height above the ground below it: the camera rises with the jump so the cat stays framed
+        static Vector3 BehindPos(Vector3 pp, float cx, float gy, float air)
         {
-            return new Vector3(cx, gy + 3.0f + (pp.y - gy) * 0.4f, pp.z - 5.6f);
+            return new Vector3(cx, gy + 3.0f + air * 0.9f, pp.z - 5.6f - air * 0.15f);
         }
 
-        static Vector3 BehindLook(Vector3 pp, float aheadGround)
+        static Vector3 BehindLook(Vector3 pp, float aheadGround, float air)
         {
-            return new Vector3(pp.x * 0.75f, aheadGround + 1.2f + (pp.y - aheadGround) * 0.3f, pp.z + 8f);
+            return new Vector3(pp.x * 0.75f, aheadGround + 1.2f + air * 0.85f, pp.z + 8f);
         }
 
         void OnApplicationPause(bool paused)

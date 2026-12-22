@@ -82,6 +82,9 @@ namespace WhiskerSlope.Gameplay
         }
 
         /// Plays a state of the cat's animator controller (no-op for the primitive placeholder cat).
+        /// Pose while riding the tray. Alternatives from the sample: Cat_Idle1, Cat_Idle2, Cat_IdleHappy, Cat_Slide.
+        public const string RidePose = "Cat_Idle4";
+
         public void SetAnim(string state)
         {
             if (anim == null || state == animState) return;

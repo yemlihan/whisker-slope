@@ -240,7 +240,7 @@ namespace WhiskerSlope.Gameplay
             int stanza = 0;
             while (c.Count < target)
             {
-                bool window = i >= 2 && stanza % 3 == 2;
+                bool window = i >= 2 && stanza % 4 == 3;
                 if (window)
                 {
                     Valley(c, rng, allowed, 1, breath);
@@ -250,11 +250,12 @@ namespace WhiskerSlope.Gameplay
                 }
                 else
                 {
-                    Run(c, rng, allowed, 1 + rng.Next(2), -0.16f, breath);
-                    if (i >= 1 && rng.NextDouble() < 0.5) Add(c, SegKind.Slope, -0.04f, ChunkPattern.BoostPad, 0f, 0f);
-                    Valley(c, rng, allowed, 1 + (i >= 6 ? 1 : 0), breath);
+                    // long downhill, one pad now and then, a flat valley, then a single ramp
+                    Run(c, rng, allowed, 3 + rng.Next(2), -0.16f, breath);
+                    if (i >= 1 && rng.NextDouble() < 0.4) Add(c, SegKind.Slope, -0.04f, ChunkPattern.BoostPad, 0f, 0f);
+                    Valley(c, rng, allowed, 2, breath);
                     BoostRamp(c);
-                    Run(c, rng, allowed, 1, -0.16f, breath);
+                    Run(c, rng, allowed, 2, -0.16f, breath);
                 }
                 stanza++;
             }

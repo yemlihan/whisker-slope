@@ -180,6 +180,11 @@ namespace WhiskerSlope.Gameplay
             bool sh = StartWithShield;
             StartWithShield = false;
             player.BeginRun(level, sh);
+            // snap the follow camera to the start position (stale heights from the last run pointed it at the sky = blue flash)
+            Vector3 sp0 = player.transform.position;
+            camGY = level != null ? level.SurfaceAt(sp0.z) : sp0.y;
+            camLY = level != null ? level.SurfaceAt(sp0.z + 9f) : sp0.y;
+            fovCur = 60f;
             state = State.Playing;
             evtT = 0f;
             camX = 0f;
@@ -365,14 +370,15 @@ namespace WhiskerSlope.Gameplay
                 float gl = level != null ? level.SurfaceAt(pp.z + 9f) : 0f;
                 camGY = Mathf.Lerp(camGY, gy, 1f - Exp6(dt));
                 camLY = Mathf.Lerp(camLY, gl, 1f - Exp6(dt));
-                float air = Mathf.Max(0f, pp.y - gy);          // height above the ground under the cat
+                bool ended = state == State.Crashed || state == State.Completed;
+                float air = ended ? 0f : Mathf.Max(0f, pp.y - gy);   // frozen after the run ends: the cat bounces, the camera must not
                 pos = BehindPos(pp, camX, camGY, air);
                 float cb = level != null ? level.CenterAt(pp.z - 5.6f) : 0f, cf = level != null ? level.CenterAt(pp.z + 8f) : 0f;
                 pos.x += cb;
                 look = BehindLook(pp, camLY, air);
                 look.x = cf + lat * 0.75f;
                 float sp = Mathf.Clamp01((player.Speed - 12f) / 16f);
-                fovT = 60f + sp * 10f + (player.TurboActive ? 8f : 0f);
+                fovT = ended ? 60f : 60f + sp * 10f + (player.TurboActive ? 8f : 0f);
             }
 
             fovCur = Mathf.Lerp(fovCur, fovT, 1f - Mathf.Exp(-4f * dt));

@@ -227,7 +227,9 @@ namespace WhiskerSlope.UI
             yield return FadeTo(1f);
             try { if (mid != null) mid(); }
             catch (Exception e) { Debug.LogException(e); }
-            yield return null;               // let one frame render under the black
+            yield return null;               // let a few frames render under the black so the new scene is built before it shows
+            yield return null;
+            yield return null;
             yield return FadeTo(0f);
             fade.raycastTarget = false;
             transitioning = false;

@@ -27,12 +27,12 @@ namespace WhiskerSlope.UI
             srt.offsetMax = new Vector2(0, -230);
             content = scroll.content;
 
-            var head = UIB.Banner(Safe, "Header", null, 700, 170, UIC.Orange, 60);
-            UIB.At(head.rectTransform, 0.5f, 1f, 0, -30, 700, 170);
-            var w = UIB.LText(head.transform, "World", "map.world", 60, Color.white, TextAnchor.MiddleCenter, true);
-            UIB.At(w.GetComponent<RectTransform>(), 0.5f, 1f, 0, -14, 640, 76);
-            var c = UIB.LText(head.transform, "City", "map.city", 56, UIC.Gold, TextAnchor.MiddleCenter, true);
-            UIB.At(c.GetComponent<RectTransform>(), 0.5f, 0f, 0, 12, 640, 70);
+            var head = UIB.Img(Safe, "Header", UISprites.Rounded(null, new Color(0.12f, 0.22f, 0.4f, 0.95f), new Color(0.08f, 0.15f, 0.3f, 0.95f), UIC.Navy), Color.white, false);
+            UIB.At(head.rectTransform, 0.5f, 1f, 0, -30, 620, 150);
+            var w = UIB.LText(head.transform, "World", "map.world", UIType.Label, UIC.Gold, TextAnchor.MiddleCenter, false);
+            UIB.At(w.GetComponent<RectTransform>(), 0.5f, 1f, 0, -16, 560, 44);
+            var c = UIB.LText(head.transform, "City", "map.city", UIType.H2, Color.white, TextAnchor.MiddleCenter, true);
+            UIB.At(c.GetComponent<RectTransform>(), 0.5f, 0f, 0, 14, 560, 80);
 
             var back = GlossyButton.Create(Safe, "Back", BtnColor.Blue, null, 120, 120, 40, "back", () => ui.Show<HomeScreen>(), false);
             UIB.At(back.GetComponent<RectTransform>(), 0f, 1f, 20, -30, 120, 120);
@@ -150,11 +150,25 @@ namespace WhiskerSlope.UI
             var tt = UIB.LText(tap.transform, "Txt", "intro.tap", 56, Color.white, TextAnchor.MiddleCenter, true);
             UIB.Stretch(tt.GetComponent<RectTransform>());
             tapHint = tap.rectTransform;
+
+            var card = UIB.Img(Safe, "Title", UISprites.Rounded(null, new Color(0.12f, 0.22f, 0.4f, 0.92f), new Color(0.08f, 0.15f, 0.3f, 0.92f), UIC.Navy), Color.white, false);
+            UIB.At(card.rectTransform, 0.5f, 0.74f, 0, 0, 640, 190);
+            var wl = UIB.LText(card.transform, "World", "map.world", UIType.Label, UIC.Gold, TextAnchor.MiddleCenter, false);
+            UIB.At(wl.GetComponent<RectTransform>(), 0.5f, 1f, 0, -14, 580, 44);
+            lvl = UIB.LText(card.transform, "Level", "home.level", UIType.H1, Color.white, TextAnchor.MiddleCenter, true, 1);
+            UIB.At(lvl.GetComponent<RectTransform>(), 0.5f, 0.5f, 0, -10, 580, 90);
+            var cl = UIB.LText(card.transform, "City", "map.city", UIType.Small, new Color(0.8f, 0.88f, 1f, 1f), TextAnchor.MiddleCenter, false);
+            UIB.At(cl.GetComponent<RectTransform>(), 0.5f, 0f, 0, 10, 580, 36);
         }
 
         RectTransform tapHint;
+        LocText lvl;
 
-        public override void OnShow() { timeout = 0f; }
+        public override void OnShow()
+        {
+            timeout = 0f;
+            if (lvl != null) lvl.SetKey("home.level", (ui != null ? ui.CurrentLevel : 0) + 1);
+        }
 
         void Update()
         {
@@ -200,16 +214,24 @@ namespace WhiskerSlope.UI
             UIB.At(pause.GetComponent<RectTransform>(), 1f, 1f, -16, -12, 100, 100);
             UIB.MirrorIfRtl(pause.GetComponent<RectTransform>());
 
-            levelText = UIB.LText(Safe, "Level", "home.level", 46, Color.white, TextAnchor.MiddleCenter, true, 1);
-            UIB.At(levelText.GetComponent<RectTransform>(), 0.5f, 1f, 0, -22, 360, 70);
+            // compact info panel (top centre): level caption + distance, one rounded dark card
+            var info = UIB.Img(Safe, "Info", UISprites.Rounded(null, new Color(0.12f, 0.22f, 0.4f, 0.88f), new Color(0.08f, 0.15f, 0.3f, 0.88f), UIC.Navy), Color.white, false);
+            UIB.At(info.rectTransform, 0.5f, 1f, 0, -16, 340, 126);
+            levelText = UIB.LText(info.transform, "Level", "home.level", UIType.Small, UIC.Gold, TextAnchor.MiddleCenter, false, 1);
+            UIB.At(levelText.GetComponent<RectTransform>(), 0.5f, 1f, 0, -10, 300, 34);
+            distText = UIB.Txt(info.transform, "Dist", "0m", UIType.H2, Color.white, TextAnchor.MiddleCenter, true);
+            UIB.At(distText.rectTransform, 0.5f, 0f, 0, 8, 300, 80);
 
             // vertical progress bar on the right edge (a horizontal bar turned 90 degrees; 0% bottom, 100% top)
-            bar = ProgressBar.Create(Safe, "Progress", 760, 44, UIC.Green);
+            bar = ProgressBar.Create(Safe, "Progress", 700, 44, UIC.Green);
             var brt = bar.GetComponent<RectTransform>();
-            UIB.At(brt, 1f, 0.5f, -50, 320, 760, 44);
+            UIB.At(brt, 1f, 0.5f, -60, 40, 700, 44);
+            brt.pivot = new Vector2(0.5f, 0.5f);
+            brt.anchoredPosition = new Vector2(-60f - 22f, 40f);
             brt.localRotation = Quaternion.Euler(0, 0, 90);
             var flag = UIIcons.Make("flag", bar.transform, 90);
-            UIB.At(flag, 1f, 0.5f, 30, 14, 90, 90);
+            UIB.At(flag, 1f, 0.5f, 56, 0, 90, 90);
+            flag.pivot = new Vector2(0.5f, 0.5f);
             flag.localRotation = Quaternion.Euler(0, 0, -90);
             var bm = UIB.Img(bar.transform, "Best", UISprites.Solid(), new Color(1f, 1f, 1f, 0.95f), false);
             bestMark = bm.rectTransform;
@@ -228,15 +250,13 @@ namespace WhiskerSlope.UI
             UIB.At(pi, 0.5f, 0.5f, 0, 0, 48, 48);
             paw.localRotation = Quaternion.Euler(0, 0, -90);
 
-            distText = UIB.Txt(Safe, "Dist", "0m", 84, Color.white, TextAnchor.MiddleCenter, true);
-            UIB.At(distText.rectTransform, 0.5f, 1f, 0, -110, 600, 110);
-            airText = UIB.Txt(Safe, "Air", "", 62, UIC.Gold, TextAnchor.MiddleCenter, true);
-            UIB.At(airText.rectTransform, 0.5f, 1f, 0, -230, 800, 90);
+            airText = UIB.Txt(Safe, "Air", "", UIType.H2, UIC.Gold, TextAnchor.MiddleCenter, true);
+            UIB.At(airText.rectTransform, 0.5f, 1f, 0, -160, 800, 80);
             airText.gameObject.SetActive(false);
 
             // speedometer ring, bottom left
             var sp = UIB.Img(Safe, "Speed", UISprites.Circle(null, UIC.Dark, UIC.Shade(UIC.Dark, 0.6f), UIC.Navy), Color.white, false);
-            UIB.At(sp.rectTransform, 0f, 0.22f, 24, 0, 210, 210);
+            UIB.At(sp.rectTransform, 0f, 0f, 24, 40, 210, 210);
             UIB.MirrorIfRtl(sp.rectTransform);
             speedFill = UIB.Img(sp.transform, "Fill", UISprites.Circle(null, UIC.Lighten(UIC.Blue, 0.4f), UIC.Blue, UIC.Blue), Color.white, false);
             UIB.Stretch(speedFill.rectTransform);
@@ -251,9 +271,9 @@ namespace WhiskerSlope.UI
 
             // turbo (right side, kept off the bottom corners)
             turboGlow = UIB.Img(Safe, "TurboGlow", UISprites.WhiteCircle(), new Color(1f, 0.85f, 0.2f, 0f), false);
-            UIB.At(turboGlow.rectTransform, 1f, 0.22f, -4, 0, 240, 240);
+            UIB.At(turboGlow.rectTransform, 1f, 0f, -4, 15, 240, 240);
             var ring = UIB.Img(Safe, "TurboRing", UISprites.Circle(null, UIC.Dark, UIC.Shade(UIC.Dark, 0.6f), UIC.Navy), Color.white, false);
-            UIB.At(ring.rectTransform, 1f, 0.22f, -24, 0, 190, 190);
+            UIB.At(ring.rectTransform, 1f, 0f, -24, 40, 190, 190);
             turboFill = UIB.Img(ring.transform, "Fill", UISprites.Circle(null, UIC.Lighten(UIC.Gold, 0.3f), UIC.Gold, UIC.Gold), Color.white, false);
             UIB.Stretch(turboFill.rectTransform);
             turboFill.rectTransform.offsetMin = new Vector2(10, 10);
@@ -283,7 +303,7 @@ namespace WhiskerSlope.UI
 
             // quest-complete toast (below the distance + air texts)
             var qt = UIB.Img(Safe, "QuestToast", UISprites.Pill(null, new Color(0.2f, 0.62f, 0.3f, 0.95f), new Color(0.14f, 0.48f, 0.22f, 0.95f), UIC.Navy), Color.white, false);
-            UIB.At(qt.rectTransform, 0.5f, 1f, 0, -350, 900, 100);
+            UIB.At(qt.rectTransform, 0.5f, 1f, 0, -260, 900, 100);
             questToastText = UIB.Txt(qt.transform, "Txt", "", 38, Color.white, TextAnchor.MiddleCenter, true);
             UIB.Stretch(questToastText.rectTransform);
             questToastText.rectTransform.offsetMin = new Vector2(24, 6);
@@ -358,7 +378,7 @@ namespace WhiskerSlope.UI
             finishZ = Mathf.Max(1f, WhiskerSlope.Gameplay.LevelCatalog.Get(i).FinishZ);
             distText.text = "0m";
             airText.gameObject.SetActive(false);
-            float bw = ((RectTransform)bar.transform).rect.width; if (bw <= 1f) bw = 760f;
+            float bw = ((RectTransform)bar.transform).rect.width; if (bw <= 1f) bw = 700f;
             float best = WhiskerSlope.Economy.HomeUpgrades.Best(i);
             bestMark.gameObject.SetActive(best > 0.02f && best < 0.99f);
             bestMark.anchoredPosition = new Vector2(Mathf.Lerp(30f, bw - 30f, best), 0f);
@@ -434,7 +454,7 @@ namespace WhiskerSlope.UI
         void SetPaw(float p)
         {
             float w = ((RectTransform)bar.transform).rect.width;
-            if (w <= 1f) w = 760f;
+            if (w <= 1f) w = 700f;
             paw.anchoredPosition = new Vector2(Mathf.Lerp(30f, w - 30f, Mathf.Clamp01(p)), 0);
         }
 

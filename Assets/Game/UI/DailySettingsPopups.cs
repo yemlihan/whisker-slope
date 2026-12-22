@@ -15,7 +15,7 @@ namespace WhiskerSlope.UI
         protected override void Build(RectTransform card)
         {
             var title = UIB.Banner(card, "Title", "daily.title", 760, 130, UIC.Purple, 58);
-            UIB.At(title.rectTransform, 0.5f, 1f, 0, 55, 760, 130);
+            UIB.At(title.rectTransform, 0.5f, 1f, 0, 55, 760, 120);
             var close = GlossyButton.Create(card, "Close", BtnColor.Red, null, 100, 100, 40, "x", Close, false);
             UIB.At(close.GetComponent<RectTransform>(), 1f, 1f, 10, 30, 100, 100);
 
@@ -32,7 +32,7 @@ namespace WhiskerSlope.UI
                 float cy = -160f - row * (ch + gap);
                 MakeDay(card, i, cx, cy, cw, ch, today, can);
             }
-            MakeDay(card, 6, 0f, -160f - 2f * (ch + gap), cw * 3f + gap * 2f, 230f, today, can);
+            MakeDay(card, 6, 0f, -160f - 2f * (ch + gap), cw * 3f + gap * 2f, 200f, today, can);
 
             var claim = GlossyButton.Create(card, "Claim", BtnColor.Green, can ? "daily.claim" : "daily.claimed", 700, 150, 60, null, DoClaim, false);
             UIB.At(claim.GetComponent<RectTransform>(), 0.5f, 0f, 0, 215, 700, 150);
@@ -53,7 +53,7 @@ namespace WhiskerSlope.UI
             UIB.At(p.rectTransform, 0.5f, 1f, cx, cy, w, h);
             p.rectTransform.pivot = new Vector2(0.5f, 1f);
             var dt = UIB.LText(p.transform, "Day", "daily.day", 34, UIC.Navy, TextAnchor.MiddleCenter, false, i + 1);
-            UIB.At(dt.GetComponent<RectTransform>(), 0.5f, 1f, 0, -10, w - 20, 56);
+            UIB.At(dt.GetComponent<RectTransform>(), 0.5f, 1f, 0, -8, w - 100, 44);
 
             string kind = "coin";
             int amount = 0;
@@ -63,15 +63,22 @@ namespace WhiskerSlope.UI
                 kind = rw.type == CurrencyType.Gem ? "gem" : "coin";
                 amount = rw.amount;
             }
-            float isz = (i == 6) ? 120f : 96f;
-            var ic = UIIcons.Make(kind, p.transform, isz);
-            UIB.At(ic, 0.5f, 0.5f, 0, 10, isz, isz);
-            var at = UIB.Txt(p.transform, "Amt", amount.ToString(), 40, Color.white, TextAnchor.MiddleCenter, true);
-            UIB.At(at.rectTransform, 0.5f, 0f, 0, 14, w - 20, 60);
             if (i == 6)
             {
-                var bp = UIB.LText(p.transform, "Big", "daily.big_prize", 34, UIC.Red, TextAnchor.MiddleCenter, false);
-                UIB.At(bp.GetComponent<RectTransform>(), 0.5f, 1f, 0, -62, w - 20, 50);
+                // wide tile: icon left, amount right, labels stacked on top (no overlaps)
+                var ic7 = UIIcons.Make(kind, p.transform, 110);
+                UIB.At(ic7, 0.5f, 0f, -170, 24, 110, 110);
+                var at7 = UIB.Txt(p.transform, "Amt", amount.ToString(), 56, Color.white, TextAnchor.MiddleCenter, true);
+                UIB.At(at7.rectTransform, 0.5f, 0f, 90, 34, 420, 90);
+                var bp = UIB.LText(p.transform, "Big", "daily.big_prize", 32, UIC.Red, TextAnchor.MiddleCenter, false);
+                UIB.At(bp.GetComponent<RectTransform>(), 0.5f, 1f, 0, -52, w - 200, 44);
+            }
+            else
+            {
+                var ic = UIIcons.Make(kind, p.transform, 96);
+                UIB.At(ic, 0.5f, 0.5f, 0, 0, 96, 96);
+                var at = UIB.Txt(p.transform, "Amt", amount.ToString(), 40, Color.white, TextAnchor.MiddleCenter, true);
+                UIB.At(at.rectTransform, 0.5f, 0f, 0, 14, w - 20, 60);
             }
             if (!claimed && !isToday)
             {
@@ -89,8 +96,33 @@ namespace WhiskerSlope.UI
         {
             if (busy || ServicesExt.Daily == null || !ServicesExt.Daily.CanClaim) return;
             busy = true;
+            var rd = BuildReward(1);
             ServicesExt.Daily.Claim(false);
+            var root = ui;
             Close();
+            if (root != null) root.OpenPopup<RewardPopup>(rd);
+        }
+
+        RewardData BuildReward(int mult)
+        {
+            var rd = new RewardData();
+            var daily = ServicesExt.Daily;
+            if (daily == null) return rd;
+            int idx = Mathf.Clamp(daily.TodayIndex, 0, 6);
+            var rw = daily.RewardFor(idx);
+            if (idx == 6)
+            {
+                // big prize: coins bonus is the main line, gems the extra line
+                rd.kind = "coin";
+                rd.amount = WhiskerSlope.Meta.DailyReward.BigPrizeBonusCoins * mult;
+                rd.gems = rw.amount * mult;
+            }
+            else
+            {
+                rd.kind = rw.type == CurrencyType.Gem ? "gem" : "coin";
+                rd.amount = rw.amount * mult;
+            }
+            return rd;
         }
 
         void DoDouble()
@@ -99,12 +131,19 @@ namespace WhiskerSlope.UI
             busy = true;
             Services.Ads.ShowRewarded("daily_double", ok =>
             {
-                if (ok && ServicesExt.Daily != null && ServicesExt.Daily.CanClaim) ServicesExt.Daily.Claim(true);
+                RewardData rd = null;
+                var root = UIRoot.Instance;
+                if (ok && ServicesExt.Daily != null && ServicesExt.Daily.CanClaim)
+                {
+                    rd = BuildReward(2);
+                    ServicesExt.Daily.Claim(true);
+                }
                 if (this != null)
                 {
                     if (ok) Close();
                     else busy = false;
                 }
+                if (rd != null && root != null) root.OpenPopup<RewardPopup>(rd);
             });
         }
     }
@@ -115,38 +154,53 @@ namespace WhiskerSlope.UI
         readonly List<string> codes = new List<string>();
         readonly List<GlossyButton> langButtons = new List<GlossyButton>();
 
-        protected override Vector2 CardSize { get { return new Vector2(960, 1640); } }
+        protected override Vector2 CardSize { get { return new Vector2(960, 1500); } }
+
+        static readonly Color RowTop = new Color(0.97f, 0.98f, 1f, 1f);
+        static readonly Color RowBottom = new Color(0.86f, 0.91f, 0.98f, 1f);
+
+        RectTransform RowPanel(RectTransform card, string name, float y, float h, string iconKind, Color iconColor)
+        {
+            var p = UIB.Img(card, name, UISprites.Rounded(null, RowTop, RowBottom, UIC.Navy), Color.white, false);
+            UIB.At(p.rectTransform, 0.5f, 1f, 0, y, 840, h);
+            var disc = UIB.Img(p.transform, "IconBg", UISprites.FlatCircle(iconColor), Color.white, false);
+            UIB.At(disc.rectTransform, 0f, 1f, 24, -(h - 76f) * 0.5f, 76, 76);
+            var ic = UIIcons.Make(iconKind, disc.transform, 48);
+            UIB.At(ic, 0.5f, 0.5f, 0, 0, 48, 48);
+            return p.rectTransform;
+        }
 
         protected override void Build(RectTransform card)
         {
             var save = Services.Save != null ? Services.Save.Data : null;
-            var title = UIB.Banner(card, "Title", "settings.title", 640, 140, UIC.Blue, 70);
-            UIB.At(title.rectTransform, 0.5f, 1f, 0, 60, 640, 140);
+            var title = UIB.Banner(card, "Title", "settings.title", 600, 120, UIC.Blue, UIType.H1);
+            UIB.At(title.rectTransform, 0.5f, 1f, 0, 55, 600, 120);
             var close = GlossyButton.Create(card, "Close", BtnColor.Red, null, 100, 100, 40, "x", Close, false);
             UIB.At(close.GetComponent<RectTransform>(), 1f, 1f, 10, 30, 100, 100);
 
-            float y = -130f;
-            ToggleRow(card, "settings.music", save != null && save.musicOn, y, v => { if (save != null) { save.musicOn = v; Services.Save.Save(); } });
-            y -= 110f;
-            ToggleRow(card, "settings.sound", save != null && save.soundOn, y, v => { if (save != null) { save.soundOn = v; Services.Save.Save(); } });
-            y -= 110f;
-            ToggleRow(card, "settings.vibration", save != null && save.vibrationOn, y, v => { if (save != null) { save.vibrationOn = v; Services.Save.Save(); } });
-            y -= 120f;
+            float y = -110f;
+            ToggleRow(card, "settings.music", "play", UIC.Purple, save != null && save.musicOn, y, v => { if (save != null) { save.musicOn = v; Services.Save.Save(); } });
+            y -= 118f;
+            ToggleRow(card, "settings.sound", "bolt", UIC.Orange, save != null && save.soundOn, y, v => { if (save != null) { save.soundOn = v; Services.Save.Save(); } });
+            y -= 118f;
+            ToggleRow(card, "settings.vibration", "paw", UIC.Green, save != null && save.vibrationOn, y, v => { if (save != null) { save.vibrationOn = v; Services.Save.Save(); } });
+            y -= 134f;
 
-            var sl = UIB.LText(card, "SensLabel", "settings.sensitivity", 44, UIC.Navy, TextAnchor.MiddleLeft, false);
-            UIB.At(sl.GetComponent<RectTransform>(), 0.5f, 1f, 0, y, 820, 60);
-            UIB.MirrorIfRtl(sl.GetComponent<RectTransform>());
-            y -= 80f;
-            var slider = SliderW.Create(card, "Sens", 780, 36, save != null ? save.controlSensitivity : 0.5f);
-            UIB.At(slider.GetComponent<RectTransform>(), 0.5f, 1f, 0, y, 780, 36);
+            // sensitivity: label row + slider
+            var sp = RowPanel(card, "SensRow", y, 160, "gear", UIC.Blue);
+            var sl = UIB.LText(sp, "SensLabel", "settings.sensitivity", UIType.Body, UIC.Navy, TextAnchor.MiddleLeft, false);
+            UIB.At(sl.GetComponent<RectTransform>(), 0f, 1f, 120, -14, 680, 60);
+            var slider = SliderW.Create(sp, "Sens", 700, 36, save != null ? save.controlSensitivity : 0.5f);
+            UIB.At(slider.GetComponent<RectTransform>(), 0.5f, 0f, 0, 32, 700, 36);
             slider.Value = save != null ? save.controlSensitivity : 0.5f;
             slider.OnChanged = v => { if (save != null) { save.controlSensitivity = v; Services.Save.Save(); } };
-            y -= 80f;
+            if (UIB.Rtl) UIB.MirrorIfRtl(sl.GetComponent<RectTransform>());
+            y -= 184f;
 
-            var ll = UIB.LText(card, "LangLabel", "settings.language", 44, UIC.Navy, TextAnchor.MiddleLeft, false);
-            UIB.At(ll.GetComponent<RectTransform>(), 0.5f, 1f, 0, y, 820, 60);
+            var ll = UIB.LText(card, "LangLabel", "settings.language", UIType.Body, UIC.Navy, TextAnchor.MiddleLeft, false);
+            UIB.At(ll.GetComponent<RectTransform>(), 0.5f, 1f, 0, y, 820, 56);
             UIB.MirrorIfRtl(ll.GetComponent<RectTransform>());
-            y -= 70f;
+            y -= 66f;
 
             // language list
             if (Services.Loc != null && Services.Loc.SupportedLanguages != null && Services.Loc.SupportedLanguages.Count > 0)
@@ -157,44 +211,45 @@ namespace WhiskerSlope.UI
 
             var sr = UIB.Scroll(card, "Langs", true);
             var srt = sr.GetComponent<RectTransform>();
-            UIB.At(srt, 0.5f, 1f, 0, y, 820, 560);
+            UIB.At(srt, 0.5f, 1f, 0, y, 840, 500);
             srt.pivot = new Vector2(0.5f, 1f);
-            var bg = UIB.Img(srt, "ListBg", UISprites.Rounded(null, new Color(0.9f, 0.93f, 0.98f, 1f), new Color(0.84f, 0.88f, 0.95f, 1f), UIC.Navy), Color.white, false);
+            var bg = UIB.Img(srt, "ListBg", UISprites.Rounded(null, RowTop, RowBottom, UIC.Navy), Color.white, false);
             UIB.Stretch(bg.rectTransform);
             bg.rectTransform.SetAsFirstSibling();
-            float rowH = 84f;
+            float rowH = 80f;
             sr.content.sizeDelta = new Vector2(0, codes.Count * (rowH + 8f) + 8f);
             for (int i = 0; i < codes.Count; i++)
             {
                 string code = codes[i];
-                var b = GlossyButton.Create(sr.content, "L_" + code, BtnColor.Gray, null, 760, rowH, 40, null, () => PickLang(code), false);
+                var b = GlossyButton.Create(sr.content, "L_" + code, BtnColor.Gray, null, 780, rowH, 38, null, () => PickLang(code), false);
                 var brt = b.GetComponent<RectTransform>();
                 brt.anchorMin = new Vector2(0.5f, 1f);
                 brt.anchorMax = new Vector2(0.5f, 1f);
                 brt.pivot = new Vector2(0.5f, 1f);
                 brt.anchoredPosition = new Vector2(0, -8f - i * (rowH + 8f));
-                brt.sizeDelta = new Vector2(760, rowH);
-                var lt = UIB.LText(b.transform, "Label", "lang." + code, 40, Color.white, TextAnchor.MiddleCenter, true);
+                brt.sizeDelta = new Vector2(780, rowH);
+                var lt = UIB.LText(b.transform, "Label", "lang." + code, 38, Color.white, TextAnchor.MiddleCenter, true);
                 UIB.Stretch(lt.GetComponent<RectTransform>());
                 langButtons.Add(b);
             }
             RefreshLangs();
 
             // bottom buttons
-            var priv = GlossyButton.Create(card, "Privacy", BtnColor.Blue, "settings.privacy", 270, 120, 32, null, () => Application.OpenURL("https://example.com/privacy"), false); // TODO: real privacy policy URL
-            UIB.At(priv.GetComponent<RectTransform>(), 0.5f, 0f, -290, 50, 270, 120);
-            var rest = GlossyButton.Create(card, "Restore", BtnColor.Orange, "settings.restore", 270, 120, 32, null, DoRestore, false);
-            UIB.At(rest.GetComponent<RectTransform>(), 0.5f, 0f, 0, 50, 270, 120);
-            var sup = GlossyButton.Create(card, "Support", BtnColor.Blue, "settings.support", 270, 120, 32, null, () => Application.OpenURL("https://example.com/support"), false); // TODO: real support URL
-            UIB.At(sup.GetComponent<RectTransform>(), 0.5f, 0f, 290, 50, 270, 120);
+            var priv = GlossyButton.Create(card, "Privacy", BtnColor.Blue, "settings.privacy", 270, 110, UIType.Small + 4, null, () => Application.OpenURL("https://example.com/privacy"), false); // TODO: real privacy policy URL
+            UIB.At(priv.GetComponent<RectTransform>(), 0.5f, 0f, -290, 40, 270, 110);
+            var rest = GlossyButton.Create(card, "Restore", BtnColor.Orange, "settings.restore", 270, 110, UIType.Small + 4, null, DoRestore, false);
+            UIB.At(rest.GetComponent<RectTransform>(), 0.5f, 0f, 0, 40, 270, 110);
+            var sup = GlossyButton.Create(card, "Support", BtnColor.Blue, "settings.support", 270, 110, UIType.Small + 4, null, () => Application.OpenURL("https://example.com/support"), false); // TODO: real support URL
+            UIB.At(sup.GetComponent<RectTransform>(), 0.5f, 0f, 290, 40, 270, 110);
         }
 
-        void ToggleRow(RectTransform card, string key, bool initial, float y, Action<bool> onChange)
+        void ToggleRow(RectTransform card, string key, string iconKind, Color iconColor, bool initial, float y, Action<bool> onChange)
         {
-            var lt = UIB.LText(card, "Row_" + key, key, 50, UIC.Navy, TextAnchor.MiddleLeft, false);
-            UIB.At(lt.GetComponent<RectTransform>(), 0.5f, 1f, -110, y, 560, 90);
-            var tg = ToggleW.Create(card, "Tg_" + key, 170, 84, initial);
-            UIB.At(tg.GetComponent<RectTransform>(), 0.5f, 1f, 290, y - 3, 170, 84);
+            var p = RowPanel(card, "Row_" + key, y, 104, iconKind, iconColor);
+            var lt = UIB.LText(p, "Label", key, UIType.Body, UIC.Navy, TextAnchor.MiddleLeft, false);
+            UIB.At(lt.GetComponent<RectTransform>(), 0f, 0.5f, 120, 0, 480, 80);
+            var tg = ToggleW.Create(p, "Tg_" + key, 150, 76, initial);
+            UIB.At(tg.GetComponent<RectTransform>(), 1f, 0.5f, -28, 0, 150, 76);
             tg.OnChanged = onChange;
             if (UIB.Rtl)
             {

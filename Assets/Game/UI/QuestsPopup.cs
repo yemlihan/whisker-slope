@@ -9,13 +9,13 @@ namespace WhiskerSlope.UI
     public class QuestsPopup : PopupBase
     {
         RectTransform list;
-        protected override Vector2 CardSize { get { return new Vector2(1000, 1200); } }
+        protected override Vector2 CardSize { get { return new Vector2(1000, 1160); } }
 
         protected override void Build(RectTransform card)
         {
             Quests.EnsureToday();
-            var title = UIB.Banner(card, "Title", "quests.title", 860, 140, UIC.Green, 62);
-            UIB.At(title.rectTransform, 0.5f, 1f, 0, 65, 860, 140);
+            var title = UIB.Banner(card, "Title", "quests.title", 760, 120, UIC.Green, 62);
+            UIB.At(title.rectTransform, 0.5f, 1f, 0, 55, 760, 120);
             var close = GlossyButton.Create(card, "Close", BtnColor.Red, null, 100, 100, 40, "x", Close, false);
             UIB.At(close.GetComponent<RectTransform>(), 1f, 1f, 10, 30, 100, 100);
 
@@ -27,39 +27,42 @@ namespace WhiskerSlope.UI
         void Fill()
         {
             for (int i = list.childCount - 1; i >= 0; i--) Destroy(list.GetChild(i).gameObject);
-            for (int i = 0; i < Quests.Count; i++) Row(i, -i * 330f);
+            for (int i = 0; i < Quests.Count; i++) Row(i, -i * 316f);
         }
 
         void Row(int i, float y)
         {
             Quests.Def q = Quests.Get(i);
-            int prog = Quests.Progress(i);
+            int prog = Mathf.Min(Quests.Progress(i), q.target);
             bool done = prog >= q.target;
             bool claimed = Quests.IsClaimed(i);
 
-            var p = UIB.Img(list, "Quest" + i, UISprites.CreamPanel(), Color.white, false);
-            UIB.At(p.rectTransform, 0.5f, 1f, 0, y, 900, 300);
+            Color baseC = claimed ? new Color(0.84f, 0.88f, 0.86f, 1f) : (done ? new Color(0.86f, 0.97f, 0.78f, 1f) : UIC.Cream);
+            var p = UIB.Img(list, "Quest" + i, UISprites.Rounded(null, UIC.Lighten(baseC, 0.2f), UIC.Shade(baseC, 0.94f), done && !claimed ? UIC.Green : UIC.Navy), Color.white, false);
+            UIB.At(p.rectTransform, 0.5f, 1f, 0, y, 900, 290);
 
-            var ic = UIIcons.Make(Quests.IconFor(q.type), p.transform, 110);
-            UIB.At(ic, 0f, 1f, 30, -30, 110, 110);
+            var disc = UIB.Img(p.transform, "IconBg", UISprites.FlatCircle(done ? UIC.Green : UIC.Blue), Color.white, false);
+            UIB.At(disc.rectTransform, 0f, 0.5f, 30, 0, 130, 130);
+            var ic = UIIcons.Make(Quests.IconFor(q.type), disc.transform, 84);
+            UIB.At(ic, 0.5f, 0.5f, 0, 0, 84, 84);
 
-            var desc = UIB.Txt(p.transform, "Desc", Quests.Describe(i), 42, UIC.Navy, TextAnchor.MiddleLeft, false);
-            UIB.At(desc.rectTransform, 0f, 1f, 170, -24, 480, 100);
+            var desc = UIB.Txt(p.transform, "Desc", Quests.Describe(i), UIType.Label, UIC.Navy, TextAnchor.MiddleLeft, false);
+            UIB.At(desc.rectTransform, 0f, 1f, 190, -26, 440, 100);
 
-            var bar = ProgressBar.Create(p.transform, "Bar", 480, 56, done ? UIC.Green : UIC.Blue);
-            UIB.At(bar.GetComponent<RectTransform>(), 0f, 0f, 170, 40, 480, 56);
+            var bar = ProgressBar.Create(p.transform, "Bar", 440, 52, done ? UIC.Green : UIC.Blue);
+            UIB.At(bar.GetComponent<RectTransform>(), 0f, 0f, 190, 44, 440, 52);
             bar.Value = prog / (float)Mathf.Max(1, q.target);
-            var bt = UIB.Txt(bar.transform, "Count", prog + "/" + q.target, 34, Color.white, TextAnchor.MiddleCenter, true);
+            var bt = UIB.Txt(bar.transform, "Count", prog + "/" + q.target, UIType.Small, Color.white, TextAnchor.MiddleCenter, true);
             UIB.Stretch(bt.rectTransform);
 
-            var ri = UIIcons.Make(q.gems ? "gem" : "coin", p.transform, 60);
-            UIB.At(ri, 1f, 1f, -190, -30, 60, 60);
-            var rt = UIB.Txt(p.transform, "Reward", "+" + q.reward, 46, UIC.Navy, TextAnchor.MiddleLeft, false);
-            UIB.At(rt.rectTransform, 1f, 1f, -125, -30, 110, 60);
+            var ri = UIIcons.Make(q.gems ? "gem" : "coin", p.transform, 56);
+            UIB.At(ri, 1f, 1f, -150, -30, 56, 56);
+            var rt = UIB.Txt(p.transform, "Reward", "+" + q.reward, UIType.Body, UIC.Navy, TextAnchor.MiddleLeft, false);
+            UIB.At(rt.rectTransform, 1f, 1f, -90, -30, 80, 56);
 
             int idx = i;
-            var btn = GlossyButton.Create(p.transform, "Claim", claimed || !done ? BtnColor.Gray : BtnColor.Green, claimed ? "quests.done" : "quests.claim", 240, 100, 36, null, () => OnClaim(idx), false);
-            UIB.At(btn.GetComponent<RectTransform>(), 1f, 0f, -30, 36, 240, 100);
+            var btn = GlossyButton.Create(p.transform, "Claim", claimed || !done ? BtnColor.Gray : BtnColor.Green, claimed ? "quests.done" : "quests.claim", 220, 100, UIType.ButtonSmall, null, () => OnClaim(idx), false);
+            UIB.At(btn.GetComponent<RectTransform>(), 1f, 0f, -24, 34, 220, 100);
             btn.Interactable = done && !claimed;
             if (done && !claimed) btn.Pulse = true;
         }
@@ -69,8 +72,8 @@ namespace WhiskerSlope.UI
             if (!Quests.Claim(i)) return;
             Sfx.Play("reward");
             Quests.Def q = Quests.Get(i);
-            ui.Toast(Services.T(q.gems ? "reward.gems" : "reward.coins", q.reward));
             Fill();
+            ui.OpenPopup<RewardPopup>(new RewardData { kind = q.gems ? "gem" : "coin", amount = q.reward });
         }
     }
 }

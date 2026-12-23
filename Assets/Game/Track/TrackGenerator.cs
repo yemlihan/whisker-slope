@@ -124,6 +124,13 @@ namespace WhiskerSlope.Track
             }
         }
 
+        static GameObject Meadow(GameObject g, Color tint)
+        {
+            Material m = Terrain.FlatMat(tint);
+            if (m != null) g.GetComponent<MeshRenderer>().sharedMaterial = m;
+            return g;
+        }
+
         // ---------- building ----------
         void BuildChunk(int idx)
         {
@@ -284,8 +291,8 @@ namespace WhiskerSlope.Track
                 case "blk_road": return Art.Block(key, Art.Rgb(78, 84, 106));
                 case "blk_walk": return Art.Block(key, Art.Rgb(246, 249, 255));
                 case "blk_ground": return Art.Block(key, Art.Rgb(224, 234, 250));
-                case "blk_walk1": return Art.Block(key, Art.Rgb(132, 186, 96));
-                case "blk_ground1": return Art.Block(key, Art.Rgb(86, 158, 78));
+                case "blk_walk1": return Meadow(Art.Block(key, Art.Rgb(132, 186, 96)), new Color(1.0f, 1.0f, 0.92f));
+                case "blk_ground1": return Meadow(Art.Block(key, Art.Rgb(86, 158, 78)), new Color(0.82f, 0.9f, 0.7f));
                 case "blk_dash": return Art.Block(key, Art.Rgb(255, 245, 215));
                 case "blk_floor": return Art.Block(key, Art.Rgb(196, 150, 104));
                 case "blk_wall": return Art.Block(key, Art.Rgb(250, 236, 214));

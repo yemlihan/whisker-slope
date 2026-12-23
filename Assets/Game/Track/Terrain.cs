@@ -27,7 +27,7 @@ namespace WhiskerSlope.Track
             float rockT = Mathf.Clamp01((disp - 8f) / 6f);
             Color a, b, r;
             if (world == 2) { a = new Color(0.96f, 0.98f, 1f); b = new Color(0.78f, 0.86f, 0.95f); r = new Color(0.52f, 0.55f, 0.62f); }
-            else { a = new Color(0.34f, 0.62f, 0.20f); b = new Color(0.66f, 0.38f, 0.20f); r = new Color(0.58f, 0.34f, 0.22f); }
+            else { a = new Color(0.34f, 0.62f, 0.20f); b = new Color(0.66f, 0.38f, 0.20f); r = new Color(0.52f, 0.48f, 0.45f); }
             Color c = Color.Lerp(a, b, dirt);
             c = Color.Lerp(c, r, rockT);
             float shade = 0.9f + 0.2f * Mathf.PerlinNoise(zw * 0.25f, d * 0.25f + side);
@@ -82,8 +82,30 @@ namespace WhiskerSlope.Track
                 if (sh == null) sh = Shader.Find("Universal Render Pipeline/Unlit");
                 mat = new Material(sh);
                 if (mat.HasProperty("_BaseColor")) mat.SetColor("_BaseColor", Color.white);
+                Tex(mat, 1f);
             }
             return mat;
+        }
+
+        static Material flat;
+        /// Same textured meadow look for the flat road/side blocks (no vertex colours).
+        public static Material FlatMat(Color tint)
+        {
+            Shader sh = Shader.Find("Whisker Slope/Terrain");
+            if (sh == null) return null;
+            Material m = new Material(sh);
+            m.SetColor("_BaseColor", tint);
+            Tex(m, 0f);
+            return m;
+        }
+
+        static void Tex(Material m, float useVC)
+        {
+            Texture2D g = Resources.Load<Texture2D>("Art/Tex/MeadowGrass");
+            Texture2D d = Resources.Load<Texture2D>("Art/Tex/MeadowMud");
+            if (m.HasProperty("_Grass") && g != null) m.SetTexture("_Grass", g);
+            if (m.HasProperty("_Mud") && d != null) m.SetTexture("_Mud", d);
+            if (m.HasProperty("_UseVC")) m.SetFloat("_UseVC", useVC);
         }
     }
 }

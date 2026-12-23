@@ -14,7 +14,7 @@ namespace WhiskerSlope.Track
         static readonly string[][] Trees =
         {
             new[] { "wt_c1", "wt_c2", "wt_c3" },
-            new[] { "wt_c1", "wt_c2", "wt_c3" },
+            new[] { "wt_k1", "wt_k2", "wt_k3", "wt_k1" },      // summer mountain: the real Conifers [BOTD] pines
             new[] { "wt_k1", "wt_k2", "wt_k3" },
             null
         };

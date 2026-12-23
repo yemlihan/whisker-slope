@@ -40,10 +40,10 @@ namespace WhiskerSlope.EditorTools
             new object[] { "wg_2", "SM_Grass2", 0.9f, 0f, 0f },
             new object[] { "wg_3", "SM_Grass3", 0.9f, 0f, 0f },
             // world 2: snow mountain (grey rocks; conifers are built from meshes below)
-            new object[] { "wr_g1", "SM_CliffStone_L6_SS_Grey", 4f, 7f, 7f },
-            new object[] { "wr_g2", "SM_CliffStone_L7_SS_Grey", 5f, 8f, 8f },
-            new object[] { "wr_g3", "SM_CliffStone_L8_SS_Grey", 6f, 9f, 9f },
-            new object[] { "wr_g4", "SM_CliffStone_L9_SS_Grey", 7f, 10f, 10f },
+            new object[] { "wr_g1", "SM_CliffStone_L6_SS_Grey Variant", 4f, 7f, 7f },
+            new object[] { "wr_g2", "SM_CliffStone_L7_SS_Grey Variant", 5f, 8f, 8f },
+            new object[] { "wr_g3", "SM_CliffStone_L8_SS_Grey Variant", 6f, 9f, 9f },
+            new object[] { "wr_g4", "SM_CliffStone_L9_SS_Grey Variant", 7f, 10f, 10f },
             // world 3: bathroom (Apartment Kit), scaled up so the cat feels small
             new object[] { "wi_toilet", "RR_Toilet_01", 2.4f, 0f, 0f },
             new object[] { "wi_sink", "RR_Sink_01", 2.6f, 0f, 0f },
@@ -102,6 +102,31 @@ namespace WhiskerSlope.EditorTools
             EditorUtility.SetDirty(reg);
             AssetDatabase.SaveAssets();
             Debug.Log("[WorldArt] done: " + ok + " prefabs");
+        }
+
+        [MenuItem("Whisker Slope/Preview world art")]
+        public static void Preview()
+        {
+            ArtRegistry reg = AssetDatabase.LoadAssetAtPath<ArtRegistry>("Assets/Game/Resources/ArtRegistry.asset");
+            GameObject old = GameObject.Find("WS_Preview");
+            if (old != null) Object.DestroyImmediate(old);
+            GameObject root = new GameObject("WS_Preview");
+            string[] rows = { "wb_c", "wt_c", "wr_m", "wg_", "wt_k", "wr_g", "wi_" };
+            for (int r = 0; r < rows.Length; r++)
+            {
+                float x = 0f;
+                foreach (ArtSlot sl in reg.props)
+                {
+                    if (sl == null || sl.prefab == null || !sl.id.StartsWith(rows[r])) continue;
+                    GameObject g = (GameObject)PrefabUtility.InstantiatePrefab(sl.prefab);
+                    g.transform.SetParent(root.transform, false);
+                    g.transform.position = new Vector3(x, 0f, -r * 14f);
+                    x += 12f;
+                }
+            }
+            Selection.activeGameObject = root;
+            SceneView sv = SceneView.lastActiveSceneView;
+            if (sv != null) { sv.LookAt(new Vector3(50f, 5f, -40f), Quaternion.Euler(35f, 0f, 0f), 75f); sv.Repaint(); }
         }
 
         static void Save(ArtRegistry reg, string key, GameObject root, GameObject inst, float h, float maxW, float maxD)

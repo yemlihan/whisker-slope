@@ -255,7 +255,7 @@ namespace WhiskerSlope.Track
             if (lv.KindAt(idx) == SegKind.Room) return;      // walls of the room, no street scenery
             System.Random rng = new System.Random(idx * 1013 + 5 + lv.seed * 17);
             float rh = lv.roadWidth * 0.5f;
-            int w = LevelData.World(lv.index);
+            int w = LevelCatalog.World(lv.index);
             string[] wb = WorldArt.BuildingsOf(w), wt = WorldArt.TreesOf(w), wr = WorldArt.RocksOf(w), ws = WorldArt.SmallOf(w);
             for (int s = -1; s <= 1; s += 2)
             {

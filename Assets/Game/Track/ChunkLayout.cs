@@ -255,21 +255,38 @@ namespace WhiskerSlope.Track
             if (lv.KindAt(idx) == SegKind.Room) return;      // walls of the room, no street scenery
             System.Random rng = new System.Random(idx * 1013 + 5 + lv.seed * 17);
             float rh = lv.roadWidth * 0.5f;
+            int w = LevelData.World(lv.index);
+            string[] wb = WorldArt.BuildingsOf(w), wt = WorldArt.TreesOf(w), wr = WorldArt.RocksOf(w), ws = WorldArt.SmallOf(w);
             for (int s = -1; s <= 1; s += 2)
             {
                 float side = s;
-                Add(l, "lamp", side * (rh + 0.8f), 6f, 0f, 1f, 1f, 0f, true);
-                Add(l, "lamp", side * (rh + 0.8f), 18f, 0f, 1f, 1f, 0f, true);
-                if (rng.NextDouble() < 0.7) Add(l, "tree", side * (rh + 3.0f), R(rng, 2f, 22f), 0f, 1f, 1f, 0f, true);
-                if (rng.NextDouble() < 0.4)
-                    Add(l, sideProps[rng.Next(sideProps.Length)], side * (rh + 2f), R(rng, 2f, 22f), 0f, 1f, 1f, -side * 90f, true);
-                for (int k = 0; k < 2; k++)
+                if (w == 0 || (wb == null && wr == null && ws == null))
                 {
-                    string b = buildings[rng.Next(buildings.Length)];
-                    ArtInfo info = Art.Info(b);
-                    float x = side * (rh + 4f + info.half.z + 0.2f);
-                    Add(l, b, x, 6f + 12f * k, 0f, 1f, 1f, side < 0f ? 90f : -90f, true);
+                    Add(l, "lamp", side * (rh + 0.8f), 6f, 0f, 1f, 1f, 0f, true);
+                    Add(l, "lamp", side * (rh + 0.8f), 18f, 0f, 1f, 1f, 0f, true);
+                    string tk = (wt != null && w == 0) ? wt[rng.Next(wt.Length)] : "tree";
+                    if (rng.NextDouble() < 0.7) Add(l, tk, side * (rh + 3.0f), R(rng, 2f, 22f), 0f, 1f, 1f, 0f, true);
+                    if (rng.NextDouble() < 0.4)
+                        Add(l, sideProps[rng.Next(sideProps.Length)], side * (rh + 2f), R(rng, 2f, 22f), 0f, 1f, 1f, -side * 90f, true);
+                    for (int k = 0; k < 2; k++)
+                    {
+                        string b = wb != null ? wb[rng.Next(wb.Length)] : buildings[rng.Next(buildings.Length)];
+                        float hz = wb != null ? 4f : Art.Info(b).half.z;
+                        float x = side * (rh + 4f + hz + 0.2f);
+                        Add(l, b, x, 6f + 12f * k, 0f, 1f, 1f, side < 0f ? 90f : -90f, true);
+                    }
+                    continue;
                 }
+                // mountain and bathroom worlds: rocks / trees / small props on both sides
+                if (wr != null)
+                    for (int k = 0; k < 2; k++)
+                        Add(l, wr[rng.Next(wr.Length)], side * (rh + 4.5f + (float)rng.NextDouble() * 3f), 4f + 12f * k + R(rng, -2f, 2f), 0f, 1f, 1f, R(rng, 0f, 360f), true);
+                if (wt != null)
+                    for (int k = 0; k < 2; k++)
+                        if (rng.NextDouble() < 0.8) Add(l, wt[rng.Next(wt.Length)], side * (rh + 2.5f + (float)rng.NextDouble() * 3f), R(rng, 1f, 23f), 0f, 1f, 1f, R(rng, 0f, 360f), true);
+                if (ws != null)
+                    for (int k = 0; k < 3; k++)
+                        if (rng.NextDouble() < (w == 3 ? 0.9 : 0.8)) Add(l, ws[rng.Next(ws.Length)], side * (rh + (w == 3 ? 3f : 1.5f) + (float)rng.NextDouble() * 2f), R(rng, 1f, 23f), 0f, 1f, 1f, w == 3 ? -side * 90f : R(rng, 0f, 360f), true);
             }
         }
     }

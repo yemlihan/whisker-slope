@@ -353,6 +353,7 @@ namespace WhiskerSlope.Gameplay
 
         public static ArtInfo Info(string kind)
         {
+            if (kind.StartsWith("wb_")) return I(ObstacleKind.Decor, 5.5f, 5f, 4f, 0f, false);
             switch (kind)
             {
                 case ArtKind.Box: return I(ObstacleKind.Solid, 0.6f, 0.6f, 0.6f, 0.6f, false);

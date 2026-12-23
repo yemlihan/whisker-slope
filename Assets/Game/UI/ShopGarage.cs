@@ -92,6 +92,12 @@ namespace WhiskerSlope.UI
                     cat.offsetMax = Vector2.zero;
                 }
             }
+            else if (Resources.Load<Sprite>("UI/icon_" + id) != null)
+            {
+                var im = UIB.Img(root, "costumeArt", Resources.Load<Sprite>("UI/icon_" + id), Color.white, false);
+                im.preserveAspect = true;
+                UIB.Stretch(im.rectTransform);
+            }
             else
             {
                 var cat = UIIcons.Make("cat", root, size);

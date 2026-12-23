@@ -44,6 +44,8 @@
     {"k":"item.cos_chef","v":"Chef Hat"},
     {"k":"item.cos_sunglasses","v":"Sunglasses"},
     {"k":"item.cos_scarf_blue","v":"Blue Scarf"},
+    {"k":"item.cos_goggles","v":"Ski Goggles"},
+    {"k":"item.cos_pirate","v":"Pirate Hat"},
     {"k":"daily.title","v":"Daily Reward"},
     {"k":"daily.day","v":"Day {0}"},
     {"k":"daily.claim","v":"Claim"},

@@ -361,6 +361,14 @@
    "v": "+3% less friction"
   },
   {
+   "k": "cos_goggles.fx",
+   "v": "+4% less friction"
+  },
+  {
+   "k": "cos_pirate.fx",
+   "v": "+8% coins"
+  },
+  {
    "k": "up.income.fx",
    "v": "+{0}% coins"
   },

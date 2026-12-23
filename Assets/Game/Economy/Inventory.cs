@@ -21,6 +21,8 @@ namespace WhiskerSlope.Economy
             _items.Add(Def("cos_chef", ItemType.Costume, 0, 4000, 0, false));
             _items.Add(Def("cos_sunglasses", ItemType.Costume, 0, 5200, 0, false));
             _items.Add(Def("cos_scarf_blue", ItemType.Costume, 0, 3300, 0, false));
+            _items.Add(Def("cos_goggles", ItemType.Costume, 0, 4600, 0, false));
+            _items.Add(Def("cos_pirate", ItemType.Costume, 0, 6500, 0, false));
         }
 
         private static ShopItemDef Def(string id, ItemType type, int gems, int coins, int unlock, bool free)

@@ -361,6 +361,14 @@
    "v": "-%3 sürtünme"
   },
   {
+   "k": "cos_goggles.fx",
+   "v": "-%4 sürtünme"
+  },
+  {
+   "k": "cos_pirate.fx",
+   "v": "+%8 jeton"
+  },
+  {
    "k": "up.income.fx",
    "v": "+%{0} jeton"
   },

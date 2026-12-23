@@ -44,6 +44,8 @@
     {"k":"item.cos_chef","v":"Aşçı Şapkası"},
     {"k":"item.cos_sunglasses","v":"Güneş Gözlüğü"},
     {"k":"item.cos_scarf_blue","v":"Mavi Atkı"},
+    {"k":"item.cos_goggles","v":"Kayak Gözlüğü"},
+    {"k":"item.cos_pirate","v":"Korsan Şapkası"},
     {"k":"daily.title","v":"Günlük Ödül"},
     {"k":"daily.day","v":"{0}. Gün"},
     {"k":"daily.claim","v":"Al"},

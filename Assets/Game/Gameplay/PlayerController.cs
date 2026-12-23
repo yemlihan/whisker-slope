@@ -160,6 +160,7 @@ namespace WhiskerSlope.Gameplay
         {
             if (!running || crashed || finished || dying || turboTimer > 0f || charge < 0.999f) return;
             turboTimer = TurboTime;
+            speed += 6f;                                  // instant kick on top of the current speed
             SetCharge(0f);
             GameEvents.RaiseTurboActive(true);
         }
@@ -211,7 +212,9 @@ namespace WhiskerSlope.Gameplay
             }
             float slopeNow = lv.SlopeAt(z);
             float slopeAcc = grounded ? -slopeNow * SlopeGravity : 0f;      // downhill pulls, uphill drags
-            speed = Mathf.Clamp(speed + (slopeAcc - fr) * dt, 0f, MaxSpeed);
+            // turbo stacks on top of the current speed (cap raised while it runs); afterwards the extra speed bleeds off smoothly
+            float cap = turboTimer > 0f ? MaxSpeed * TurboMult : Mathf.Max(MaxSpeed, speed - 6f * dt);
+            speed = Mathf.Clamp(speed + (slopeAcc - fr) * dt, 0f, cap);
             z += speed * dt;
 
             // lateral

@@ -145,9 +145,10 @@ namespace WhiskerSlope.Track
                 AddTilted(ch, room ? "blk_floor" : "blk_road", 0f, rw, 0.2f, -0.1f, zs, len, h0, hE);
                 if (!room)
                 {
-                    AddTilted(ch, "blk_walk", -(rh + 2f), 4f, 0.3f, 0f, zs, len, h0, hE);
-                    AddTilted(ch, "blk_walk", rh + 2f, 4f, 0.3f, 0f, zs, len, h0, hE);
-                    AddTilted(ch, "blk_ground", 0f, 90f, 0.6f, -0.5f, zs, len, h0, hE);
+                    bool green = WhiskerSlope.Gameplay.LevelCatalog.World(lv.index) == 1;      // summer mountain: grass instead of snow
+                    AddTilted(ch, green ? "blk_walk1" : "blk_walk", -(rh + 2f), 4f, 0.3f, 0f, zs, len, h0, hE);
+                    AddTilted(ch, green ? "blk_walk1" : "blk_walk", rh + 2f, 4f, 0.3f, 0f, zs, len, h0, hE);
+                    AddTilted(ch, green ? "blk_ground1" : "blk_ground", 0f, 90f, 0.6f, -0.5f, zs, len, h0, hE);
                 }
                 else
                 {
@@ -251,6 +252,8 @@ namespace WhiskerSlope.Track
                 case "blk_road": return Art.Block(key, Art.Rgb(78, 84, 106));
                 case "blk_walk": return Art.Block(key, Art.Rgb(246, 249, 255));
                 case "blk_ground": return Art.Block(key, Art.Rgb(224, 234, 250));
+                case "blk_walk1": return Art.Block(key, Art.Rgb(132, 186, 96));
+                case "blk_ground1": return Art.Block(key, Art.Rgb(86, 158, 78));
                 case "blk_dash": return Art.Block(key, Art.Rgb(255, 245, 215));
                 case "blk_floor": return Art.Block(key, Art.Rgb(196, 150, 104));
                 case "blk_wall": return Art.Block(key, Art.Rgb(250, 236, 214));

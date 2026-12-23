@@ -12,6 +12,8 @@ namespace WhiskerSlope.Core
             var root = new GameObject("WhiskerSlope.Root");
             root.AddComponent<BootMarker>();
             Object.DontDestroyOnLoad(root);
+            GameObject preview = GameObject.Find("WS_Preview");   // editor-only art preview group sits at the cat's spot; never show it in play mode
+            if (preview != null) Object.Destroy(preview);
             Application.targetFrameRate = 60;
             Screen.sleepTimeout = SleepTimeout.NeverSleep;
 

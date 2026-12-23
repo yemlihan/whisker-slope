@@ -336,15 +336,7 @@ namespace WhiskerSlope.Gameplay
                 bool tap = Input.GetMouseButtonDown(0) || (Input.touchCount > 0 && Input.GetTouch(0).phase == TouchPhase.Began);
                 if (tap) { BeginRun(); return; }
             }
-            if (introShadow == null)
-            {
-                introShadow = Art.Block("intro_shadow", new Color(0.13f, 0.15f, 0.25f, 1f));
-                introShadow.transform.SetParent(transform, false);
-            }
-            float u = Mathf.Clamp01((introT - 0.2f) / 1.4f);
-            u = u * u * (3f - 2f * u);
-            introShadow.transform.position = new Vector3(Mathf.Lerp(-15f, 11f, u), 0.05f, 3f);
-            introShadow.transform.localScale = new Vector3(2.4f, 0.04f, 9f);
+            // (the sliding dark 'shadow' slab was removed: it showed up as a bluish flash while the cat arrives)
             player.Visual.SetHop((introT - 1.4f) / 1.0f);
             player.IdleTick(0f);          // the cat waits on the tray until the player taps
         }

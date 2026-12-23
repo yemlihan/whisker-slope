@@ -1,0 +1,96 @@
+{
+ "entries": [
+  {
+   "k": "game.level_name.0",
+   "v": "初雪纷飞"
+  },
+  {
+   "k": "game.level_name.1",
+   "v": "雪中台阶"
+  },
+  {
+   "k": "game.level_name.2",
+   "v": "低头冲刺"
+  },
+  {
+   "k": "game.level_name.3",
+   "v": "坡道上行"
+  },
+  {
+   "k": "game.level_name.4",
+   "v": "金币瀑布"
+  },
+  {
+   "k": "game.level_name.5",
+   "v": "新兵训练营"
+  },
+  {
+   "k": "game.level_name.6",
+   "v": "停车场大乱"
+  },
+  {
+   "k": "game.level_name.7",
+   "v": "冰霜之字"
+  },
+  {
+   "k": "game.level_name.8",
+   "v": "狭窄通道"
+  },
+  {
+   "k": "game.level_name.9",
+   "v": "老大街"
+  },
+  {
+   "k": "game.level_name.10",
+   "v": "日落滑行"
+  },
+  {
+   "k": "game.level_name.11",
+   "v": "冰雪大道"
+  },
+  {
+   "k": "game.level_name.12",
+   "v": "路灯小巷"
+  },
+  {
+   "k": "game.level_name.13",
+   "v": "冷盘"
+  },
+  {
+   "k": "game.level_name.14",
+   "v": "打滑街区"
+  },
+  {
+   "k": "game.level_name.15",
+   "v": "粉雪广场"
+  },
+  {
+   "k": "game.level_name.16",
+   "v": "胡须冲刺"
+  },
+  {
+   "k": "game.level_name.17",
+   "v": "雪堆大道"
+  },
+  {
+   "k": "game.level_name.18",
+   "v": "午夜送奶"
+  },
+  {
+   "k": "game.level_name.19",
+   "v": "大结局"
+  },
+  {
+   "k": "game.shield",
+   "v": "护盾！"
+  },
+  {
+   "k": "game.dizzy",
+   "v": "晕乎乎的小猫！"
+  },
+  {
+   "k": "game.turbo_ready",
+   "v": "涡轮就绪"
+  }
+ ]
+}

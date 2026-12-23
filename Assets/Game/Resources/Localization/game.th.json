@@ -1,0 +1,96 @@
+{
+ "entries": [
+  {
+   "k": "game.level_name.0",
+   "v": "หิมะแรก"
+  },
+  {
+   "k": "game.level_name.1",
+   "v": "บันไดหิมะ"
+  },
+  {
+   "k": "game.level_name.2",
+   "v": "ก้มแล้วพุ่ง"
+  },
+  {
+   "k": "game.level_name.3",
+   "v": "ทางลาดขึ้น"
+  },
+  {
+   "k": "game.level_name.4",
+   "v": "น้ำตกเหรียญ"
+  },
+  {
+   "k": "game.level_name.5",
+   "v": "ค่ายฝึก"
+  },
+  {
+   "k": "game.level_name.6",
+   "v": "ลานจอดป่วน"
+  },
+  {
+   "k": "game.level_name.7",
+   "v": "ซิกแซกน้ำแข็ง"
+  },
+  {
+   "k": "game.level_name.8",
+   "v": "ทางแคบสุดๆ"
+  },
+  {
+   "k": "game.level_name.9",
+   "v": "ถนนบอส"
+  },
+  {
+   "k": "game.level_name.10",
+   "v": "ไถลยามอาทิตย์ตก"
+  },
+  {
+   "k": "game.level_name.11",
+   "v": "ถนนน้ำแข็ง"
+  },
+  {
+   "k": "game.level_name.12",
+   "v": "ซอยโคมไฟ"
+  },
+  {
+   "k": "game.level_name.13",
+   "v": "เนื้อเย็น"
+  },
+  {
+   "k": "game.level_name.14",
+   "v": "ถนนลื่น"
+  },
+  {
+   "k": "game.level_name.15",
+   "v": "ลานผงหิมะ"
+  },
+  {
+   "k": "game.level_name.16",
+   "v": "หนวดแมวพุ่ง"
+  },
+  {
+   "k": "game.level_name.17",
+   "v": "ถนนกองหิมะ"
+  },
+  {
+   "k": "game.level_name.18",
+   "v": "ส่งนมเที่ยงคืน"
+  },
+  {
+   "k": "game.level_name.19",
+   "v": "ฟินาเล่ใหญ่"
+  },
+  {
+   "k": "game.shield",
+   "v": "โล่!"
+  },
+  {
+   "k": "game.dizzy",
+   "v": "แมวน้อยเวียนหัว!"
+  },
+  {
+   "k": "game.turbo_ready",
+   "v": "เทอร์โบพร้อม"
+  }
+ ]
+}

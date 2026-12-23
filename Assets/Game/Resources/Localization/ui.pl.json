@@ -1,0 +1,444 @@
+{
+ "entries": [
+  {
+   "k": "splash.title",
+   "v": "WHISKER\nSLOPE"
+  },
+  {
+   "k": "splash.tagline",
+   "v": "Ślizgaj się. Unikaj. Mrucz!"
+  },
+  {
+   "k": "home.play",
+   "v": "GRAJ"
+  },
+  {
+   "k": "home.level",
+   "v": "POZIOM {0}"
+  },
+  {
+   "k": "home.shop",
+   "v": "SKLEP"
+  },
+  {
+   "k": "home.garage",
+   "v": "GARAŻ"
+  },
+  {
+   "k": "home.daily",
+   "v": "DZIENNE"
+  },
+  {
+   "k": "home.settings",
+   "v": "USTAWIENIA"
+  },
+  {
+   "k": "map.world",
+   "v": "ŚWIAT 1"
+  },
+  {
+   "k": "map.city",
+   "v": "MIASTO"
+  },
+  {
+   "k": "map.go",
+   "v": "START!"
+  },
+  {
+   "k": "hud.turbo",
+   "v": "TURBO"
+  },
+  {
+   "k": "hud.kmh",
+   "v": "{0} km/h"
+  },
+  {
+   "k": "pause.title",
+   "v": "PAUZA"
+  },
+  {
+   "k": "pause.resume",
+   "v": "WZNÓW"
+  },
+  {
+   "k": "pause.retry",
+   "v": "PONÓW"
+  },
+  {
+   "k": "pause.home",
+   "v": "MENU"
+  },
+  {
+   "k": "oops.title",
+   "v": "OJ!"
+  },
+  {
+   "k": "oops.try_again",
+   "v": "SPRÓBUJ PONOWNIE"
+  },
+  {
+   "k": "oops.continue_ad",
+   "v": "KONTYNUUJ (OBEJRZYJ REKLAMĘ)"
+  },
+  {
+   "k": "oops.progress",
+   "v": "{0}%"
+  },
+  {
+   "k": "oops.help_title",
+   "v": "Potrzebujesz pomocy? Weź darmową tarczę!"
+  },
+  {
+   "k": "oops.help_shield",
+   "v": "DARMOWA TARCZA (REKLAMA)"
+  },
+  {
+   "k": "complete.title",
+   "v": "POZIOM UKOŃCZONY!"
+  },
+  {
+   "k": "complete.next",
+   "v": "DALEJ"
+  },
+  {
+   "k": "complete.double",
+   "v": "x2 MONET"
+  },
+  {
+   "k": "complete.reward",
+   "v": "+{0}"
+  },
+  {
+   "k": "intro.skip",
+   "v": "POMIŃ"
+  },
+  {
+   "k": "consent.title",
+   "v": "Zanim zaczniemy"
+  },
+  {
+   "k": "consent.body",
+   "v": "Używamy Twoich danych, aby pokazywać dopasowane reklamy i ulepszać grę. Wybory możesz zmienić w dowolnej chwili w ustawieniach urządzenia."
+  },
+  {
+   "k": "consent.accept",
+   "v": "KONTYNUUJ"
+  },
+  {
+   "k": "tutorial.swipe_sides",
+   "v": "Przesuń w lewo lub w prawo, aby skręcać!"
+  },
+  {
+   "k": "tutorial.swipe_up",
+   "v": "Przesuń w górę, aby skoczyć!"
+  },
+  {
+   "k": "tutorial.swipe_down",
+   "v": "Przesuń w dół, aby się schylić!"
+  },
+  {
+   "k": "tutorial.turbo",
+   "v": "Wypełnij pasek, a potem dotknij TURBO!"
+  },
+  {
+   "k": "tutorial.ramp",
+   "v": "Wjeżdżaj na rampy, by utrzymać prędkość!"
+  },
+  {
+   "k": "tutorial.ramp_ahead",
+   "v": "Rampa przed Tobą! Skręć na nią, by przyspieszyć!"
+  },
+  {
+   "k": "tutorial.ramp_good",
+   "v": "Świetnie! Rampy dają prędkość!"
+  },
+  {
+   "k": "tutorial.low_speed",
+   "v": "Zwalniasz! Złap następną rampę!"
+  },
+  {
+   "k": "intro.tap",
+   "v": "DOTKNIJ, BY ZJEŻDŻAĆ!"
+  },
+  {
+   "k": "notif.daily.title",
+   "v": "Twoja dzienna nagroda czeka!"
+  },
+  {
+   "k": "notif.daily.body",
+   "v": "Wpadnij pozjeżdżać z kotem i odbierz ją."
+  },
+  {
+   "k": "notif.back.title",
+   "v": "Kot za Tobą tęskni"
+  },
+  {
+   "k": "notif.back.body",
+   "v": "Nowe stoki czekają. Gotowy na zjazd?"
+  },
+  {
+   "k": "complete.home",
+   "v": "Menu"
+  },
+  {
+   "k": "offer.title",
+   "v": "ZESTAW STARTOWY"
+  },
+  {
+   "k": "offer.ends",
+   "v": "Kończy się za: {0}"
+  },
+  {
+   "k": "offer.best",
+   "v": "Najlepsza wartość!"
+  },
+  {
+   "k": "offer.short",
+   "v": "Oferta"
+  },
+  {
+   "k": "home.tap",
+   "v": "GRAJ"
+  },
+  {
+   "k": "up.glide",
+   "v": "ŚLIZG"
+  },
+  {
+   "k": "up.power",
+   "v": "MOC"
+  },
+  {
+   "k": "up.income",
+   "v": "DOCHÓD"
+  },
+  {
+   "k": "up.rocket",
+   "v": "RAKIETA"
+  },
+  {
+   "k": "up.max",
+   "v": "MAX"
+  },
+  {
+   "k": "chest.open",
+   "v": "OTWÓRZ"
+  },
+  {
+   "k": "chest.got",
+   "v": "+{0} monet, +{1} klejnotów"
+  },
+  {
+   "k": "cal.title",
+   "v": "ZIMOWY KALENDARZ"
+  },
+  {
+   "k": "cal.short",
+   "v": "Kalendarz"
+  },
+  {
+   "k": "cal.info",
+   "v": "Loguj się codziennie, aby otworzyć prezent dnia. Otwórz wszystkie 24 dni i odbierz dzień 25!"
+  },
+  {
+   "k": "cal.final",
+   "v": "WIELKI PREZENT"
+  },
+  {
+   "k": "cal.final.sub",
+   "v": "Klejnoty, monety i taca deskorolkowa!"
+  },
+  {
+   "k": "cal.wait",
+   "v": "Wróć w dniu {0}!"
+  },
+  {
+   "k": "cal.need",
+   "v": "Najpierw otwórz wszystkie 24 dni!"
+  },
+  {
+   "k": "reward.coins",
+   "v": "+{0} monet"
+  },
+  {
+   "k": "reward.gems",
+   "v": "+{0} klejnotów"
+  },
+  {
+   "k": "shop.not_enough_gems",
+   "v": "Za mało klejnotów"
+  },
+  {
+   "k": "chest.tap",
+   "v": "DOTKNIJ, BY OTWORZYĆ"
+  },
+  {
+   "k": "chest.gotit",
+   "v": "Zdobyto:"
+  },
+  {
+   "k": "chest.triple",
+   "v": "POTRÓJ"
+  },
+  {
+   "k": "chest.continue",
+   "v": "KONTYNUUJ"
+  },
+  {
+   "k": "hud.best",
+   "v": "REKORD"
+  },
+  {
+   "k": "hud.air",
+   "v": "Czas w powietrzu: +{0}"
+  },
+  {
+   "k": "complete.air",
+   "v": "Bonus za lot: +{0}"
+  },
+  {
+   "k": "quests.title",
+   "v": "Zadania dzienne"
+  },
+  {
+   "k": "quest.coins",
+   "v": "Zbierz {0} monet"
+  },
+  {
+   "k": "quest.speed",
+   "v": "Osiągnij {0} km/h"
+  },
+  {
+   "k": "quest.levels",
+   "v": "Ukończ {0} poziomów"
+  },
+  {
+   "k": "quest.air",
+   "v": "Spędź {0} s w powietrzu"
+  },
+  {
+   "k": "quest.turbo",
+   "v": "Użyj turbo {0} razy"
+  },
+  {
+   "k": "quests.claim",
+   "v": "ODBIERZ"
+  },
+  {
+   "k": "quests.done",
+   "v": "GOTOWE"
+  },
+  {
+   "k": "quest.complete",
+   "v": "Zadanie ukończone!"
+  },
+  {
+   "k": "quests.short",
+   "v": "Zadania"
+  },
+  {
+   "k": "up.glide.fx",
+   "v": "-{0}% tarcia"
+  },
+  {
+   "k": "up.power.fx",
+   "v": "+{0}% start"
+  },
+  {
+   "k": "up.rocket.fx",
+   "v": "Szybszy start"
+  },
+  {
+   "k": "cos_chef.fx",
+   "v": "+5% monet"
+  },
+  {
+   "k": "cos_sunglasses.fx",
+   "v": "+3% start"
+  },
+  {
+   "k": "cos_scarf_blue.fx",
+   "v": "+3% mniej tarcia"
+  },
+  {
+   "k": "cos_goggles.fx",
+   "v": "+4% mniej tarcia"
+  },
+  {
+   "k": "cos_pirate.fx",
+   "v": "+8% monet"
+  },
+  {
+   "k": "up.income.fx",
+   "v": "+{0}% monet"
+  },
+  {
+   "k": "reward.title",
+   "v": "Zdobyto!"
+  },
+  {
+   "k": "reward.collect",
+   "v": "ZEBRAĆ"
+  },
+  {
+   "k": "tut.1.1.title",
+   "v": "Zacznij zjazd!"
+  },
+  {
+   "k": "tut.1.1.body",
+   "v": "Przytrzymaj ekran i przesuwaj palcem w lewo i w prawo, aby sterować kotem."
+  },
+  {
+   "k": "tut.1.2.title",
+   "v": "Utrzymaj prędkość"
+  },
+  {
+   "k": "tut.1.2.body",
+   "v": "Na płaskim zwalniasz. Rampy dają prędkość i lot. Cel: dotrzeć do mety bez wypadku."
+  },
+  {
+   "k": "tut.2.1.title",
+   "v": "Zbieraj monety"
+  },
+  {
+   "k": "tut.2.1.body",
+   "v": "Zbieraj monety na trasie, a potem ulepsz tacę i kota w sklepie."
+  },
+  {
+   "k": "tut.2.2.title",
+   "v": "Uważaj na przeszkody"
+  },
+  {
+   "k": "tut.2.2.body",
+   "v": "Przeszkody Cię spowalniają. Użyj boosta, by przyspieszyć i polecieć z ramp."
+  },
+  {
+   "k": "tut.ok",
+   "v": "ROZUMIEM"
+  },
+  {
+   "k": "tut.next",
+   "v": "Dalej"
+  },
+  {
+   "k": "tut.skip",
+   "v": "Pomiń"
+  },
+  {
+   "k": "map.w0",
+   "v": "MIASTO"
+  },
+  {
+   "k": "map.w1",
+   "v": "LETNIA GÓRA"
+  },
+  {
+   "k": "map.w2",
+   "v": "ŚNIEŻNA GÓRA"
+  },
+  {
+   "k": "map.w3",
+   "v": "ŁAZIENKA I MORZE"
+  }
+ ]
+}

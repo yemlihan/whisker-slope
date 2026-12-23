@@ -1,0 +1,444 @@
+{
+ "entries": [
+  {
+   "k": "splash.title",
+   "v": "WHISKER\nSLOPE"
+  },
+  {
+   "k": "splash.tagline",
+   "v": "滑って、よけて、ゴロゴロ！"
+  },
+  {
+   "k": "home.play",
+   "v": "プレイ"
+  },
+  {
+   "k": "home.level",
+   "v": "レベル {0}"
+  },
+  {
+   "k": "home.shop",
+   "v": "ショップ"
+  },
+  {
+   "k": "home.garage",
+   "v": "ガレージ"
+  },
+  {
+   "k": "home.daily",
+   "v": "デイリー"
+  },
+  {
+   "k": "home.settings",
+   "v": "設定"
+  },
+  {
+   "k": "map.world",
+   "v": "ワールド 1"
+  },
+  {
+   "k": "map.city",
+   "v": "シティ"
+  },
+  {
+   "k": "map.go",
+   "v": "スタート！"
+  },
+  {
+   "k": "hud.turbo",
+   "v": "ターボ"
+  },
+  {
+   "k": "hud.kmh",
+   "v": "{0} km/h"
+  },
+  {
+   "k": "pause.title",
+   "v": "一時停止"
+  },
+  {
+   "k": "pause.resume",
+   "v": "再開"
+  },
+  {
+   "k": "pause.retry",
+   "v": "リトライ"
+  },
+  {
+   "k": "pause.home",
+   "v": "ホーム"
+  },
+  {
+   "k": "oops.title",
+   "v": "おっと！"
+  },
+  {
+   "k": "oops.try_again",
+   "v": "もう一度"
+  },
+  {
+   "k": "oops.continue_ad",
+   "v": "続ける（広告を見る）"
+  },
+  {
+   "k": "oops.progress",
+   "v": "{0}%"
+  },
+  {
+   "k": "oops.help_title",
+   "v": "お困りですか？無料でシールドをゲット！"
+  },
+  {
+   "k": "oops.help_shield",
+   "v": "無料シールド（広告）"
+  },
+  {
+   "k": "complete.title",
+   "v": "レベルクリア！"
+  },
+  {
+   "k": "complete.next",
+   "v": "次へ"
+  },
+  {
+   "k": "complete.double",
+   "v": "コイン x2"
+  },
+  {
+   "k": "complete.reward",
+   "v": "+{0}"
+  },
+  {
+   "k": "intro.skip",
+   "v": "スキップ"
+  },
+  {
+   "k": "consent.title",
+   "v": "はじめる前に"
+  },
+  {
+   "k": "consent.body",
+   "v": "あなたに合った広告を表示し、ゲームを改善するためにデータを使用します。選択はいつでも端末の設定から変更できます。"
+  },
+  {
+   "k": "consent.accept",
+   "v": "続ける"
+  },
+  {
+   "k": "tutorial.swipe_sides",
+   "v": "左右にスワイプして操作！"
+  },
+  {
+   "k": "tutorial.swipe_up",
+   "v": "上にスワイプでジャンプ！"
+  },
+  {
+   "k": "tutorial.swipe_down",
+   "v": "下にスワイプでしゃがむ！"
+  },
+  {
+   "k": "tutorial.turbo",
+   "v": "ゲージをためてターボをタップ！"
+  },
+  {
+   "k": "tutorial.ramp",
+   "v": "ジャンプ台に乗ってスピードキープ！"
+  },
+  {
+   "k": "tutorial.ramp_ahead",
+   "v": "前方にジャンプ台！ 乗って加速しよう！"
+  },
+  {
+   "k": "tutorial.ramp_good",
+   "v": "いいね！ジャンプ台でスピードアップ！"
+  },
+  {
+   "k": "tutorial.low_speed",
+   "v": "スピードが落ちてる！次のジャンプ台へ！"
+  },
+  {
+   "k": "intro.tap",
+   "v": "タップして滑り出そう！"
+  },
+  {
+   "k": "notif.daily.title",
+   "v": "デイリー報酬の準備ができました！"
+  },
+  {
+   "k": "notif.daily.body",
+   "v": "ネコと一緒に滑って受け取ろう。"
+  },
+  {
+   "k": "notif.back.title",
+   "v": "ネコが待ってるよ"
+  },
+  {
+   "k": "notif.back.body",
+   "v": "新しいコースが待ってます。滑りに行こう！"
+  },
+  {
+   "k": "complete.home",
+   "v": "ホーム"
+  },
+  {
+   "k": "offer.title",
+   "v": "スターターパック"
+  },
+  {
+   "k": "offer.ends",
+   "v": "終了まで：{0}"
+  },
+  {
+   "k": "offer.best",
+   "v": "いちばんお得！"
+  },
+  {
+   "k": "offer.short",
+   "v": "オファー"
+  },
+  {
+   "k": "home.tap",
+   "v": "プレイ"
+  },
+  {
+   "k": "up.glide",
+   "v": "すべり"
+  },
+  {
+   "k": "up.power",
+   "v": "パワー"
+  },
+  {
+   "k": "up.income",
+   "v": "収入"
+  },
+  {
+   "k": "up.rocket",
+   "v": "ロケット"
+  },
+  {
+   "k": "up.max",
+   "v": "MAX"
+  },
+  {
+   "k": "chest.open",
+   "v": "開く"
+  },
+  {
+   "k": "chest.got",
+   "v": "+{0} コイン、+{1} ジェム"
+  },
+  {
+   "k": "cal.title",
+   "v": "ウィンターカレンダー"
+  },
+  {
+   "k": "cal.short",
+   "v": "カレンダー"
+  },
+  {
+   "k": "cal.info",
+   "v": "毎日ログインしてその日のプレゼントを開こう。24日すべて開くと25日目がもらえるよ！"
+  },
+  {
+   "k": "cal.final",
+   "v": "特大プレゼント"
+  },
+  {
+   "k": "cal.final.sub",
+   "v": "ジェム、コイン、スケートトレイ！"
+  },
+  {
+   "k": "cal.wait",
+   "v": "{0}日目にまた来てね！"
+  },
+  {
+   "k": "cal.need",
+   "v": "まず24日すべて開こう！"
+  },
+  {
+   "k": "reward.coins",
+   "v": "+{0} コイン"
+  },
+  {
+   "k": "reward.gems",
+   "v": "+{0} ジェム"
+  },
+  {
+   "k": "shop.not_enough_gems",
+   "v": "ジェムが足りません"
+  },
+  {
+   "k": "chest.tap",
+   "v": "タップして開く"
+  },
+  {
+   "k": "chest.gotit",
+   "v": "ゲット："
+  },
+  {
+   "k": "chest.triple",
+   "v": "3倍にする"
+  },
+  {
+   "k": "chest.continue",
+   "v": "続ける"
+  },
+  {
+   "k": "hud.best",
+   "v": "ベスト"
+  },
+  {
+   "k": "hud.air",
+   "v": "滞空時間：+{0}"
+  },
+  {
+   "k": "complete.air",
+   "v": "滞空ボーナス：+{0}"
+  },
+  {
+   "k": "quests.title",
+   "v": "デイリークエスト"
+  },
+  {
+   "k": "quest.coins",
+   "v": "コインを{0}枚集める"
+  },
+  {
+   "k": "quest.speed",
+   "v": "{0} km/hに到達する"
+  },
+  {
+   "k": "quest.levels",
+   "v": "{0}レベルをクリアする"
+  },
+  {
+   "k": "quest.air",
+   "v": "空中で{0}秒過ごす"
+  },
+  {
+   "k": "quest.turbo",
+   "v": "ターボを{0}回使う"
+  },
+  {
+   "k": "quests.claim",
+   "v": "受け取る"
+  },
+  {
+   "k": "quests.done",
+   "v": "完了"
+  },
+  {
+   "k": "quest.complete",
+   "v": "クエスト達成！"
+  },
+  {
+   "k": "quests.short",
+   "v": "クエスト"
+  },
+  {
+   "k": "up.glide.fx",
+   "v": "摩擦 -{0}%"
+  },
+  {
+   "k": "up.power.fx",
+   "v": "発射 +{0}%"
+  },
+  {
+   "k": "up.rocket.fx",
+   "v": "スタート強化"
+  },
+  {
+   "k": "cos_chef.fx",
+   "v": "コイン +5%"
+  },
+  {
+   "k": "cos_sunglasses.fx",
+   "v": "発射 +3%"
+  },
+  {
+   "k": "cos_scarf_blue.fx",
+   "v": "摩擦 -3%"
+  },
+  {
+   "k": "cos_goggles.fx",
+   "v": "摩擦 -4%"
+  },
+  {
+   "k": "cos_pirate.fx",
+   "v": "コイン +8%"
+  },
+  {
+   "k": "up.income.fx",
+   "v": "コイン +{0}%"
+  },
+  {
+   "k": "reward.title",
+   "v": "ゲット！"
+  },
+  {
+   "k": "reward.collect",
+   "v": "受け取る"
+  },
+  {
+   "k": "tut.1.1.title",
+   "v": "滑り出そう！"
+  },
+  {
+   "k": "tut.1.1.body",
+   "v": "画面を押したまま指を左右に動かして、ネコを操作しよう。"
+  },
+  {
+   "k": "tut.1.2.title",
+   "v": "スピードを保とう"
+  },
+  {
+   "k": "tut.1.2.body",
+   "v": "平地ではスピードが落ちます。ジャンプ台でスピードと滞空を稼ごう。目標：クラッシュせずにゴールへ。"
+  },
+  {
+   "k": "tut.2.1.title",
+   "v": "コインを集めよう"
+  },
+  {
+   "k": "tut.2.1.body",
+   "v": "コースのコインを集めて、ショップでトレイとネコを強化しよう。"
+  },
+  {
+   "k": "tut.2.2.title",
+   "v": "障害物に注意"
+  },
+  {
+   "k": "tut.2.2.body",
+   "v": "障害物に当たると減速します。ブーストで加速してジャンプ台から飛び出そう。"
+  },
+  {
+   "k": "tut.ok",
+   "v": "わかった"
+  },
+  {
+   "k": "tut.next",
+   "v": "次へ"
+  },
+  {
+   "k": "tut.skip",
+   "v": "スキップ"
+  },
+  {
+   "k": "map.w0",
+   "v": "シティ"
+  },
+  {
+   "k": "map.w1",
+   "v": "夏の山"
+  },
+  {
+   "k": "map.w2",
+   "v": "雪山"
+  },
+  {
+   "k": "map.w3",
+   "v": "お風呂と海"
+  }
+ ]
+}

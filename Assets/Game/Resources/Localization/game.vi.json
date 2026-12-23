@@ -1,0 +1,96 @@
+{
+ "entries": [
+  {
+   "k": "game.level_name.0",
+   "v": "Cơn tuyết đầu tiên"
+  },
+  {
+   "k": "game.level_name.1",
+   "v": "Bậc thang tuyết"
+  },
+  {
+   "k": "game.level_name.2",
+   "v": "Cúi và lao"
+  },
+  {
+   "k": "game.level_name.3",
+   "v": "Dốc lên"
+  },
+  {
+   "k": "game.level_name.4",
+   "v": "Thác xu"
+  },
+  {
+   "k": "game.level_name.5",
+   "v": "Trại huấn luyện"
+  },
+  {
+   "k": "game.level_name.6",
+   "v": "Hoảng loạn bãi xe"
+  },
+  {
+   "k": "game.level_name.7",
+   "v": "Zích zắc băng giá"
+  },
+  {
+   "k": "game.level_name.8",
+   "v": "Chật như nêm"
+  },
+  {
+   "k": "game.level_name.9",
+   "v": "Phố ông trùm"
+  },
+  {
+   "k": "game.level_name.10",
+   "v": "Trượt hoàng hôn"
+  },
+  {
+   "k": "game.level_name.11",
+   "v": "Đại lộ băng"
+  },
+  {
+   "k": "game.level_name.12",
+   "v": "Ngõ đèn đường"
+  },
+  {
+   "k": "game.level_name.13",
+   "v": "Thịt nguội"
+  },
+  {
+   "k": "game.level_name.14",
+   "v": "Phố trơn trượt"
+  },
+  {
+   "k": "game.level_name.15",
+   "v": "Quảng trường bột tuyết"
+  },
+  {
+   "k": "game.level_name.16",
+   "v": "Cơn lốc ria mép"
+  },
+  {
+   "k": "game.level_name.17",
+   "v": "Đường đống tuyết"
+  },
+  {
+   "k": "game.level_name.18",
+   "v": "Chuyến sữa nửa đêm"
+  },
+  {
+   "k": "game.level_name.19",
+   "v": "Đại chung kết"
+  },
+  {
+   "k": "game.shield",
+   "v": "Khiên!"
+  },
+  {
+   "k": "game.dizzy",
+   "v": "Mèo con chóng mặt!"
+  },
+  {
+   "k": "game.turbo_ready",
+   "v": "TURBO SẴN SÀNG"
+  }
+ ]
+}

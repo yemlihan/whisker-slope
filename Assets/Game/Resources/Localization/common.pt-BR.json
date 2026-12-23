@@ -1,75 +1,304 @@
-{"entries":[
-    {"k":"generic.ok","v":"OK"},
-    {"k":"generic.cancel","v":"Cancelar"},
-    {"k":"generic.close","v":"Fechar"},
-    {"k":"generic.back","v":"Voltar"},
-    {"k":"generic.loading","v":"Carregando..."},
-    {"k":"generic.free","v":"Grátis"},
-    {"k":"generic.owned","v":"Adquirido"},
-    {"k":"generic.locked","v":"Bloqueado"},
-    {"k":"generic.equip","v":"Equipar"},
-    {"k":"generic.equipped","v":"Equipado"},
-    {"k":"generic.buy","v":"Comprar"},
-    {"k":"generic.upgrade","v":"Melhorar"},
-    {"k":"generic.max","v":"MÁX"},
-    {"k":"generic.claim","v":"Resgatar"},
-    {"k":"generic.watch_ad","v":"Ver anúncio"},
-    {"k":"settings.title","v":"Configurações"},
-    {"k":"settings.music","v":"Música"},
-    {"k":"settings.sound","v":"Som"},
-    {"k":"settings.vibration","v":"Vibração"},
-    {"k":"settings.language","v":"Idioma"},
-    {"k":"settings.sensitivity","v":"Sensibilidade"},
-    {"k":"settings.privacy","v":"Política de Privacidade"},
-    {"k":"settings.restore","v":"Restaurar compras"},
-    {"k":"settings.support","v":"Suporte"},
-    {"k":"settings.restore_done","v":"Compras restauradas!"},
-    {"k":"settings.restore_fail","v":"Nada para restaurar."},
-    {"k":"shop.title","v":"Loja"},
-    {"k":"shop.tab_gems","v":"Gemas"},
-    {"k":"shop.tab_coins","v":"Moedas"},
-    {"k":"shop.tab_packs","v":"Pacotes"},
-    {"k":"shop.tab_costumes","v":"Fantasias"},
-    {"k":"shop.starter_pack","v":"Pacote Inicial"},
-    {"k":"shop.best_value","v":"Melhor Valor"},
-    {"k":"shop.no_ads","v":"Remover Anúncios"},
-    {"k":"shop.purchase_ok","v":"Compra concluída!"},
-    {"k":"shop.purchase_fail","v":"Falha na compra. Tente novamente."},
-    {"k":"shop.not_enough_gems","v":"Gemas insuficientes!"},
-    {"k":"shop.not_enough_coins","v":"Moedas insuficientes!"},
-    {"k":"item.tray_silver","v":"Bandeja de Prata"},
-    {"k":"item.tray_skate","v":"Bandeja Skate"},
-    {"k":"item.tray_carpet","v":"Bandeja Tapete"},
-    {"k":"item.tray_pizza","v":"Bandeja Pizza"},
-    {"k":"item.cos_chef","v":"Chapéu de Chef"},
-    {"k":"item.cos_sunglasses","v":"Óculos de Sol"},
-    {"k":"item.cos_scarf_blue","v":"Cachecol Azul"},
-    {"k":"daily.title","v":"Recompensa Diária"},
-    {"k":"daily.day","v":"Dia {0}"},
-    {"k":"daily.claim","v":"Resgatar"},
-    {"k":"daily.double","v":"Dobrar (ver anúncio)"},
-    {"k":"daily.big_prize","v":"Grande Prêmio!"},
-    {"k":"daily.claimed","v":"Resgatado"},
-    {"k":"garage.title","v":"Garagem"},
-    {"k":"garage.trays","v":"Bandejas"},
-    {"k":"garage.costumes","v":"Fantasias"},
-    {"k":"garage.level","v":"NV. {0}"},
-    {"k":"lang.en","v":"English"},
-    {"k":"lang.tr","v":"Türkçe"},
-    {"k":"lang.es","v":"Español"},
-    {"k":"lang.pt-BR","v":"Português (Brasil)"},
-    {"k":"lang.de","v":"Deutsch"},
-    {"k":"lang.fr","v":"Français"},
-    {"k":"lang.it","v":"Italiano"},
-    {"k":"lang.ru","v":"Русский"},
-    {"k":"lang.ja","v":"日本語"},
-    {"k":"lang.ko","v":"한국어"},
-    {"k":"lang.zh-CN","v":"简体中文"},
-    {"k":"lang.zh-TW","v":"繁體中文"},
-    {"k":"lang.id","v":"Bahasa Indonesia"},
-    {"k":"lang.pl","v":"Polski"},
-    {"k":"lang.nl","v":"Nederlands"},
-    {"k":"lang.vi","v":"Tiếng Việt"},
-    {"k":"lang.th","v":"ไทย"},
-    {"k":"lang.ar","v":"العربية"}
-]}
+{
+ "entries": [
+  {
+   "k": "generic.ok",
+   "v": "OK"
+  },
+  {
+   "k": "generic.cancel",
+   "v": "Cancelar"
+  },
+  {
+   "k": "generic.close",
+   "v": "Fechar"
+  },
+  {
+   "k": "generic.back",
+   "v": "Voltar"
+  },
+  {
+   "k": "generic.loading",
+   "v": "Carregando..."
+  },
+  {
+   "k": "generic.free",
+   "v": "Grátis"
+  },
+  {
+   "k": "generic.owned",
+   "v": "Adquirido"
+  },
+  {
+   "k": "generic.locked",
+   "v": "Bloqueado"
+  },
+  {
+   "k": "generic.equip",
+   "v": "Equipar"
+  },
+  {
+   "k": "generic.equipped",
+   "v": "Equipado"
+  },
+  {
+   "k": "generic.buy",
+   "v": "Comprar"
+  },
+  {
+   "k": "generic.upgrade",
+   "v": "Melhorar"
+  },
+  {
+   "k": "generic.max",
+   "v": "MÁX"
+  },
+  {
+   "k": "generic.claim",
+   "v": "Resgatar"
+  },
+  {
+   "k": "generic.watch_ad",
+   "v": "Ver anúncio"
+  },
+  {
+   "k": "settings.title",
+   "v": "Configurações"
+  },
+  {
+   "k": "settings.music",
+   "v": "Música"
+  },
+  {
+   "k": "settings.sound",
+   "v": "Som"
+  },
+  {
+   "k": "settings.vibration",
+   "v": "Vibração"
+  },
+  {
+   "k": "settings.language",
+   "v": "Idioma"
+  },
+  {
+   "k": "settings.sensitivity",
+   "v": "Sensibilidade"
+  },
+  {
+   "k": "settings.privacy",
+   "v": "Política de Privacidade"
+  },
+  {
+   "k": "settings.restore",
+   "v": "Restaurar compras"
+  },
+  {
+   "k": "settings.support",
+   "v": "Suporte"
+  },
+  {
+   "k": "settings.restore_done",
+   "v": "Compras restauradas!"
+  },
+  {
+   "k": "settings.restore_fail",
+   "v": "Nada para restaurar."
+  },
+  {
+   "k": "shop.title",
+   "v": "Loja"
+  },
+  {
+   "k": "shop.tab_gems",
+   "v": "Gemas"
+  },
+  {
+   "k": "shop.tab_coins",
+   "v": "Moedas"
+  },
+  {
+   "k": "shop.tab_packs",
+   "v": "Pacotes"
+  },
+  {
+   "k": "shop.tab_costumes",
+   "v": "Fantasias"
+  },
+  {
+   "k": "shop.starter_pack",
+   "v": "Pacote Inicial"
+  },
+  {
+   "k": "shop.best_value",
+   "v": "Melhor Valor"
+  },
+  {
+   "k": "shop.no_ads",
+   "v": "Remover Anúncios"
+  },
+  {
+   "k": "shop.purchase_ok",
+   "v": "Compra concluída!"
+  },
+  {
+   "k": "shop.purchase_fail",
+   "v": "Falha na compra. Tente novamente."
+  },
+  {
+   "k": "shop.not_enough_gems",
+   "v": "Gemas insuficientes!"
+  },
+  {
+   "k": "shop.not_enough_coins",
+   "v": "Moedas insuficientes!"
+  },
+  {
+   "k": "item.tray_silver",
+   "v": "Bandeja de Prata"
+  },
+  {
+   "k": "item.tray_skate",
+   "v": "Bandeja Skate"
+  },
+  {
+   "k": "item.tray_carpet",
+   "v": "Bandeja Tapete"
+  },
+  {
+   "k": "item.tray_pizza",
+   "v": "Bandeja Pizza"
+  },
+  {
+   "k": "item.cos_chef",
+   "v": "Chapéu de Chef"
+  },
+  {
+   "k": "item.cos_sunglasses",
+   "v": "Óculos de Sol"
+  },
+  {
+   "k": "item.cos_scarf_blue",
+   "v": "Cachecol Azul"
+  },
+  {
+   "k": "daily.title",
+   "v": "Recompensa Diária"
+  },
+  {
+   "k": "daily.day",
+   "v": "Dia {0}"
+  },
+  {
+   "k": "daily.claim",
+   "v": "Resgatar"
+  },
+  {
+   "k": "daily.double",
+   "v": "Dobrar (ver anúncio)"
+  },
+  {
+   "k": "daily.big_prize",
+   "v": "Grande Prêmio!"
+  },
+  {
+   "k": "daily.claimed",
+   "v": "Resgatado"
+  },
+  {
+   "k": "garage.title",
+   "v": "Garagem"
+  },
+  {
+   "k": "garage.trays",
+   "v": "Bandejas"
+  },
+  {
+   "k": "garage.costumes",
+   "v": "Fantasias"
+  },
+  {
+   "k": "garage.level",
+   "v": "NV. {0}"
+  },
+  {
+   "k": "lang.en",
+   "v": "English"
+  },
+  {
+   "k": "lang.tr",
+   "v": "Türkçe"
+  },
+  {
+   "k": "lang.es",
+   "v": "Español"
+  },
+  {
+   "k": "lang.pt-BR",
+   "v": "Português (Brasil)"
+  },
+  {
+   "k": "lang.de",
+   "v": "Deutsch"
+  },
+  {
+   "k": "lang.fr",
+   "v": "Français"
+  },
+  {
+   "k": "lang.it",
+   "v": "Italiano"
+  },
+  {
+   "k": "lang.ru",
+   "v": "Русский"
+  },
+  {
+   "k": "lang.ja",
+   "v": "日本語"
+  },
+  {
+   "k": "lang.ko",
+   "v": "한국어"
+  },
+  {
+   "k": "lang.zh-CN",
+   "v": "简体中文"
+  },
+  {
+   "k": "lang.zh-TW",
+   "v": "繁體中文"
+  },
+  {
+   "k": "lang.id",
+   "v": "Bahasa Indonesia"
+  },
+  {
+   "k": "lang.pl",
+   "v": "Polski"
+  },
+  {
+   "k": "lang.nl",
+   "v": "Nederlands"
+  },
+  {
+   "k": "lang.vi",
+   "v": "Tiếng Việt"
+  },
+  {
+   "k": "lang.th",
+   "v": "ไทย"
+  },
+  {
+   "k": "lang.ar",
+   "v": "العربية"
+  },
+  {
+   "k": "item.cos_goggles",
+   "v": "Óculos de esqui"
+  },
+  {
+   "k": "item.cos_pirate",
+   "v": "Chapéu de pirata"
+  }
+ ]
+}

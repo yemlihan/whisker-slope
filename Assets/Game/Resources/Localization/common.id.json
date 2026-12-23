@@ -1,75 +1,304 @@
-{"entries":[
-    {"k":"generic.ok","v":"OK"},
-    {"k":"generic.cancel","v":"Batal"},
-    {"k":"generic.close","v":"Tutup"},
-    {"k":"generic.back","v":"Kembali"},
-    {"k":"generic.loading","v":"Memuat..."},
-    {"k":"generic.free","v":"Gratis"},
-    {"k":"generic.owned","v":"Dimiliki"},
-    {"k":"generic.locked","v":"Terkunci"},
-    {"k":"generic.equip","v":"Pakai"},
-    {"k":"generic.equipped","v":"Dipakai"},
-    {"k":"generic.buy","v":"Beli"},
-    {"k":"generic.upgrade","v":"Tingkatkan"},
-    {"k":"generic.max","v":"MAKS"},
-    {"k":"generic.claim","v":"Klaim"},
-    {"k":"generic.watch_ad","v":"Tonton Iklan"},
-    {"k":"settings.title","v":"Pengaturan"},
-    {"k":"settings.music","v":"Musik"},
-    {"k":"settings.sound","v":"Suara"},
-    {"k":"settings.vibration","v":"Getaran"},
-    {"k":"settings.language","v":"Bahasa"},
-    {"k":"settings.sensitivity","v":"Sensitivitas"},
-    {"k":"settings.privacy","v":"Kebijakan Privasi"},
-    {"k":"settings.restore","v":"Pulihkan Pembelian"},
-    {"k":"settings.support","v":"Bantuan"},
-    {"k":"settings.restore_done","v":"Pembelian dipulihkan!"},
-    {"k":"settings.restore_fail","v":"Tidak ada yang dipulihkan."},
-    {"k":"shop.title","v":"Toko"},
-    {"k":"shop.tab_gems","v":"Permata"},
-    {"k":"shop.tab_coins","v":"Koin"},
-    {"k":"shop.tab_packs","v":"Paket"},
-    {"k":"shop.tab_costumes","v":"Kostum"},
-    {"k":"shop.starter_pack","v":"Paket Pemula"},
-    {"k":"shop.best_value","v":"Paling Hemat"},
-    {"k":"shop.no_ads","v":"Hapus Iklan"},
-    {"k":"shop.purchase_ok","v":"Pembelian berhasil!"},
-    {"k":"shop.purchase_fail","v":"Pembelian gagal. Coba lagi."},
-    {"k":"shop.not_enough_gems","v":"Permata tidak cukup!"},
-    {"k":"shop.not_enough_coins","v":"Koin tidak cukup!"},
-    {"k":"item.tray_silver","v":"Nampan Perak"},
-    {"k":"item.tray_skate","v":"Nampan Skate"},
-    {"k":"item.tray_carpet","v":"Nampan Karpet"},
-    {"k":"item.tray_pizza","v":"Nampan Pizza"},
-    {"k":"item.cos_chef","v":"Topi Koki"},
-    {"k":"item.cos_sunglasses","v":"Kacamata Hitam"},
-    {"k":"item.cos_scarf_blue","v":"Syal Biru"},
-    {"k":"daily.title","v":"Hadiah Harian"},
-    {"k":"daily.day","v":"Hari ke-{0}"},
-    {"k":"daily.claim","v":"Klaim"},
-    {"k":"daily.double","v":"Gandakan (Iklan)"},
-    {"k":"daily.big_prize","v":"Hadiah Besar!"},
-    {"k":"daily.claimed","v":"Sudah Diklaim"},
-    {"k":"garage.title","v":"Garasi"},
-    {"k":"garage.trays","v":"Nampan"},
-    {"k":"garage.costumes","v":"Kostum"},
-    {"k":"garage.level","v":"LV. {0}"},
-    {"k":"lang.en","v":"English"},
-    {"k":"lang.tr","v":"Türkçe"},
-    {"k":"lang.es","v":"Español"},
-    {"k":"lang.pt-BR","v":"Português (Brasil)"},
-    {"k":"lang.de","v":"Deutsch"},
-    {"k":"lang.fr","v":"Français"},
-    {"k":"lang.it","v":"Italiano"},
-    {"k":"lang.ru","v":"Русский"},
-    {"k":"lang.ja","v":"日本語"},
-    {"k":"lang.ko","v":"한국어"},
-    {"k":"lang.zh-CN","v":"简体中文"},
-    {"k":"lang.zh-TW","v":"繁體中文"},
-    {"k":"lang.id","v":"Bahasa Indonesia"},
-    {"k":"lang.pl","v":"Polski"},
-    {"k":"lang.nl","v":"Nederlands"},
-    {"k":"lang.vi","v":"Tiếng Việt"},
-    {"k":"lang.th","v":"ไทย"},
-    {"k":"lang.ar","v":"العربية"}
-]}
+{
+ "entries": [
+  {
+   "k": "generic.ok",
+   "v": "OK"
+  },
+  {
+   "k": "generic.cancel",
+   "v": "Batal"
+  },
+  {
+   "k": "generic.close",
+   "v": "Tutup"
+  },
+  {
+   "k": "generic.back",
+   "v": "Kembali"
+  },
+  {
+   "k": "generic.loading",
+   "v": "Memuat..."
+  },
+  {
+   "k": "generic.free",
+   "v": "Gratis"
+  },
+  {
+   "k": "generic.owned",
+   "v": "Dimiliki"
+  },
+  {
+   "k": "generic.locked",
+   "v": "Terkunci"
+  },
+  {
+   "k": "generic.equip",
+   "v": "Pakai"
+  },
+  {
+   "k": "generic.equipped",
+   "v": "Dipakai"
+  },
+  {
+   "k": "generic.buy",
+   "v": "Beli"
+  },
+  {
+   "k": "generic.upgrade",
+   "v": "Tingkatkan"
+  },
+  {
+   "k": "generic.max",
+   "v": "MAKS"
+  },
+  {
+   "k": "generic.claim",
+   "v": "Klaim"
+  },
+  {
+   "k": "generic.watch_ad",
+   "v": "Tonton Iklan"
+  },
+  {
+   "k": "settings.title",
+   "v": "Pengaturan"
+  },
+  {
+   "k": "settings.music",
+   "v": "Musik"
+  },
+  {
+   "k": "settings.sound",
+   "v": "Suara"
+  },
+  {
+   "k": "settings.vibration",
+   "v": "Getaran"
+  },
+  {
+   "k": "settings.language",
+   "v": "Bahasa"
+  },
+  {
+   "k": "settings.sensitivity",
+   "v": "Sensitivitas"
+  },
+  {
+   "k": "settings.privacy",
+   "v": "Kebijakan Privasi"
+  },
+  {
+   "k": "settings.restore",
+   "v": "Pulihkan Pembelian"
+  },
+  {
+   "k": "settings.support",
+   "v": "Bantuan"
+  },
+  {
+   "k": "settings.restore_done",
+   "v": "Pembelian dipulihkan!"
+  },
+  {
+   "k": "settings.restore_fail",
+   "v": "Tidak ada yang dipulihkan."
+  },
+  {
+   "k": "shop.title",
+   "v": "Toko"
+  },
+  {
+   "k": "shop.tab_gems",
+   "v": "Permata"
+  },
+  {
+   "k": "shop.tab_coins",
+   "v": "Koin"
+  },
+  {
+   "k": "shop.tab_packs",
+   "v": "Paket"
+  },
+  {
+   "k": "shop.tab_costumes",
+   "v": "Kostum"
+  },
+  {
+   "k": "shop.starter_pack",
+   "v": "Paket Pemula"
+  },
+  {
+   "k": "shop.best_value",
+   "v": "Paling Hemat"
+  },
+  {
+   "k": "shop.no_ads",
+   "v": "Hapus Iklan"
+  },
+  {
+   "k": "shop.purchase_ok",
+   "v": "Pembelian berhasil!"
+  },
+  {
+   "k": "shop.purchase_fail",
+   "v": "Pembelian gagal. Coba lagi."
+  },
+  {
+   "k": "shop.not_enough_gems",
+   "v": "Permata tidak cukup!"
+  },
+  {
+   "k": "shop.not_enough_coins",
+   "v": "Koin tidak cukup!"
+  },
+  {
+   "k": "item.tray_silver",
+   "v": "Nampan Perak"
+  },
+  {
+   "k": "item.tray_skate",
+   "v": "Nampan Skate"
+  },
+  {
+   "k": "item.tray_carpet",
+   "v": "Nampan Karpet"
+  },
+  {
+   "k": "item.tray_pizza",
+   "v": "Nampan Pizza"
+  },
+  {
+   "k": "item.cos_chef",
+   "v": "Topi Koki"
+  },
+  {
+   "k": "item.cos_sunglasses",
+   "v": "Kacamata Hitam"
+  },
+  {
+   "k": "item.cos_scarf_blue",
+   "v": "Syal Biru"
+  },
+  {
+   "k": "daily.title",
+   "v": "Hadiah Harian"
+  },
+  {
+   "k": "daily.day",
+   "v": "Hari ke-{0}"
+  },
+  {
+   "k": "daily.claim",
+   "v": "Klaim"
+  },
+  {
+   "k": "daily.double",
+   "v": "Gandakan (Iklan)"
+  },
+  {
+   "k": "daily.big_prize",
+   "v": "Hadiah Besar!"
+  },
+  {
+   "k": "daily.claimed",
+   "v": "Sudah Diklaim"
+  },
+  {
+   "k": "garage.title",
+   "v": "Garasi"
+  },
+  {
+   "k": "garage.trays",
+   "v": "Nampan"
+  },
+  {
+   "k": "garage.costumes",
+   "v": "Kostum"
+  },
+  {
+   "k": "garage.level",
+   "v": "LV. {0}"
+  },
+  {
+   "k": "lang.en",
+   "v": "English"
+  },
+  {
+   "k": "lang.tr",
+   "v": "Türkçe"
+  },
+  {
+   "k": "lang.es",
+   "v": "Español"
+  },
+  {
+   "k": "lang.pt-BR",
+   "v": "Português (Brasil)"
+  },
+  {
+   "k": "lang.de",
+   "v": "Deutsch"
+  },
+  {
+   "k": "lang.fr",
+   "v": "Français"
+  },
+  {
+   "k": "lang.it",
+   "v": "Italiano"
+  },
+  {
+   "k": "lang.ru",
+   "v": "Русский"
+  },
+  {
+   "k": "lang.ja",
+   "v": "日本語"
+  },
+  {
+   "k": "lang.ko",
+   "v": "한국어"
+  },
+  {
+   "k": "lang.zh-CN",
+   "v": "简体中文"
+  },
+  {
+   "k": "lang.zh-TW",
+   "v": "繁體中文"
+  },
+  {
+   "k": "lang.id",
+   "v": "Bahasa Indonesia"
+  },
+  {
+   "k": "lang.pl",
+   "v": "Polski"
+  },
+  {
+   "k": "lang.nl",
+   "v": "Nederlands"
+  },
+  {
+   "k": "lang.vi",
+   "v": "Tiếng Việt"
+  },
+  {
+   "k": "lang.th",
+   "v": "ไทย"
+  },
+  {
+   "k": "lang.ar",
+   "v": "العربية"
+  },
+  {
+   "k": "item.cos_goggles",
+   "v": "Kacamata Ski"
+  },
+  {
+   "k": "item.cos_pirate",
+   "v": "Topi Bajak Laut"
+  }
+ ]
+}

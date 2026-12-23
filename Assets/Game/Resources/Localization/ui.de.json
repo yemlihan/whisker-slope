@@ -1,0 +1,444 @@
+{
+ "entries": [
+  {
+   "k": "splash.title",
+   "v": "WHISKER\nSLOPE"
+  },
+  {
+   "k": "splash.tagline",
+   "v": "Gleiten. Ausweichen. Schnurren!"
+  },
+  {
+   "k": "home.play",
+   "v": "SPIELEN"
+  },
+  {
+   "k": "home.level",
+   "v": "LEVEL {0}"
+  },
+  {
+   "k": "home.shop",
+   "v": "SHOP"
+  },
+  {
+   "k": "home.garage",
+   "v": "GARAGE"
+  },
+  {
+   "k": "home.daily",
+   "v": "TÄGLICH"
+  },
+  {
+   "k": "home.settings",
+   "v": "EINSTELLUNGEN"
+  },
+  {
+   "k": "map.world",
+   "v": "WELT 1"
+  },
+  {
+   "k": "map.city",
+   "v": "STADT"
+  },
+  {
+   "k": "map.go",
+   "v": "LOS!"
+  },
+  {
+   "k": "hud.turbo",
+   "v": "TURBO"
+  },
+  {
+   "k": "hud.kmh",
+   "v": "{0} km/h"
+  },
+  {
+   "k": "pause.title",
+   "v": "PAUSE"
+  },
+  {
+   "k": "pause.resume",
+   "v": "WEITER"
+  },
+  {
+   "k": "pause.retry",
+   "v": "NOCHMAL"
+  },
+  {
+   "k": "pause.home",
+   "v": "START"
+  },
+  {
+   "k": "oops.title",
+   "v": "UPS!"
+  },
+  {
+   "k": "oops.try_again",
+   "v": "NOCHMAL VERSUCHEN"
+  },
+  {
+   "k": "oops.continue_ad",
+   "v": "WEITER (WERBUNG ANSEHEN)"
+  },
+  {
+   "k": "oops.progress",
+   "v": "{0}%"
+  },
+  {
+   "k": "oops.help_title",
+   "v": "Brauchst du Hilfe? Hol dir einen Gratis-Schild!"
+  },
+  {
+   "k": "oops.help_shield",
+   "v": "GRATIS-SCHILD (WERBUNG)"
+  },
+  {
+   "k": "complete.title",
+   "v": "LEVEL GESCHAFFT!"
+  },
+  {
+   "k": "complete.next",
+   "v": "WEITER"
+  },
+  {
+   "k": "complete.double",
+   "v": "x2 MÜNZEN"
+  },
+  {
+   "k": "complete.reward",
+   "v": "+{0}"
+  },
+  {
+   "k": "intro.skip",
+   "v": "ÜBERSPRINGEN"
+  },
+  {
+   "k": "consent.title",
+   "v": "Bevor es losgeht"
+  },
+  {
+   "k": "consent.body",
+   "v": "Wir verwenden deine Daten, um passende Werbung zu zeigen und das Spiel zu verbessern. Du kannst deine Auswahl jederzeit in den Geräteeinstellungen ändern."
+  },
+  {
+   "k": "consent.accept",
+   "v": "WEITER"
+  },
+  {
+   "k": "tutorial.swipe_sides",
+   "v": "Wische nach links oder rechts zum Lenken!"
+  },
+  {
+   "k": "tutorial.swipe_up",
+   "v": "Wische nach oben zum Springen!"
+  },
+  {
+   "k": "tutorial.swipe_down",
+   "v": "Wische nach unten zum Ducken!"
+  },
+  {
+   "k": "tutorial.turbo",
+   "v": "Füll die Leiste und tippe dann auf TURBO!"
+  },
+  {
+   "k": "tutorial.ramp",
+   "v": "Fahr über Rampen, um schnell zu bleiben!"
+  },
+  {
+   "k": "tutorial.ramp_ahead",
+   "v": "Rampe voraus! Lenk drauf, um schneller zu werden!"
+  },
+  {
+   "k": "tutorial.ramp_good",
+   "v": "Super! Rampen geben dir Tempo!"
+  },
+  {
+   "k": "tutorial.low_speed",
+   "v": "Du wirst langsamer! Erwisch die nächste Rampe!"
+  },
+  {
+   "k": "intro.tap",
+   "v": "TIPPEN ZUM GLEITEN!"
+  },
+  {
+   "k": "notif.daily.title",
+   "v": "Deine Tagesbelohnung wartet!"
+  },
+  {
+   "k": "notif.daily.body",
+   "v": "Komm gleiten und hol sie dir."
+  },
+  {
+   "k": "notif.back.title",
+   "v": "Die Katze vermisst dich"
+  },
+  {
+   "k": "notif.back.body",
+   "v": "Neue Pisten warten. Bereit für eine Runde?"
+  },
+  {
+   "k": "complete.home",
+   "v": "Start"
+  },
+  {
+   "k": "offer.title",
+   "v": "STARTERPAKET"
+  },
+  {
+   "k": "offer.ends",
+   "v": "Endet in: {0}"
+  },
+  {
+   "k": "offer.best",
+   "v": "Bester Wert!"
+  },
+  {
+   "k": "offer.short",
+   "v": "Angebot"
+  },
+  {
+   "k": "home.tap",
+   "v": "SPIELEN"
+  },
+  {
+   "k": "up.glide",
+   "v": "GLEITEN"
+  },
+  {
+   "k": "up.power",
+   "v": "KRAFT"
+  },
+  {
+   "k": "up.income",
+   "v": "EINKOMMEN"
+  },
+  {
+   "k": "up.rocket",
+   "v": "RAKETE"
+  },
+  {
+   "k": "up.max",
+   "v": "MAX"
+  },
+  {
+   "k": "chest.open",
+   "v": "ÖFFNEN"
+  },
+  {
+   "k": "chest.got",
+   "v": "+{0} Münzen, +{1} Edelsteine"
+  },
+  {
+   "k": "cal.title",
+   "v": "WINTERKALENDER"
+  },
+  {
+   "k": "cal.short",
+   "v": "Kalender"
+  },
+  {
+   "k": "cal.info",
+   "v": "Melde dich jeden Tag an, um das Geschenk des Tages zu öffnen. Öffne alle 24 Tage und hol dir Tag 25!"
+  },
+  {
+   "k": "cal.final",
+   "v": "GROSSES GESCHENK"
+  },
+  {
+   "k": "cal.final.sub",
+   "v": "Edelsteine, Münzen und ein Skate-Tablett!"
+  },
+  {
+   "k": "cal.wait",
+   "v": "Komm an Tag {0} wieder!"
+  },
+  {
+   "k": "cal.need",
+   "v": "Öffne zuerst alle 24 Tage!"
+  },
+  {
+   "k": "reward.coins",
+   "v": "+{0} Münzen"
+  },
+  {
+   "k": "reward.gems",
+   "v": "+{0} Edelsteine"
+  },
+  {
+   "k": "shop.not_enough_gems",
+   "v": "Nicht genug Edelsteine"
+  },
+  {
+   "k": "chest.tap",
+   "v": "ZUM ÖFFNEN TIPPEN"
+  },
+  {
+   "k": "chest.gotit",
+   "v": "Du hast bekommen:"
+  },
+  {
+   "k": "chest.triple",
+   "v": "VERDREIFACHEN"
+  },
+  {
+   "k": "chest.continue",
+   "v": "WEITER"
+  },
+  {
+   "k": "hud.best",
+   "v": "REKORD"
+  },
+  {
+   "k": "hud.air",
+   "v": "Flugzeit: +{0}"
+  },
+  {
+   "k": "complete.air",
+   "v": "Flugbonus: +{0}"
+  },
+  {
+   "k": "quests.title",
+   "v": "Tägliche Aufgaben"
+  },
+  {
+   "k": "quest.coins",
+   "v": "Sammle {0} Münzen"
+  },
+  {
+   "k": "quest.speed",
+   "v": "Erreiche {0} km/h"
+  },
+  {
+   "k": "quest.levels",
+   "v": "Schließe {0} Level ab"
+  },
+  {
+   "k": "quest.air",
+   "v": "Verbringe {0} s in der Luft"
+  },
+  {
+   "k": "quest.turbo",
+   "v": "Nutze Turbo {0} Mal"
+  },
+  {
+   "k": "quests.claim",
+   "v": "ABHOLEN"
+  },
+  {
+   "k": "quests.done",
+   "v": "FERTIG"
+  },
+  {
+   "k": "quest.complete",
+   "v": "Aufgabe erledigt!"
+  },
+  {
+   "k": "quests.short",
+   "v": "Aufgaben"
+  },
+  {
+   "k": "up.glide.fx",
+   "v": "-{0}% Reibung"
+  },
+  {
+   "k": "up.power.fx",
+   "v": "+{0}% Start"
+  },
+  {
+   "k": "up.rocket.fx",
+   "v": "Schnellerer Start"
+  },
+  {
+   "k": "cos_chef.fx",
+   "v": "+5% Münzen"
+  },
+  {
+   "k": "cos_sunglasses.fx",
+   "v": "+3% Start"
+  },
+  {
+   "k": "cos_scarf_blue.fx",
+   "v": "+3% weniger Reibung"
+  },
+  {
+   "k": "cos_goggles.fx",
+   "v": "+4% weniger Reibung"
+  },
+  {
+   "k": "cos_pirate.fx",
+   "v": "+8% Münzen"
+  },
+  {
+   "k": "up.income.fx",
+   "v": "+{0}% Münzen"
+  },
+  {
+   "k": "reward.title",
+   "v": "Du hast bekommen!"
+  },
+  {
+   "k": "reward.collect",
+   "v": "EINSAMMELN"
+  },
+  {
+   "k": "tut.1.1.title",
+   "v": "Los geht's!"
+  },
+  {
+   "k": "tut.1.1.body",
+   "v": "Halte den Bildschirm gedrückt und bewege den Finger nach links und rechts, um die Katze zu lenken."
+  },
+  {
+   "k": "tut.1.2.title",
+   "v": "Halte dein Tempo"
+  },
+  {
+   "k": "tut.1.2.body",
+   "v": "Auf ebenem Boden wirst du langsamer. Rampen geben dir Tempo und Luft. Ziel: Erreiche das Ziel ohne Absturz."
+  },
+  {
+   "k": "tut.2.1.title",
+   "v": "Münzen sammeln"
+  },
+  {
+   "k": "tut.2.1.body",
+   "v": "Schnapp dir die Münzen auf der Strecke und verbessere dann Tablett und Katze im Shop."
+  },
+  {
+   "k": "tut.2.2.title",
+   "v": "Achtung, Hindernisse"
+  },
+  {
+   "k": "tut.2.2.body",
+   "v": "Hindernisse bremsen dich. Nutze den Boost, um zu beschleunigen und von Rampen zu fliegen."
+  },
+  {
+   "k": "tut.ok",
+   "v": "VERSTANDEN"
+  },
+  {
+   "k": "tut.next",
+   "v": "Weiter"
+  },
+  {
+   "k": "tut.skip",
+   "v": "Überspringen"
+  },
+  {
+   "k": "map.w0",
+   "v": "STADT"
+  },
+  {
+   "k": "map.w1",
+   "v": "SOMMERBERG"
+  },
+  {
+   "k": "map.w2",
+   "v": "SCHNEEBERG"
+  },
+  {
+   "k": "map.w3",
+   "v": "BAD & MEER"
+  }
+ ]
+}

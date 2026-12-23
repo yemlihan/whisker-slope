@@ -1,0 +1,444 @@
+{
+ "entries": [
+  {
+   "k": "splash.title",
+   "v": "WHISKER\nSLOPE"
+  },
+  {
+   "k": "splash.tagline",
+   "v": "Glisse. Esquive. Ronronne !"
+  },
+  {
+   "k": "home.play",
+   "v": "JOUER"
+  },
+  {
+   "k": "home.level",
+   "v": "NIVEAU {0}"
+  },
+  {
+   "k": "home.shop",
+   "v": "BOUTIQUE"
+  },
+  {
+   "k": "home.garage",
+   "v": "GARAGE"
+  },
+  {
+   "k": "home.daily",
+   "v": "QUOTIDIEN"
+  },
+  {
+   "k": "home.settings",
+   "v": "RÉGLAGES"
+  },
+  {
+   "k": "map.world",
+   "v": "MONDE 1"
+  },
+  {
+   "k": "map.city",
+   "v": "VILLE"
+  },
+  {
+   "k": "map.go",
+   "v": "C'EST PARTI !"
+  },
+  {
+   "k": "hud.turbo",
+   "v": "TURBO"
+  },
+  {
+   "k": "hud.kmh",
+   "v": "{0} km/h"
+  },
+  {
+   "k": "pause.title",
+   "v": "PAUSE"
+  },
+  {
+   "k": "pause.resume",
+   "v": "REPRENDRE"
+  },
+  {
+   "k": "pause.retry",
+   "v": "RÉESSAYER"
+  },
+  {
+   "k": "pause.home",
+   "v": "ACCUEIL"
+  },
+  {
+   "k": "oops.title",
+   "v": "OUPS !"
+  },
+  {
+   "k": "oops.try_again",
+   "v": "RÉESSAYER"
+  },
+  {
+   "k": "oops.continue_ad",
+   "v": "CONTINUER (VOIR UNE PUB)"
+  },
+  {
+   "k": "oops.progress",
+   "v": "{0}%"
+  },
+  {
+   "k": "oops.help_title",
+   "v": "Besoin d'aide ? Prends un bouclier gratuit !"
+  },
+  {
+   "k": "oops.help_shield",
+   "v": "BOUCLIER GRATUIT (PUB)"
+  },
+  {
+   "k": "complete.title",
+   "v": "NIVEAU TERMINÉ !"
+  },
+  {
+   "k": "complete.next",
+   "v": "SUIVANT"
+  },
+  {
+   "k": "complete.double",
+   "v": "x2 PIÈCES"
+  },
+  {
+   "k": "complete.reward",
+   "v": "+{0}"
+  },
+  {
+   "k": "intro.skip",
+   "v": "PASSER"
+  },
+  {
+   "k": "consent.title",
+   "v": "Avant de commencer"
+  },
+  {
+   "k": "consent.body",
+   "v": "Nous utilisons tes données pour afficher des pubs adaptées et améliorer le jeu. Tu peux modifier tes choix à tout moment dans les réglages de ton appareil."
+  },
+  {
+   "k": "consent.accept",
+   "v": "CONTINUER"
+  },
+  {
+   "k": "tutorial.swipe_sides",
+   "v": "Balaie à gauche ou à droite pour diriger !"
+  },
+  {
+   "k": "tutorial.swipe_up",
+   "v": "Balaie vers le haut pour sauter !"
+  },
+  {
+   "k": "tutorial.swipe_down",
+   "v": "Balaie vers le bas pour te baisser !"
+  },
+  {
+   "k": "tutorial.turbo",
+   "v": "Remplis la jauge, puis touche TURBO !"
+  },
+  {
+   "k": "tutorial.ramp",
+   "v": "Prends les rampes pour garder ta vitesse !"
+  },
+  {
+   "k": "tutorial.ramp_ahead",
+   "v": "Rampe en vue ! Dirige-toi dessus pour accélérer !"
+  },
+  {
+   "k": "tutorial.ramp_good",
+   "v": "Super ! Les rampes donnent de la vitesse !"
+  },
+  {
+   "k": "tutorial.low_speed",
+   "v": "Tu ralentis ! Attrape la prochaine rampe !"
+  },
+  {
+   "k": "intro.tap",
+   "v": "TOUCHE POUR GLISSER !"
+  },
+  {
+   "k": "notif.daily.title",
+   "v": "Ta récompense du jour est prête !"
+  },
+  {
+   "k": "notif.daily.body",
+   "v": "Viens glisser avec le chat et récupère-la."
+  },
+  {
+   "k": "notif.back.title",
+   "v": "Le chat s'ennuie sans toi"
+  },
+  {
+   "k": "notif.back.body",
+   "v": "De nouvelles pistes t'attendent. Prêt pour une course ?"
+  },
+  {
+   "k": "complete.home",
+   "v": "Accueil"
+  },
+  {
+   "k": "offer.title",
+   "v": "PACK DE DÉPART"
+  },
+  {
+   "k": "offer.ends",
+   "v": "Se termine dans : {0}"
+  },
+  {
+   "k": "offer.best",
+   "v": "Meilleure offre !"
+  },
+  {
+   "k": "offer.short",
+   "v": "Offre"
+  },
+  {
+   "k": "home.tap",
+   "v": "JOUER"
+  },
+  {
+   "k": "up.glide",
+   "v": "GLISSE"
+  },
+  {
+   "k": "up.power",
+   "v": "PUISSANCE"
+  },
+  {
+   "k": "up.income",
+   "v": "REVENUS"
+  },
+  {
+   "k": "up.rocket",
+   "v": "FUSÉE"
+  },
+  {
+   "k": "up.max",
+   "v": "MAX"
+  },
+  {
+   "k": "chest.open",
+   "v": "OUVRIR"
+  },
+  {
+   "k": "chest.got",
+   "v": "+{0} pièces, +{1} gemmes"
+  },
+  {
+   "k": "cal.title",
+   "v": "CALENDRIER D'HIVER"
+  },
+  {
+   "k": "cal.short",
+   "v": "Calendrier"
+  },
+  {
+   "k": "cal.info",
+   "v": "Connecte-toi chaque jour pour ouvrir le cadeau du jour. Ouvre les 24 jours pour réclamer le jour 25 !"
+  },
+  {
+   "k": "cal.final",
+   "v": "GRAND CADEAU"
+  },
+  {
+   "k": "cal.final.sub",
+   "v": "Des gemmes, des pièces et un plateau skate !"
+  },
+  {
+   "k": "cal.wait",
+   "v": "Reviens le jour {0} !"
+  },
+  {
+   "k": "cal.need",
+   "v": "Ouvre d'abord les 24 jours !"
+  },
+  {
+   "k": "reward.coins",
+   "v": "+{0} pièces"
+  },
+  {
+   "k": "reward.gems",
+   "v": "+{0} gemmes"
+  },
+  {
+   "k": "shop.not_enough_gems",
+   "v": "Pas assez de gemmes"
+  },
+  {
+   "k": "chest.tap",
+   "v": "TOUCHE POUR OUVRIR"
+  },
+  {
+   "k": "chest.gotit",
+   "v": "Tu as obtenu :"
+  },
+  {
+   "k": "chest.triple",
+   "v": "TRIPLER"
+  },
+  {
+   "k": "chest.continue",
+   "v": "CONTINUER"
+  },
+  {
+   "k": "hud.best",
+   "v": "RECORD"
+  },
+  {
+   "k": "hud.air",
+   "v": "Temps en l'air : +{0}"
+  },
+  {
+   "k": "complete.air",
+   "v": "Bonus d'air : +{0}"
+  },
+  {
+   "k": "quests.title",
+   "v": "Quêtes du jour"
+  },
+  {
+   "k": "quest.coins",
+   "v": "Récupère {0} pièces"
+  },
+  {
+   "k": "quest.speed",
+   "v": "Atteins {0} km/h"
+  },
+  {
+   "k": "quest.levels",
+   "v": "Termine {0} niveaux"
+  },
+  {
+   "k": "quest.air",
+   "v": "Passe {0} s en l'air"
+  },
+  {
+   "k": "quest.turbo",
+   "v": "Utilise le turbo {0} fois"
+  },
+  {
+   "k": "quests.claim",
+   "v": "RÉCLAMER"
+  },
+  {
+   "k": "quests.done",
+   "v": "FAIT"
+  },
+  {
+   "k": "quest.complete",
+   "v": "Quête terminée !"
+  },
+  {
+   "k": "quests.short",
+   "v": "Quêtes"
+  },
+  {
+   "k": "up.glide.fx",
+   "v": "-{0}% frottement"
+  },
+  {
+   "k": "up.power.fx",
+   "v": "+{0}% lancement"
+  },
+  {
+   "k": "up.rocket.fx",
+   "v": "Départ plus rapide"
+  },
+  {
+   "k": "cos_chef.fx",
+   "v": "+5% pièces"
+  },
+  {
+   "k": "cos_sunglasses.fx",
+   "v": "+3% lancement"
+  },
+  {
+   "k": "cos_scarf_blue.fx",
+   "v": "+3% de frottement en moins"
+  },
+  {
+   "k": "cos_goggles.fx",
+   "v": "+4% de frottement en moins"
+  },
+  {
+   "k": "cos_pirate.fx",
+   "v": "+8% pièces"
+  },
+  {
+   "k": "up.income.fx",
+   "v": "+{0}% pièces"
+  },
+  {
+   "k": "reward.title",
+   "v": "Tu as obtenu !"
+  },
+  {
+   "k": "reward.collect",
+   "v": "RÉCUPÉRER"
+  },
+  {
+   "k": "tut.1.1.title",
+   "v": "En piste !"
+  },
+  {
+   "k": "tut.1.1.body",
+   "v": "Appuie sur l'écran et fais glisser ton doigt à gauche et à droite pour diriger le chat."
+  },
+  {
+   "k": "tut.1.2.title",
+   "v": "Garde ta vitesse"
+  },
+  {
+   "k": "tut.1.2.body",
+   "v": "Tu ralentis sur terrain plat. Les rampes donnent de la vitesse et de l'air. Objectif : atteindre l'arrivée sans te crasher."
+  },
+  {
+   "k": "tut.2.1.title",
+   "v": "Collecte des pièces"
+  },
+  {
+   "k": "tut.2.1.body",
+   "v": "Ramasse les pièces sur la piste, puis améliore ton plateau et ton chat à la boutique."
+  },
+  {
+   "k": "tut.2.2.title",
+   "v": "Attention aux obstacles"
+  },
+  {
+   "k": "tut.2.2.body",
+   "v": "Les obstacles te ralentissent. Utilise le boost pour accélérer et décoller des rampes."
+  },
+  {
+   "k": "tut.ok",
+   "v": "COMPRIS"
+  },
+  {
+   "k": "tut.next",
+   "v": "Suivant"
+  },
+  {
+   "k": "tut.skip",
+   "v": "Passer"
+  },
+  {
+   "k": "map.w0",
+   "v": "VILLE"
+  },
+  {
+   "k": "map.w1",
+   "v": "MONTAGNE D'ÉTÉ"
+  },
+  {
+   "k": "map.w2",
+   "v": "MONTAGNE ENNEIGÉE"
+  },
+  {
+   "k": "map.w3",
+   "v": "BAIN ET MER"
+  }
+ ]
+}

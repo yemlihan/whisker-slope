@@ -1,0 +1,96 @@
+{
+ "entries": [
+  {
+   "k": "game.level_name.0",
+   "v": "Première bourrasque"
+  },
+  {
+   "k": "game.level_name.1",
+   "v": "Marches enneigées"
+  },
+  {
+   "k": "game.level_name.2",
+   "v": "Baisse-toi et fonce"
+  },
+  {
+   "k": "game.level_name.3",
+   "v": "Rampe en vue"
+  },
+  {
+   "k": "game.level_name.4",
+   "v": "Cascade de pièces"
+  },
+  {
+   "k": "game.level_name.5",
+   "v": "Camp d'entraînement"
+  },
+  {
+   "k": "game.level_name.6",
+   "v": "Panique au parking"
+  },
+  {
+   "k": "game.level_name.7",
+   "v": "Zigzag glacé"
+  },
+  {
+   "k": "game.level_name.8",
+   "v": "Passage étroit"
+  },
+  {
+   "k": "game.level_name.9",
+   "v": "Rue du boss"
+  },
+  {
+   "k": "game.level_name.10",
+   "v": "Glisse au coucher du soleil"
+  },
+  {
+   "k": "game.level_name.11",
+   "v": "Avenue glacée"
+  },
+  {
+   "k": "game.level_name.12",
+   "v": "Allée des lampadaires"
+  },
+  {
+   "k": "game.level_name.13",
+   "v": "Charcuterie froide"
+  },
+  {
+   "k": "game.level_name.14",
+   "v": "Rue glissante"
+  },
+  {
+   "k": "game.level_name.15",
+   "v": "Place poudreuse"
+  },
+  {
+   "k": "game.level_name.16",
+   "v": "Ruée de moustaches"
+  },
+  {
+   "k": "game.level_name.17",
+   "v": "Route des congères"
+  },
+  {
+   "k": "game.level_name.18",
+   "v": "Course du lait de minuit"
+  },
+  {
+   "k": "game.level_name.19",
+   "v": "Grande finale"
+  },
+  {
+   "k": "game.shield",
+   "v": "Bouclier !"
+  },
+  {
+   "k": "game.dizzy",
+   "v": "Minou étourdi !"
+  },
+  {
+   "k": "game.turbo_ready",
+   "v": "TURBO PRÊT"
+  }
+ ]
+}

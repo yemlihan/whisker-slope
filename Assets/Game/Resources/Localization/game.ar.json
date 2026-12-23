@@ -1,0 +1,96 @@
+{
+ "entries": [
+  {
+   "k": "game.level_name.0",
+   "v": "أول ندفة"
+  },
+  {
+   "k": "game.level_name.1",
+   "v": "درجات ثلجية"
+  },
+  {
+   "k": "game.level_name.2",
+   "v": "انحنِ وانطلق"
+  },
+  {
+   "k": "game.level_name.3",
+   "v": "منحدر صاعد"
+  },
+  {
+   "k": "game.level_name.4",
+   "v": "شلال العملات"
+  },
+  {
+   "k": "game.level_name.5",
+   "v": "معسكر التدريب"
+  },
+  {
+   "k": "game.level_name.6",
+   "v": "ذعر المواقف"
+  },
+  {
+   "k": "game.level_name.7",
+   "v": "تعرج متجمد"
+  },
+  {
+   "k": "game.level_name.8",
+   "v": "ضيق شديد"
+  },
+  {
+   "k": "game.level_name.9",
+   "v": "شارع الزعيم"
+  },
+  {
+   "k": "game.level_name.10",
+   "v": "انزلاق الغروب"
+  },
+  {
+   "k": "game.level_name.11",
+   "v": "الشارع الجليدي"
+  },
+  {
+   "k": "game.level_name.12",
+   "v": "زقاق المصابيح"
+  },
+  {
+   "k": "game.level_name.13",
+   "v": "لحوم باردة"
+  },
+  {
+   "k": "game.level_name.14",
+   "v": "الشارع الزلق"
+  },
+  {
+   "k": "game.level_name.15",
+   "v": "ساحة المسحوق"
+  },
+  {
+   "k": "game.level_name.16",
+   "v": "اندفاع الشوارب"
+  },
+  {
+   "k": "game.level_name.17",
+   "v": "طريق الثلوج"
+  },
+  {
+   "k": "game.level_name.18",
+   "v": "جولة حليب منتصف الليل"
+  },
+  {
+   "k": "game.level_name.19",
+   "v": "النهاية الكبرى"
+  },
+  {
+   "k": "game.shield",
+   "v": "درع!"
+  },
+  {
+   "k": "game.dizzy",
+   "v": "قطة دائخة!"
+  },
+  {
+   "k": "game.turbo_ready",
+   "v": "التيربو جاهز"
+  }
+ ]
+}

@@ -1,0 +1,96 @@
+{
+ "entries": [
+  {
+   "k": "game.level_name.0",
+   "v": "Primera nevada"
+  },
+  {
+   "k": "game.level_name.1",
+   "v": "Escalones nevados"
+  },
+  {
+   "k": "game.level_name.2",
+   "v": "Agacha y corre"
+  },
+  {
+   "k": "game.level_name.3",
+   "v": "Rampa arriba"
+  },
+  {
+   "k": "game.level_name.4",
+   "v": "Cascada de monedas"
+  },
+  {
+   "k": "game.level_name.5",
+   "v": "Campo de entrenamiento"
+  },
+  {
+   "k": "game.level_name.6",
+   "v": "Pánico en el parking"
+  },
+  {
+   "k": "game.level_name.7",
+   "v": "Zigzag helado"
+  },
+  {
+   "k": "game.level_name.8",
+   "v": "Aprieto total"
+  },
+  {
+   "k": "game.level_name.9",
+   "v": "Calle del jefe"
+  },
+  {
+   "k": "game.level_name.10",
+   "v": "Deslizar al atardecer"
+  },
+  {
+   "k": "game.level_name.11",
+   "v": "Avenida helada"
+  },
+  {
+   "k": "game.level_name.12",
+   "v": "Callejón de farolas"
+  },
+  {
+   "k": "game.level_name.13",
+   "v": "Fiambres fríos"
+  },
+  {
+   "k": "game.level_name.14",
+   "v": "Calle resbaladiza"
+  },
+  {
+   "k": "game.level_name.15",
+   "v": "Plaza polvo"
+  },
+  {
+   "k": "game.level_name.16",
+   "v": "Fiebre de bigotes"
+  },
+  {
+   "k": "game.level_name.17",
+   "v": "Ruta de ventisca"
+  },
+  {
+   "k": "game.level_name.18",
+   "v": "Carrera de leche"
+  },
+  {
+   "k": "game.level_name.19",
+   "v": "Gran final"
+  },
+  {
+   "k": "game.shield",
+   "v": "¡Escudo!"
+  },
+  {
+   "k": "game.dizzy",
+   "v": "¡Gatito mareado!"
+  },
+  {
+   "k": "game.turbo_ready",
+   "v": "TURBO LISTO"
+  }
+ ]
+}

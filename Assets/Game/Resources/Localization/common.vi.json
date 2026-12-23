@@ -1,75 +1,304 @@
-{"entries":[
-    {"k":"generic.ok","v":"OK"},
-    {"k":"generic.cancel","v":"Hủy"},
-    {"k":"generic.close","v":"Đóng"},
-    {"k":"generic.back","v":"Quay lại"},
-    {"k":"generic.loading","v":"Đang tải..."},
-    {"k":"generic.free","v":"Miễn phí"},
-    {"k":"generic.owned","v":"Đã sở hữu"},
-    {"k":"generic.locked","v":"Đã khóa"},
-    {"k":"generic.equip","v":"Trang bị"},
-    {"k":"generic.equipped","v":"Đang dùng"},
-    {"k":"generic.buy","v":"Mua"},
-    {"k":"generic.upgrade","v":"Nâng cấp"},
-    {"k":"generic.max","v":"MAX"},
-    {"k":"generic.claim","v":"Nhận"},
-    {"k":"generic.watch_ad","v":"Xem quảng cáo"},
-    {"k":"settings.title","v":"Cài đặt"},
-    {"k":"settings.music","v":"Nhạc"},
-    {"k":"settings.sound","v":"Âm thanh"},
-    {"k":"settings.vibration","v":"Rung"},
-    {"k":"settings.language","v":"Ngôn ngữ"},
-    {"k":"settings.sensitivity","v":"Độ nhạy"},
-    {"k":"settings.privacy","v":"Chính sách riêng tư"},
-    {"k":"settings.restore","v":"Khôi phục giao dịch"},
-    {"k":"settings.support","v":"Hỗ trợ"},
-    {"k":"settings.restore_done","v":"Đã khôi phục giao dịch!"},
-    {"k":"settings.restore_fail","v":"Không có gì để khôi phục."},
-    {"k":"shop.title","v":"Cửa hàng"},
-    {"k":"shop.tab_gems","v":"Kim cương"},
-    {"k":"shop.tab_coins","v":"Xu"},
-    {"k":"shop.tab_packs","v":"Gói"},
-    {"k":"shop.tab_costumes","v":"Trang phục"},
-    {"k":"shop.starter_pack","v":"Gói khởi đầu"},
-    {"k":"shop.best_value","v":"Giá trị nhất"},
-    {"k":"shop.no_ads","v":"Xóa quảng cáo"},
-    {"k":"shop.purchase_ok","v":"Mua thành công!"},
-    {"k":"shop.purchase_fail","v":"Mua thất bại. Vui lòng thử lại."},
-    {"k":"shop.not_enough_gems","v":"Không đủ kim cương!"},
-    {"k":"shop.not_enough_coins","v":"Không đủ xu!"},
-    {"k":"item.tray_silver","v":"Khay bạc"},
-    {"k":"item.tray_skate","v":"Khay ván trượt"},
-    {"k":"item.tray_carpet","v":"Khay thảm"},
-    {"k":"item.tray_pizza","v":"Khay pizza"},
-    {"k":"item.cos_chef","v":"Mũ đầu bếp"},
-    {"k":"item.cos_sunglasses","v":"Kính râm"},
-    {"k":"item.cos_scarf_blue","v":"Khăn xanh"},
-    {"k":"daily.title","v":"Quà hằng ngày"},
-    {"k":"daily.day","v":"Ngày {0}"},
-    {"k":"daily.claim","v":"Nhận"},
-    {"k":"daily.double","v":"Nhân đôi (xem quảng cáo)"},
-    {"k":"daily.big_prize","v":"Giải lớn!"},
-    {"k":"daily.claimed","v":"Đã nhận"},
-    {"k":"garage.title","v":"Gara"},
-    {"k":"garage.trays","v":"Khay"},
-    {"k":"garage.costumes","v":"Trang phục"},
-    {"k":"garage.level","v":"Cấp {0}"},
-    {"k":"lang.en","v":"English"},
-    {"k":"lang.tr","v":"Türkçe"},
-    {"k":"lang.es","v":"Español"},
-    {"k":"lang.pt-BR","v":"Português (Brasil)"},
-    {"k":"lang.de","v":"Deutsch"},
-    {"k":"lang.fr","v":"Français"},
-    {"k":"lang.it","v":"Italiano"},
-    {"k":"lang.ru","v":"Русский"},
-    {"k":"lang.ja","v":"日本語"},
-    {"k":"lang.ko","v":"한국어"},
-    {"k":"lang.zh-CN","v":"简体中文"},
-    {"k":"lang.zh-TW","v":"繁體中文"},
-    {"k":"lang.id","v":"Bahasa Indonesia"},
-    {"k":"lang.pl","v":"Polski"},
-    {"k":"lang.nl","v":"Nederlands"},
-    {"k":"lang.vi","v":"Tiếng Việt"},
-    {"k":"lang.th","v":"ไทย"},
-    {"k":"lang.ar","v":"العربية"}
-]}
+{
+ "entries": [
+  {
+   "k": "generic.ok",
+   "v": "OK"
+  },
+  {
+   "k": "generic.cancel",
+   "v": "Hủy"
+  },
+  {
+   "k": "generic.close",
+   "v": "Đóng"
+  },
+  {
+   "k": "generic.back",
+   "v": "Quay lại"
+  },
+  {
+   "k": "generic.loading",
+   "v": "Đang tải..."
+  },
+  {
+   "k": "generic.free",
+   "v": "Miễn phí"
+  },
+  {
+   "k": "generic.owned",
+   "v": "Đã sở hữu"
+  },
+  {
+   "k": "generic.locked",
+   "v": "Đã khóa"
+  },
+  {
+   "k": "generic.equip",
+   "v": "Trang bị"
+  },
+  {
+   "k": "generic.equipped",
+   "v": "Đang dùng"
+  },
+  {
+   "k": "generic.buy",
+   "v": "Mua"
+  },
+  {
+   "k": "generic.upgrade",
+   "v": "Nâng cấp"
+  },
+  {
+   "k": "generic.max",
+   "v": "MAX"
+  },
+  {
+   "k": "generic.claim",
+   "v": "Nhận"
+  },
+  {
+   "k": "generic.watch_ad",
+   "v": "Xem quảng cáo"
+  },
+  {
+   "k": "settings.title",
+   "v": "Cài đặt"
+  },
+  {
+   "k": "settings.music",
+   "v": "Nhạc"
+  },
+  {
+   "k": "settings.sound",
+   "v": "Âm thanh"
+  },
+  {
+   "k": "settings.vibration",
+   "v": "Rung"
+  },
+  {
+   "k": "settings.language",
+   "v": "Ngôn ngữ"
+  },
+  {
+   "k": "settings.sensitivity",
+   "v": "Độ nhạy"
+  },
+  {
+   "k": "settings.privacy",
+   "v": "Chính sách riêng tư"
+  },
+  {
+   "k": "settings.restore",
+   "v": "Khôi phục giao dịch"
+  },
+  {
+   "k": "settings.support",
+   "v": "Hỗ trợ"
+  },
+  {
+   "k": "settings.restore_done",
+   "v": "Đã khôi phục giao dịch!"
+  },
+  {
+   "k": "settings.restore_fail",
+   "v": "Không có gì để khôi phục."
+  },
+  {
+   "k": "shop.title",
+   "v": "Cửa hàng"
+  },
+  {
+   "k": "shop.tab_gems",
+   "v": "Kim cương"
+  },
+  {
+   "k": "shop.tab_coins",
+   "v": "Xu"
+  },
+  {
+   "k": "shop.tab_packs",
+   "v": "Gói"
+  },
+  {
+   "k": "shop.tab_costumes",
+   "v": "Trang phục"
+  },
+  {
+   "k": "shop.starter_pack",
+   "v": "Gói khởi đầu"
+  },
+  {
+   "k": "shop.best_value",
+   "v": "Giá trị nhất"
+  },
+  {
+   "k": "shop.no_ads",
+   "v": "Xóa quảng cáo"
+  },
+  {
+   "k": "shop.purchase_ok",
+   "v": "Mua thành công!"
+  },
+  {
+   "k": "shop.purchase_fail",
+   "v": "Mua thất bại. Vui lòng thử lại."
+  },
+  {
+   "k": "shop.not_enough_gems",
+   "v": "Không đủ kim cương!"
+  },
+  {
+   "k": "shop.not_enough_coins",
+   "v": "Không đủ xu!"
+  },
+  {
+   "k": "item.tray_silver",
+   "v": "Khay bạc"
+  },
+  {
+   "k": "item.tray_skate",
+   "v": "Khay ván trượt"
+  },
+  {
+   "k": "item.tray_carpet",
+   "v": "Khay thảm"
+  },
+  {
+   "k": "item.tray_pizza",
+   "v": "Khay pizza"
+  },
+  {
+   "k": "item.cos_chef",
+   "v": "Mũ đầu bếp"
+  },
+  {
+   "k": "item.cos_sunglasses",
+   "v": "Kính râm"
+  },
+  {
+   "k": "item.cos_scarf_blue",
+   "v": "Khăn xanh"
+  },
+  {
+   "k": "daily.title",
+   "v": "Quà hằng ngày"
+  },
+  {
+   "k": "daily.day",
+   "v": "Ngày {0}"
+  },
+  {
+   "k": "daily.claim",
+   "v": "Nhận"
+  },
+  {
+   "k": "daily.double",
+   "v": "Nhân đôi (xem quảng cáo)"
+  },
+  {
+   "k": "daily.big_prize",
+   "v": "Giải lớn!"
+  },
+  {
+   "k": "daily.claimed",
+   "v": "Đã nhận"
+  },
+  {
+   "k": "garage.title",
+   "v": "Gara"
+  },
+  {
+   "k": "garage.trays",
+   "v": "Khay"
+  },
+  {
+   "k": "garage.costumes",
+   "v": "Trang phục"
+  },
+  {
+   "k": "garage.level",
+   "v": "Cấp {0}"
+  },
+  {
+   "k": "lang.en",
+   "v": "English"
+  },
+  {
+   "k": "lang.tr",
+   "v": "Türkçe"
+  },
+  {
+   "k": "lang.es",
+   "v": "Español"
+  },
+  {
+   "k": "lang.pt-BR",
+   "v": "Português (Brasil)"
+  },
+  {
+   "k": "lang.de",
+   "v": "Deutsch"
+  },
+  {
+   "k": "lang.fr",
+   "v": "Français"
+  },
+  {
+   "k": "lang.it",
+   "v": "Italiano"
+  },
+  {
+   "k": "lang.ru",
+   "v": "Русский"
+  },
+  {
+   "k": "lang.ja",
+   "v": "日本語"
+  },
+  {
+   "k": "lang.ko",
+   "v": "한국어"
+  },
+  {
+   "k": "lang.zh-CN",
+   "v": "简体中文"
+  },
+  {
+   "k": "lang.zh-TW",
+   "v": "繁體中文"
+  },
+  {
+   "k": "lang.id",
+   "v": "Bahasa Indonesia"
+  },
+  {
+   "k": "lang.pl",
+   "v": "Polski"
+  },
+  {
+   "k": "lang.nl",
+   "v": "Nederlands"
+  },
+  {
+   "k": "lang.vi",
+   "v": "Tiếng Việt"
+  },
+  {
+   "k": "lang.th",
+   "v": "ไทย"
+  },
+  {
+   "k": "lang.ar",
+   "v": "العربية"
+  },
+  {
+   "k": "item.cos_goggles",
+   "v": "Kính trượt tuyết"
+  },
+  {
+   "k": "item.cos_pirate",
+   "v": "Mũ cướp biển"
+  }
+ ]
+}

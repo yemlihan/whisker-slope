@@ -1,0 +1,96 @@
+{
+ "entries": [
+  {
+   "k": "game.level_name.0",
+   "v": "はじめての雪"
+  },
+  {
+   "k": "game.level_name.1",
+   "v": "雪の階段"
+  },
+  {
+   "k": "game.level_name.2",
+   "v": "しゃがんでダッシュ"
+  },
+  {
+   "k": "game.level_name.3",
+   "v": "ジャンプ台アップ"
+  },
+  {
+   "k": "game.level_name.4",
+   "v": "コインの滝"
+  },
+  {
+   "k": "game.level_name.5",
+   "v": "ブートキャンプ"
+  },
+  {
+   "k": "game.level_name.6",
+   "v": "駐車場パニック"
+  },
+  {
+   "k": "game.level_name.7",
+   "v": "こおりのジグザグ"
+  },
+  {
+   "k": "game.level_name.8",
+   "v": "ぎゅうぎゅう"
+  },
+  {
+   "k": "game.level_name.9",
+   "v": "ボスストリート"
+  },
+  {
+   "k": "game.level_name.10",
+   "v": "夕焼けスライド"
+  },
+  {
+   "k": "game.level_name.11",
+   "v": "氷の大通り"
+  },
+  {
+   "k": "game.level_name.12",
+   "v": "街灯の小道"
+  },
+  {
+   "k": "game.level_name.13",
+   "v": "コールドカット"
+  },
+  {
+   "k": "game.level_name.14",
+   "v": "スキッドロウ"
+  },
+  {
+   "k": "game.level_name.15",
+   "v": "パウダープラザ"
+  },
+  {
+   "k": "game.level_name.16",
+   "v": "ヒゲダッシュ"
+  },
+  {
+   "k": "game.level_name.17",
+   "v": "吹きだまりドライブ"
+  },
+  {
+   "k": "game.level_name.18",
+   "v": "真夜中のミルク便"
+  },
+  {
+   "k": "game.level_name.19",
+   "v": "グランドフィナーレ"
+  },
+  {
+   "k": "game.shield",
+   "v": "シールド！"
+  },
+  {
+   "k": "game.dizzy",
+   "v": "ふらふらニャンコ！"
+  },
+  {
+   "k": "game.turbo_ready",
+   "v": "ターボ準備OK"
+  }
+ ]
+}

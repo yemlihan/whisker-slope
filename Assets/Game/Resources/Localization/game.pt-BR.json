@@ -1,0 +1,96 @@
+{
+ "entries": [
+  {
+   "k": "game.level_name.0",
+   "v": "Primeira rajada"
+  },
+  {
+   "k": "game.level_name.1",
+   "v": "Degraus nevados"
+  },
+  {
+   "k": "game.level_name.2",
+   "v": "Abaixe e corra"
+  },
+  {
+   "k": "game.level_name.3",
+   "v": "Rampa acima"
+  },
+  {
+   "k": "game.level_name.4",
+   "v": "Cascata de moedas"
+  },
+  {
+   "k": "game.level_name.5",
+   "v": "Campo de treino"
+  },
+  {
+   "k": "game.level_name.6",
+   "v": "Pânico no estacionamento"
+  },
+  {
+   "k": "game.level_name.7",
+   "v": "Ziguezague gelado"
+  },
+  {
+   "k": "game.level_name.8",
+   "v": "Aperto total"
+  },
+  {
+   "k": "game.level_name.9",
+   "v": "Rua do chefão"
+  },
+  {
+   "k": "game.level_name.10",
+   "v": "Deslize do pôr do sol"
+  },
+  {
+   "k": "game.level_name.11",
+   "v": "Avenida gelada"
+  },
+  {
+   "k": "game.level_name.12",
+   "v": "Beco dos postes"
+  },
+  {
+   "k": "game.level_name.13",
+   "v": "Frios gelados"
+  },
+  {
+   "k": "game.level_name.14",
+   "v": "Rua escorregadia"
+  },
+  {
+   "k": "game.level_name.15",
+   "v": "Praça de pó"
+  },
+  {
+   "k": "game.level_name.16",
+   "v": "Correria de bigodes"
+  },
+  {
+   "k": "game.level_name.17",
+   "v": "Estrada de neve"
+  },
+  {
+   "k": "game.level_name.18",
+   "v": "Corrida do leite"
+  },
+  {
+   "k": "game.level_name.19",
+   "v": "Grande final"
+  },
+  {
+   "k": "game.shield",
+   "v": "Escudo!"
+  },
+  {
+   "k": "game.dizzy",
+   "v": "Gatinho tonto!"
+  },
+  {
+   "k": "game.turbo_ready",
+   "v": "TURBO PRONTO"
+  }
+ ]
+}

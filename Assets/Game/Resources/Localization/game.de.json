@@ -1,0 +1,96 @@
+{
+ "entries": [
+  {
+   "k": "game.level_name.0",
+   "v": "Erster Flockenwirbel"
+  },
+  {
+   "k": "game.level_name.1",
+   "v": "Verschneite Stufen"
+  },
+  {
+   "k": "game.level_name.2",
+   "v": "Ducken und Sausen"
+  },
+  {
+   "k": "game.level_name.3",
+   "v": "Rampe hoch"
+  },
+  {
+   "k": "game.level_name.4",
+   "v": "Münzenkaskade"
+  },
+  {
+   "k": "game.level_name.5",
+   "v": "Grundausbildung"
+  },
+  {
+   "k": "game.level_name.6",
+   "v": "Parkplatz-Panik"
+  },
+  {
+   "k": "game.level_name.7",
+   "v": "Frostiger Zickzack"
+  },
+  {
+   "k": "game.level_name.8",
+   "v": "Enge Kiste"
+  },
+  {
+   "k": "game.level_name.9",
+   "v": "Bossstraße"
+  },
+  {
+   "k": "game.level_name.10",
+   "v": "Sonnenuntergangsrutsche"
+  },
+  {
+   "k": "game.level_name.11",
+   "v": "Eisige Allee"
+  },
+  {
+   "k": "game.level_name.12",
+   "v": "Laternengasse"
+  },
+  {
+   "k": "game.level_name.13",
+   "v": "Kalte Platte"
+  },
+  {
+   "k": "game.level_name.14",
+   "v": "Schlitterstraße"
+  },
+  {
+   "k": "game.level_name.15",
+   "v": "Pulverplatz"
+  },
+  {
+   "k": "game.level_name.16",
+   "v": "Schnurrhaar-Rausch"
+  },
+  {
+   "k": "game.level_name.17",
+   "v": "Schneewehen-Fahrt"
+  },
+  {
+   "k": "game.level_name.18",
+   "v": "Mitternachts-Milchtour"
+  },
+  {
+   "k": "game.level_name.19",
+   "v": "Großes Finale"
+  },
+  {
+   "k": "game.shield",
+   "v": "Schild!"
+  },
+  {
+   "k": "game.dizzy",
+   "v": "Schwindelige Mieze!"
+  },
+  {
+   "k": "game.turbo_ready",
+   "v": "TURBO BEREIT"
+  }
+ ]
+}

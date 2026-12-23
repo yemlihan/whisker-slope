@@ -1,75 +1,304 @@
-{"entries":[
-    {"k":"generic.ok","v":"Aceptar"},
-    {"k":"generic.cancel","v":"Cancelar"},
-    {"k":"generic.close","v":"Cerrar"},
-    {"k":"generic.back","v":"Atrás"},
-    {"k":"generic.loading","v":"Cargando..."},
-    {"k":"generic.free","v":"Gratis"},
-    {"k":"generic.owned","v":"Adquirido"},
-    {"k":"generic.locked","v":"Bloqueado"},
-    {"k":"generic.equip","v":"Equipar"},
-    {"k":"generic.equipped","v":"Equipado"},
-    {"k":"generic.buy","v":"Comprar"},
-    {"k":"generic.upgrade","v":"Mejorar"},
-    {"k":"generic.max","v":"MÁX"},
-    {"k":"generic.claim","v":"Reclamar"},
-    {"k":"generic.watch_ad","v":"Ver anuncio"},
-    {"k":"settings.title","v":"Ajustes"},
-    {"k":"settings.music","v":"Música"},
-    {"k":"settings.sound","v":"Sonido"},
-    {"k":"settings.vibration","v":"Vibración"},
-    {"k":"settings.language","v":"Idioma"},
-    {"k":"settings.sensitivity","v":"Sensibilidad"},
-    {"k":"settings.privacy","v":"Política de privacidad"},
-    {"k":"settings.restore","v":"Restaurar compras"},
-    {"k":"settings.support","v":"Soporte"},
-    {"k":"settings.restore_done","v":"¡Compras restauradas!"},
-    {"k":"settings.restore_fail","v":"No hay nada que restaurar."},
-    {"k":"shop.title","v":"Tienda"},
-    {"k":"shop.tab_gems","v":"Gemas"},
-    {"k":"shop.tab_coins","v":"Monedas"},
-    {"k":"shop.tab_packs","v":"Paquetes"},
-    {"k":"shop.tab_costumes","v":"Disfraces"},
-    {"k":"shop.starter_pack","v":"Pack inicial"},
-    {"k":"shop.best_value","v":"Mejor valor"},
-    {"k":"shop.no_ads","v":"Quitar anuncios"},
-    {"k":"shop.purchase_ok","v":"¡Compra realizada!"},
-    {"k":"shop.purchase_fail","v":"Error en la compra. Inténtalo de nuevo."},
-    {"k":"shop.not_enough_gems","v":"¡No tienes suficientes gemas!"},
-    {"k":"shop.not_enough_coins","v":"¡No tienes suficientes monedas!"},
-    {"k":"item.tray_silver","v":"Bandeja de plata"},
-    {"k":"item.tray_skate","v":"Bandeja skate"},
-    {"k":"item.tray_carpet","v":"Bandeja alfombra"},
-    {"k":"item.tray_pizza","v":"Bandeja pizza"},
-    {"k":"item.cos_chef","v":"Gorro de chef"},
-    {"k":"item.cos_sunglasses","v":"Gafas de sol"},
-    {"k":"item.cos_scarf_blue","v":"Bufanda azul"},
-    {"k":"daily.title","v":"Recompensa diaria"},
-    {"k":"daily.day","v":"Día {0}"},
-    {"k":"daily.claim","v":"Reclamar"},
-    {"k":"daily.double","v":"Duplicar (ver anuncio)"},
-    {"k":"daily.big_prize","v":"¡Gran premio!"},
-    {"k":"daily.claimed","v":"Reclamado"},
-    {"k":"garage.title","v":"Garaje"},
-    {"k":"garage.trays","v":"Bandejas"},
-    {"k":"garage.costumes","v":"Disfraces"},
-    {"k":"garage.level","v":"NV. {0}"},
-    {"k":"lang.en","v":"English"},
-    {"k":"lang.tr","v":"Türkçe"},
-    {"k":"lang.es","v":"Español"},
-    {"k":"lang.pt-BR","v":"Português (Brasil)"},
-    {"k":"lang.de","v":"Deutsch"},
-    {"k":"lang.fr","v":"Français"},
-    {"k":"lang.it","v":"Italiano"},
-    {"k":"lang.ru","v":"Русский"},
-    {"k":"lang.ja","v":"日本語"},
-    {"k":"lang.ko","v":"한국어"},
-    {"k":"lang.zh-CN","v":"简体中文"},
-    {"k":"lang.zh-TW","v":"繁體中文"},
-    {"k":"lang.id","v":"Bahasa Indonesia"},
-    {"k":"lang.pl","v":"Polski"},
-    {"k":"lang.nl","v":"Nederlands"},
-    {"k":"lang.vi","v":"Tiếng Việt"},
-    {"k":"lang.th","v":"ไทย"},
-    {"k":"lang.ar","v":"العربية"}
-]}
+{
+ "entries": [
+  {
+   "k": "generic.ok",
+   "v": "Aceptar"
+  },
+  {
+   "k": "generic.cancel",
+   "v": "Cancelar"
+  },
+  {
+   "k": "generic.close",
+   "v": "Cerrar"
+  },
+  {
+   "k": "generic.back",
+   "v": "Atrás"
+  },
+  {
+   "k": "generic.loading",
+   "v": "Cargando..."
+  },
+  {
+   "k": "generic.free",
+   "v": "Gratis"
+  },
+  {
+   "k": "generic.owned",
+   "v": "Adquirido"
+  },
+  {
+   "k": "generic.locked",
+   "v": "Bloqueado"
+  },
+  {
+   "k": "generic.equip",
+   "v": "Equipar"
+  },
+  {
+   "k": "generic.equipped",
+   "v": "Equipado"
+  },
+  {
+   "k": "generic.buy",
+   "v": "Comprar"
+  },
+  {
+   "k": "generic.upgrade",
+   "v": "Mejorar"
+  },
+  {
+   "k": "generic.max",
+   "v": "MÁX"
+  },
+  {
+   "k": "generic.claim",
+   "v": "Reclamar"
+  },
+  {
+   "k": "generic.watch_ad",
+   "v": "Ver anuncio"
+  },
+  {
+   "k": "settings.title",
+   "v": "Ajustes"
+  },
+  {
+   "k": "settings.music",
+   "v": "Música"
+  },
+  {
+   "k": "settings.sound",
+   "v": "Sonido"
+  },
+  {
+   "k": "settings.vibration",
+   "v": "Vibración"
+  },
+  {
+   "k": "settings.language",
+   "v": "Idioma"
+  },
+  {
+   "k": "settings.sensitivity",
+   "v": "Sensibilidad"
+  },
+  {
+   "k": "settings.privacy",
+   "v": "Política de privacidad"
+  },
+  {
+   "k": "settings.restore",
+   "v": "Restaurar compras"
+  },
+  {
+   "k": "settings.support",
+   "v": "Soporte"
+  },
+  {
+   "k": "settings.restore_done",
+   "v": "¡Compras restauradas!"
+  },
+  {
+   "k": "settings.restore_fail",
+   "v": "No hay nada que restaurar."
+  },
+  {
+   "k": "shop.title",
+   "v": "Tienda"
+  },
+  {
+   "k": "shop.tab_gems",
+   "v": "Gemas"
+  },
+  {
+   "k": "shop.tab_coins",
+   "v": "Monedas"
+  },
+  {
+   "k": "shop.tab_packs",
+   "v": "Paquetes"
+  },
+  {
+   "k": "shop.tab_costumes",
+   "v": "Disfraces"
+  },
+  {
+   "k": "shop.starter_pack",
+   "v": "Pack inicial"
+  },
+  {
+   "k": "shop.best_value",
+   "v": "Mejor valor"
+  },
+  {
+   "k": "shop.no_ads",
+   "v": "Quitar anuncios"
+  },
+  {
+   "k": "shop.purchase_ok",
+   "v": "¡Compra realizada!"
+  },
+  {
+   "k": "shop.purchase_fail",
+   "v": "Error en la compra. Inténtalo de nuevo."
+  },
+  {
+   "k": "shop.not_enough_gems",
+   "v": "¡No tienes suficientes gemas!"
+  },
+  {
+   "k": "shop.not_enough_coins",
+   "v": "¡No tienes suficientes monedas!"
+  },
+  {
+   "k": "item.tray_silver",
+   "v": "Bandeja de plata"
+  },
+  {
+   "k": "item.tray_skate",
+   "v": "Bandeja skate"
+  },
+  {
+   "k": "item.tray_carpet",
+   "v": "Bandeja alfombra"
+  },
+  {
+   "k": "item.tray_pizza",
+   "v": "Bandeja pizza"
+  },
+  {
+   "k": "item.cos_chef",
+   "v": "Gorro de chef"
+  },
+  {
+   "k": "item.cos_sunglasses",
+   "v": "Gafas de sol"
+  },
+  {
+   "k": "item.cos_scarf_blue",
+   "v": "Bufanda azul"
+  },
+  {
+   "k": "daily.title",
+   "v": "Recompensa diaria"
+  },
+  {
+   "k": "daily.day",
+   "v": "Día {0}"
+  },
+  {
+   "k": "daily.claim",
+   "v": "Reclamar"
+  },
+  {
+   "k": "daily.double",
+   "v": "Duplicar (ver anuncio)"
+  },
+  {
+   "k": "daily.big_prize",
+   "v": "¡Gran premio!"
+  },
+  {
+   "k": "daily.claimed",
+   "v": "Reclamado"
+  },
+  {
+   "k": "garage.title",
+   "v": "Garaje"
+  },
+  {
+   "k": "garage.trays",
+   "v": "Bandejas"
+  },
+  {
+   "k": "garage.costumes",
+   "v": "Disfraces"
+  },
+  {
+   "k": "garage.level",
+   "v": "NV. {0}"
+  },
+  {
+   "k": "lang.en",
+   "v": "English"
+  },
+  {
+   "k": "lang.tr",
+   "v": "Türkçe"
+  },
+  {
+   "k": "lang.es",
+   "v": "Español"
+  },
+  {
+   "k": "lang.pt-BR",
+   "v": "Português (Brasil)"
+  },
+  {
+   "k": "lang.de",
+   "v": "Deutsch"
+  },
+  {
+   "k": "lang.fr",
+   "v": "Français"
+  },
+  {
+   "k": "lang.it",
+   "v": "Italiano"
+  },
+  {
+   "k": "lang.ru",
+   "v": "Русский"
+  },
+  {
+   "k": "lang.ja",
+   "v": "日本語"
+  },
+  {
+   "k": "lang.ko",
+   "v": "한국어"
+  },
+  {
+   "k": "lang.zh-CN",
+   "v": "简体中文"
+  },
+  {
+   "k": "lang.zh-TW",
+   "v": "繁體中文"
+  },
+  {
+   "k": "lang.id",
+   "v": "Bahasa Indonesia"
+  },
+  {
+   "k": "lang.pl",
+   "v": "Polski"
+  },
+  {
+   "k": "lang.nl",
+   "v": "Nederlands"
+  },
+  {
+   "k": "lang.vi",
+   "v": "Tiếng Việt"
+  },
+  {
+   "k": "lang.th",
+   "v": "ไทย"
+  },
+  {
+   "k": "lang.ar",
+   "v": "العربية"
+  },
+  {
+   "k": "item.cos_goggles",
+   "v": "Gafas de esquí"
+  },
+  {
+   "k": "item.cos_pirate",
+   "v": "Sombrero pirata"
+  }
+ ]
+}

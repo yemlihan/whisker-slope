@@ -1,0 +1,444 @@
+{
+ "entries": [
+  {
+   "k": "splash.title",
+   "v": "WHISKER\nSLOPE"
+  },
+  {
+   "k": "splash.tagline",
+   "v": "滑行、闪避、呼噜！"
+  },
+  {
+   "k": "home.play",
+   "v": "开始"
+  },
+  {
+   "k": "home.level",
+   "v": "第 {0} 关"
+  },
+  {
+   "k": "home.shop",
+   "v": "商店"
+  },
+  {
+   "k": "home.garage",
+   "v": "车库"
+  },
+  {
+   "k": "home.daily",
+   "v": "每日"
+  },
+  {
+   "k": "home.settings",
+   "v": "设置"
+  },
+  {
+   "k": "map.world",
+   "v": "世界 1"
+  },
+  {
+   "k": "map.city",
+   "v": "城市"
+  },
+  {
+   "k": "map.go",
+   "v": "出发！"
+  },
+  {
+   "k": "hud.turbo",
+   "v": "涡轮"
+  },
+  {
+   "k": "hud.kmh",
+   "v": "{0} 公里/小时"
+  },
+  {
+   "k": "pause.title",
+   "v": "已暂停"
+  },
+  {
+   "k": "pause.resume",
+   "v": "继续"
+  },
+  {
+   "k": "pause.retry",
+   "v": "重试"
+  },
+  {
+   "k": "pause.home",
+   "v": "主页"
+  },
+  {
+   "k": "oops.title",
+   "v": "哎呀！"
+  },
+  {
+   "k": "oops.try_again",
+   "v": "再试一次"
+  },
+  {
+   "k": "oops.continue_ad",
+   "v": "继续（观看广告）"
+  },
+  {
+   "k": "oops.progress",
+   "v": "{0}%"
+  },
+  {
+   "k": "oops.help_title",
+   "v": "需要帮助？免费领取护盾！"
+  },
+  {
+   "k": "oops.help_shield",
+   "v": "免费护盾（广告）"
+  },
+  {
+   "k": "complete.title",
+   "v": "关卡完成！"
+  },
+  {
+   "k": "complete.next",
+   "v": "下一关"
+  },
+  {
+   "k": "complete.double",
+   "v": "金币 x2"
+  },
+  {
+   "k": "complete.reward",
+   "v": "+{0}"
+  },
+  {
+   "k": "intro.skip",
+   "v": "跳过"
+  },
+  {
+   "k": "consent.title",
+   "v": "开始之前"
+  },
+  {
+   "k": "consent.body",
+   "v": "我们会使用你的数据来展示适合你的广告并改进游戏。你可以随时在设备设置中更改选择。"
+  },
+  {
+   "k": "consent.accept",
+   "v": "继续"
+  },
+  {
+   "k": "tutorial.swipe_sides",
+   "v": "向左或向右滑动来转向！"
+  },
+  {
+   "k": "tutorial.swipe_up",
+   "v": "向上滑动跳跃！"
+  },
+  {
+   "k": "tutorial.swipe_down",
+   "v": "向下滑动蹲下！"
+  },
+  {
+   "k": "tutorial.turbo",
+   "v": "蓄满能量条，然后点击涡轮！"
+  },
+  {
+   "k": "tutorial.ramp",
+   "v": "冲上坡道保持速度！"
+  },
+  {
+   "k": "tutorial.ramp_ahead",
+   "v": "前方有坡道！转向它来加速！"
+  },
+  {
+   "k": "tutorial.ramp_good",
+   "v": "太棒了！坡道能给你加速！"
+  },
+  {
+   "k": "tutorial.low_speed",
+   "v": "你在减速！抓住下一个坡道！"
+  },
+  {
+   "k": "intro.tap",
+   "v": "点击开始滑行！"
+  },
+  {
+   "k": "notif.daily.title",
+   "v": "你的每日奖励已准备好！"
+  },
+  {
+   "k": "notif.daily.body",
+   "v": "快来和猫咪一起滑行并领取吧。"
+  },
+  {
+   "k": "notif.back.title",
+   "v": "猫咪想你了"
+  },
+  {
+   "k": "notif.back.body",
+   "v": "新的雪道在等你。准备好出发了吗？"
+  },
+  {
+   "k": "complete.home",
+   "v": "主页"
+  },
+  {
+   "k": "offer.title",
+   "v": "新手礼包"
+  },
+  {
+   "k": "offer.ends",
+   "v": "剩余时间：{0}"
+  },
+  {
+   "k": "offer.best",
+   "v": "超值之选！"
+  },
+  {
+   "k": "offer.short",
+   "v": "优惠"
+  },
+  {
+   "k": "home.tap",
+   "v": "开始"
+  },
+  {
+   "k": "up.glide",
+   "v": "滑行"
+  },
+  {
+   "k": "up.power",
+   "v": "力量"
+  },
+  {
+   "k": "up.income",
+   "v": "收入"
+  },
+  {
+   "k": "up.rocket",
+   "v": "火箭"
+  },
+  {
+   "k": "up.max",
+   "v": "已满级"
+  },
+  {
+   "k": "chest.open",
+   "v": "打开"
+  },
+  {
+   "k": "chest.got",
+   "v": "+{0} 金币，+{1} 宝石"
+  },
+  {
+   "k": "cal.title",
+   "v": "冬日日历"
+  },
+  {
+   "k": "cal.short",
+   "v": "日历"
+  },
+  {
+   "k": "cal.info",
+   "v": "每天登录即可打开当天的礼物。打开全部 24 天即可领取第 25 天！"
+  },
+  {
+   "k": "cal.final",
+   "v": "终极大礼"
+  },
+  {
+   "k": "cal.final.sub",
+   "v": "宝石、金币和滑板托盘！"
+  },
+  {
+   "k": "cal.wait",
+   "v": "第 {0} 天再来吧！"
+  },
+  {
+   "k": "cal.need",
+   "v": "请先打开全部 24 天！"
+  },
+  {
+   "k": "reward.coins",
+   "v": "+{0} 金币"
+  },
+  {
+   "k": "reward.gems",
+   "v": "+{0} 宝石"
+  },
+  {
+   "k": "shop.not_enough_gems",
+   "v": "宝石不足"
+  },
+  {
+   "k": "chest.tap",
+   "v": "点击打开"
+  },
+  {
+   "k": "chest.gotit",
+   "v": "你获得了："
+  },
+  {
+   "k": "chest.triple",
+   "v": "三倍领取"
+  },
+  {
+   "k": "chest.continue",
+   "v": "继续"
+  },
+  {
+   "k": "hud.best",
+   "v": "最佳"
+  },
+  {
+   "k": "hud.air",
+   "v": "滞空时间：+{0}"
+  },
+  {
+   "k": "complete.air",
+   "v": "滞空奖励：+{0}"
+  },
+  {
+   "k": "quests.title",
+   "v": "每日任务"
+  },
+  {
+   "k": "quest.coins",
+   "v": "收集 {0} 枚金币"
+  },
+  {
+   "k": "quest.speed",
+   "v": "达到 {0} 公里/小时"
+  },
+  {
+   "k": "quest.levels",
+   "v": "完成 {0} 个关卡"
+  },
+  {
+   "k": "quest.air",
+   "v": "在空中停留 {0} 秒"
+  },
+  {
+   "k": "quest.turbo",
+   "v": "使用涡轮 {0} 次"
+  },
+  {
+   "k": "quests.claim",
+   "v": "领取"
+  },
+  {
+   "k": "quests.done",
+   "v": "完成"
+  },
+  {
+   "k": "quest.complete",
+   "v": "任务完成！"
+  },
+  {
+   "k": "quests.short",
+   "v": "任务"
+  },
+  {
+   "k": "up.glide.fx",
+   "v": "摩擦 -{0}%"
+  },
+  {
+   "k": "up.power.fx",
+   "v": "发射 +{0}%"
+  },
+  {
+   "k": "up.rocket.fx",
+   "v": "起步更快"
+  },
+  {
+   "k": "cos_chef.fx",
+   "v": "金币 +5%"
+  },
+  {
+   "k": "cos_sunglasses.fx",
+   "v": "发射 +3%"
+  },
+  {
+   "k": "cos_scarf_blue.fx",
+   "v": "摩擦减少 3%"
+  },
+  {
+   "k": "cos_goggles.fx",
+   "v": "摩擦减少 4%"
+  },
+  {
+   "k": "cos_pirate.fx",
+   "v": "金币 +8%"
+  },
+  {
+   "k": "up.income.fx",
+   "v": "金币 +{0}%"
+  },
+  {
+   "k": "reward.title",
+   "v": "你获得了！"
+  },
+  {
+   "k": "reward.collect",
+   "v": "收取"
+  },
+  {
+   "k": "tut.1.1.title",
+   "v": "开始滑行！"
+  },
+  {
+   "k": "tut.1.1.body",
+   "v": "按住屏幕并左右滑动手指来操控猫咪。"
+  },
+  {
+   "k": "tut.1.2.title",
+   "v": "保持速度"
+  },
+  {
+   "k": "tut.1.2.body",
+   "v": "在平地上你会减速。坡道能带来速度和滞空。目标：不撞车到达终点。"
+  },
+  {
+   "k": "tut.2.1.title",
+   "v": "收集金币"
+  },
+  {
+   "k": "tut.2.1.body",
+   "v": "拾取赛道上的金币，然后在商店升级托盘和猫咪。"
+  },
+  {
+   "k": "tut.2.2.title",
+   "v": "小心障碍物"
+  },
+  {
+   "k": "tut.2.2.body",
+   "v": "撞到障碍物会减速。使用加速来提速并从坡道飞起。"
+  },
+  {
+   "k": "tut.ok",
+   "v": "知道了"
+  },
+  {
+   "k": "tut.next",
+   "v": "下一步"
+  },
+  {
+   "k": "tut.skip",
+   "v": "跳过"
+  },
+  {
+   "k": "map.w0",
+   "v": "城市"
+  },
+  {
+   "k": "map.w1",
+   "v": "夏日山峰"
+  },
+  {
+   "k": "map.w2",
+   "v": "雪山"
+  },
+  {
+   "k": "map.w3",
+   "v": "浴室与海边"
+  }
+ ]
+}

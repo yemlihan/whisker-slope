@@ -1,0 +1,444 @@
+{
+ "entries": [
+  {
+   "k": "splash.title",
+   "v": "WHISKER\nSLOPE"
+  },
+  {
+   "k": "splash.tagline",
+   "v": "Deslize. Desvie. Ronrone!"
+  },
+  {
+   "k": "home.play",
+   "v": "JOGAR"
+  },
+  {
+   "k": "home.level",
+   "v": "FASE {0}"
+  },
+  {
+   "k": "home.shop",
+   "v": "LOJA"
+  },
+  {
+   "k": "home.garage",
+   "v": "GARAGEM"
+  },
+  {
+   "k": "home.daily",
+   "v": "DIÁRIO"
+  },
+  {
+   "k": "home.settings",
+   "v": "AJUSTES"
+  },
+  {
+   "k": "map.world",
+   "v": "MUNDO 1"
+  },
+  {
+   "k": "map.city",
+   "v": "CIDADE"
+  },
+  {
+   "k": "map.go",
+   "v": "VAI!"
+  },
+  {
+   "k": "hud.turbo",
+   "v": "TURBO"
+  },
+  {
+   "k": "hud.kmh",
+   "v": "{0} km/h"
+  },
+  {
+   "k": "pause.title",
+   "v": "PAUSADO"
+  },
+  {
+   "k": "pause.resume",
+   "v": "CONTINUAR"
+  },
+  {
+   "k": "pause.retry",
+   "v": "TENTAR DE NOVO"
+  },
+  {
+   "k": "pause.home",
+   "v": "INÍCIO"
+  },
+  {
+   "k": "oops.title",
+   "v": "OPS!"
+  },
+  {
+   "k": "oops.try_again",
+   "v": "TENTAR DE NOVO"
+  },
+  {
+   "k": "oops.continue_ad",
+   "v": "CONTINUAR (VER ANÚNCIO)"
+  },
+  {
+   "k": "oops.progress",
+   "v": "{0}%"
+  },
+  {
+   "k": "oops.help_title",
+   "v": "Precisa de ajuda? Ganhe um escudo grátis!"
+  },
+  {
+   "k": "oops.help_shield",
+   "v": "ESCUDO GRÁTIS (ANÚNCIO)"
+  },
+  {
+   "k": "complete.title",
+   "v": "FASE CONCLUÍDA!"
+  },
+  {
+   "k": "complete.next",
+   "v": "PRÓXIMA"
+  },
+  {
+   "k": "complete.double",
+   "v": "x2 MOEDAS"
+  },
+  {
+   "k": "complete.reward",
+   "v": "+{0}"
+  },
+  {
+   "k": "intro.skip",
+   "v": "PULAR"
+  },
+  {
+   "k": "consent.title",
+   "v": "Antes de começar"
+  },
+  {
+   "k": "consent.body",
+   "v": "Usamos seus dados para mostrar anúncios que combinam com você e melhorar o jogo. Você pode mudar suas escolhas a qualquer momento nos ajustes do aparelho."
+  },
+  {
+   "k": "consent.accept",
+   "v": "CONTINUAR"
+  },
+  {
+   "k": "tutorial.swipe_sides",
+   "v": "Deslize para a esquerda ou direita para guiar!"
+  },
+  {
+   "k": "tutorial.swipe_up",
+   "v": "Deslize para cima para pular!"
+  },
+  {
+   "k": "tutorial.swipe_down",
+   "v": "Deslize para baixo para se abaixar!"
+  },
+  {
+   "k": "tutorial.turbo",
+   "v": "Encha a barra e toque em TURBO!"
+  },
+  {
+   "k": "tutorial.ramp",
+   "v": "Pegue as rampas para manter a velocidade!"
+  },
+  {
+   "k": "tutorial.ramp_ahead",
+   "v": "Rampa à frente! Vá até ela para acelerar!"
+  },
+  {
+   "k": "tutorial.ramp_good",
+   "v": "Ótimo! As rampas dão velocidade!"
+  },
+  {
+   "k": "tutorial.low_speed",
+   "v": "Você está desacelerando! Pegue a próxima rampa!"
+  },
+  {
+   "k": "intro.tap",
+   "v": "TOQUE PARA DESLIZAR!"
+  },
+  {
+   "k": "notif.daily.title",
+   "v": "Sua recompensa diária está pronta!"
+  },
+  {
+   "k": "notif.daily.body",
+   "v": "Venha deslizar com o gato e pegue."
+  },
+  {
+   "k": "notif.back.title",
+   "v": "O gato sente sua falta"
+  },
+  {
+   "k": "notif.back.body",
+   "v": "Novas pistas esperam. Pronto para uma corrida?"
+  },
+  {
+   "k": "complete.home",
+   "v": "Início"
+  },
+  {
+   "k": "offer.title",
+   "v": "PACOTE INICIAL"
+  },
+  {
+   "k": "offer.ends",
+   "v": "Termina em: {0}"
+  },
+  {
+   "k": "offer.best",
+   "v": "Melhor custo-benefício!"
+  },
+  {
+   "k": "offer.short",
+   "v": "Oferta"
+  },
+  {
+   "k": "home.tap",
+   "v": "JOGAR"
+  },
+  {
+   "k": "up.glide",
+   "v": "DESLIZE"
+  },
+  {
+   "k": "up.power",
+   "v": "FORÇA"
+  },
+  {
+   "k": "up.income",
+   "v": "GANHOS"
+  },
+  {
+   "k": "up.rocket",
+   "v": "FOGUETE"
+  },
+  {
+   "k": "up.max",
+   "v": "MÁX"
+  },
+  {
+   "k": "chest.open",
+   "v": "ABRIR"
+  },
+  {
+   "k": "chest.got",
+   "v": "+{0} moedas, +{1} gemas"
+  },
+  {
+   "k": "cal.title",
+   "v": "CALENDÁRIO DE INVERNO"
+  },
+  {
+   "k": "cal.short",
+   "v": "Calendário"
+  },
+  {
+   "k": "cal.info",
+   "v": "Entre todo dia para abrir o presente do dia. Abra os 24 dias e pegue o dia 25!"
+  },
+  {
+   "k": "cal.final",
+   "v": "GRANDE PRESENTE"
+  },
+  {
+   "k": "cal.final.sub",
+   "v": "Gemas, moedas e uma bandeja skate!"
+  },
+  {
+   "k": "cal.wait",
+   "v": "Volte no dia {0}!"
+  },
+  {
+   "k": "cal.need",
+   "v": "Abra os 24 dias primeiro!"
+  },
+  {
+   "k": "reward.coins",
+   "v": "+{0} moedas"
+  },
+  {
+   "k": "reward.gems",
+   "v": "+{0} gemas"
+  },
+  {
+   "k": "shop.not_enough_gems",
+   "v": "Gemas insuficientes"
+  },
+  {
+   "k": "chest.tap",
+   "v": "TOQUE PARA ABRIR"
+  },
+  {
+   "k": "chest.gotit",
+   "v": "Você ganhou:"
+  },
+  {
+   "k": "chest.triple",
+   "v": "TRIPLICAR"
+  },
+  {
+   "k": "chest.continue",
+   "v": "CONTINUAR"
+  },
+  {
+   "k": "hud.best",
+   "v": "RECORDE"
+  },
+  {
+   "k": "hud.air",
+   "v": "Tempo no ar: +{0}"
+  },
+  {
+   "k": "complete.air",
+   "v": "Bônus de ar: +{0}"
+  },
+  {
+   "k": "quests.title",
+   "v": "Missões diárias"
+  },
+  {
+   "k": "quest.coins",
+   "v": "Colete {0} moedas"
+  },
+  {
+   "k": "quest.speed",
+   "v": "Alcance {0} km/h"
+  },
+  {
+   "k": "quest.levels",
+   "v": "Conclua {0} fases"
+  },
+  {
+   "k": "quest.air",
+   "v": "Passe {0} s no ar"
+  },
+  {
+   "k": "quest.turbo",
+   "v": "Use o turbo {0} vezes"
+  },
+  {
+   "k": "quests.claim",
+   "v": "RESGATAR"
+  },
+  {
+   "k": "quests.done",
+   "v": "FEITO"
+  },
+  {
+   "k": "quest.complete",
+   "v": "Missão concluída!"
+  },
+  {
+   "k": "quests.short",
+   "v": "Missões"
+  },
+  {
+   "k": "up.glide.fx",
+   "v": "-{0}% atrito"
+  },
+  {
+   "k": "up.power.fx",
+   "v": "+{0}% lançamento"
+  },
+  {
+   "k": "up.rocket.fx",
+   "v": "Largada mais rápida"
+  },
+  {
+   "k": "cos_chef.fx",
+   "v": "+5% moedas"
+  },
+  {
+   "k": "cos_sunglasses.fx",
+   "v": "+3% lançamento"
+  },
+  {
+   "k": "cos_scarf_blue.fx",
+   "v": "+3% menos atrito"
+  },
+  {
+   "k": "cos_goggles.fx",
+   "v": "+4% menos atrito"
+  },
+  {
+   "k": "cos_pirate.fx",
+   "v": "+8% moedas"
+  },
+  {
+   "k": "up.income.fx",
+   "v": "+{0}% moedas"
+  },
+  {
+   "k": "reward.title",
+   "v": "Você ganhou!"
+  },
+  {
+   "k": "reward.collect",
+   "v": "COLETAR"
+  },
+  {
+   "k": "tut.1.1.title",
+   "v": "Comece a deslizar!"
+  },
+  {
+   "k": "tut.1.1.body",
+   "v": "Pressione a tela e deslize o dedo para a esquerda e direita para guiar o gato."
+  },
+  {
+   "k": "tut.1.2.title",
+   "v": "Mantenha a velocidade"
+  },
+  {
+   "k": "tut.1.2.body",
+   "v": "No plano você desacelera. As rampas dão velocidade e ar. Objetivo: chegar à linha final sem bater."
+  },
+  {
+   "k": "tut.2.1.title",
+   "v": "Colete moedas"
+  },
+  {
+   "k": "tut.2.1.body",
+   "v": "Pegue as moedas da pista e depois melhore sua bandeja e seu gato na loja."
+  },
+  {
+   "k": "tut.2.2.title",
+   "v": "Cuidado com os obstáculos"
+  },
+  {
+   "k": "tut.2.2.body",
+   "v": "Obstáculos te desaceleram. Use o impulso para acelerar e voar das rampas."
+  },
+  {
+   "k": "tut.ok",
+   "v": "ENTENDI"
+  },
+  {
+   "k": "tut.next",
+   "v": "Próximo"
+  },
+  {
+   "k": "tut.skip",
+   "v": "Pular"
+  },
+  {
+   "k": "map.w0",
+   "v": "CIDADE"
+  },
+  {
+   "k": "map.w1",
+   "v": "MONTANHA DE VERÃO"
+  },
+  {
+   "k": "map.w2",
+   "v": "MONTANHA NEVADA"
+  },
+  {
+   "k": "map.w3",
+   "v": "BANHEIRO E MAR"
+  }
+ ]
+}

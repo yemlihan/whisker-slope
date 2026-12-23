@@ -1,0 +1,96 @@
+{
+ "entries": [
+  {
+   "k": "game.level_name.0",
+   "v": "Eerste sneeuwvlaag"
+  },
+  {
+   "k": "game.level_name.1",
+   "v": "Besneeuwde treden"
+  },
+  {
+   "k": "game.level_name.2",
+   "v": "Bukken en rennen"
+  },
+  {
+   "k": "game.level_name.3",
+   "v": "Helling op"
+  },
+  {
+   "k": "game.level_name.4",
+   "v": "Muntenregen"
+  },
+  {
+   "k": "game.level_name.5",
+   "v": "Bootcamp"
+  },
+  {
+   "k": "game.level_name.6",
+   "v": "Parkeerpaniek"
+  },
+  {
+   "k": "game.level_name.7",
+   "v": "IJzige zigzag"
+  },
+  {
+   "k": "game.level_name.8",
+   "v": "Krappe doorgang"
+  },
+  {
+   "k": "game.level_name.9",
+   "v": "Baasstraat"
+  },
+  {
+   "k": "game.level_name.10",
+   "v": "Zonsondergangsglijbaan"
+  },
+  {
+   "k": "game.level_name.11",
+   "v": "IJzige laan"
+  },
+  {
+   "k": "game.level_name.12",
+   "v": "Lantaarnsteeg"
+  },
+  {
+   "k": "game.level_name.13",
+   "v": "Koude sneden"
+  },
+  {
+   "k": "game.level_name.14",
+   "v": "Glibberstraat"
+  },
+  {
+   "k": "game.level_name.15",
+   "v": "Poederplein"
+  },
+  {
+   "k": "game.level_name.16",
+   "v": "Snorhaarrace"
+  },
+  {
+   "k": "game.level_name.17",
+   "v": "Sneeuwjachtroute"
+  },
+  {
+   "k": "game.level_name.18",
+   "v": "Middernachtmelkrit"
+  },
+  {
+   "k": "game.level_name.19",
+   "v": "Grote finale"
+  },
+  {
+   "k": "game.shield",
+   "v": "Schild!"
+  },
+  {
+   "k": "game.dizzy",
+   "v": "Duizelig katje!"
+  },
+  {
+   "k": "game.turbo_ready",
+   "v": "TURBO KLAAR"
+  }
+ ]
+}

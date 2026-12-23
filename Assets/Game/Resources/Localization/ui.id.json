@@ -1,0 +1,444 @@
+{
+ "entries": [
+  {
+   "k": "splash.title",
+   "v": "WHISKER\nSLOPE"
+  },
+  {
+   "k": "splash.tagline",
+   "v": "Meluncur. Menghindar. Mendengkur!"
+  },
+  {
+   "k": "home.play",
+   "v": "MAIN"
+  },
+  {
+   "k": "home.level",
+   "v": "LEVEL {0}"
+  },
+  {
+   "k": "home.shop",
+   "v": "TOKO"
+  },
+  {
+   "k": "home.garage",
+   "v": "GARASI"
+  },
+  {
+   "k": "home.daily",
+   "v": "HARIAN"
+  },
+  {
+   "k": "home.settings",
+   "v": "PENGATURAN"
+  },
+  {
+   "k": "map.world",
+   "v": "DUNIA 1"
+  },
+  {
+   "k": "map.city",
+   "v": "KOTA"
+  },
+  {
+   "k": "map.go",
+   "v": "GAS!"
+  },
+  {
+   "k": "hud.turbo",
+   "v": "TURBO"
+  },
+  {
+   "k": "hud.kmh",
+   "v": "{0} km/j"
+  },
+  {
+   "k": "pause.title",
+   "v": "JEDA"
+  },
+  {
+   "k": "pause.resume",
+   "v": "LANJUT"
+  },
+  {
+   "k": "pause.retry",
+   "v": "ULANGI"
+  },
+  {
+   "k": "pause.home",
+   "v": "BERANDA"
+  },
+  {
+   "k": "oops.title",
+   "v": "UPS!"
+  },
+  {
+   "k": "oops.try_again",
+   "v": "COBA LAGI"
+  },
+  {
+   "k": "oops.continue_ad",
+   "v": "LANJUT (TONTON IKLAN)"
+  },
+  {
+   "k": "oops.progress",
+   "v": "{0}%"
+  },
+  {
+   "k": "oops.help_title",
+   "v": "Butuh bantuan? Dapatkan perisai gratis!"
+  },
+  {
+   "k": "oops.help_shield",
+   "v": "PERISAI GRATIS (IKLAN)"
+  },
+  {
+   "k": "complete.title",
+   "v": "LEVEL SELESAI!"
+  },
+  {
+   "k": "complete.next",
+   "v": "LANJUT"
+  },
+  {
+   "k": "complete.double",
+   "v": "x2 KOIN"
+  },
+  {
+   "k": "complete.reward",
+   "v": "+{0}"
+  },
+  {
+   "k": "intro.skip",
+   "v": "LEWATI"
+  },
+  {
+   "k": "consent.title",
+   "v": "Sebelum mulai"
+  },
+  {
+   "k": "consent.body",
+   "v": "Kami menggunakan datamu untuk menampilkan iklan yang cocok dan meningkatkan game. Kamu bisa mengubah pilihanmu kapan saja di pengaturan perangkat."
+  },
+  {
+   "k": "consent.accept",
+   "v": "LANJUT"
+  },
+  {
+   "k": "tutorial.swipe_sides",
+   "v": "Geser ke kiri atau kanan untuk berbelok!"
+  },
+  {
+   "k": "tutorial.swipe_up",
+   "v": "Geser ke atas untuk melompat!"
+  },
+  {
+   "k": "tutorial.swipe_down",
+   "v": "Geser ke bawah untuk menunduk!"
+  },
+  {
+   "k": "tutorial.turbo",
+   "v": "Isi bar, lalu ketuk TURBO!"
+  },
+  {
+   "k": "tutorial.ramp",
+   "v": "Lewati tanjakan untuk menjaga kecepatan!"
+  },
+  {
+   "k": "tutorial.ramp_ahead",
+   "v": "Tanjakan di depan! Arahkan ke sana untuk ngebut!"
+  },
+  {
+   "k": "tutorial.ramp_good",
+   "v": "Hebat! Tanjakan memberi kecepatan!"
+  },
+  {
+   "k": "tutorial.low_speed",
+   "v": "Kamu melambat! Ambil tanjakan berikutnya!"
+  },
+  {
+   "k": "intro.tap",
+   "v": "KETUK UNTUK MELUNCUR!"
+  },
+  {
+   "k": "notif.daily.title",
+   "v": "Hadiah harianmu sudah siap!"
+  },
+  {
+   "k": "notif.daily.body",
+   "v": "Ayo meluncur bersama kucing dan ambil."
+  },
+  {
+   "k": "notif.back.title",
+   "v": "Kucing merindukanmu"
+  },
+  {
+   "k": "notif.back.body",
+   "v": "Lereng baru menunggu. Siap meluncur?"
+  },
+  {
+   "k": "complete.home",
+   "v": "Beranda"
+  },
+  {
+   "k": "offer.title",
+   "v": "PAKET PEMULA"
+  },
+  {
+   "k": "offer.ends",
+   "v": "Berakhir dalam: {0}"
+  },
+  {
+   "k": "offer.best",
+   "v": "Paling hemat!"
+  },
+  {
+   "k": "offer.short",
+   "v": "Penawaran"
+  },
+  {
+   "k": "home.tap",
+   "v": "MAIN"
+  },
+  {
+   "k": "up.glide",
+   "v": "LUNCUR"
+  },
+  {
+   "k": "up.power",
+   "v": "TENAGA"
+  },
+  {
+   "k": "up.income",
+   "v": "PENDAPATAN"
+  },
+  {
+   "k": "up.rocket",
+   "v": "ROKET"
+  },
+  {
+   "k": "up.max",
+   "v": "MAKS"
+  },
+  {
+   "k": "chest.open",
+   "v": "BUKA"
+  },
+  {
+   "k": "chest.got",
+   "v": "+{0} koin, +{1} permata"
+  },
+  {
+   "k": "cal.title",
+   "v": "KALENDER MUSIM DINGIN"
+  },
+  {
+   "k": "cal.short",
+   "v": "Kalender"
+  },
+  {
+   "k": "cal.info",
+   "v": "Masuk setiap hari untuk membuka hadiah hari itu. Buka semua 24 hari untuk mengambil Hari ke-25!"
+  },
+  {
+   "k": "cal.final",
+   "v": "HADIAH UTAMA"
+  },
+  {
+   "k": "cal.final.sub",
+   "v": "Permata, koin, dan nampan skate!"
+  },
+  {
+   "k": "cal.wait",
+   "v": "Kembali di hari ke-{0}!"
+  },
+  {
+   "k": "cal.need",
+   "v": "Buka semua 24 hari dulu!"
+  },
+  {
+   "k": "reward.coins",
+   "v": "+{0} koin"
+  },
+  {
+   "k": "reward.gems",
+   "v": "+{0} permata"
+  },
+  {
+   "k": "shop.not_enough_gems",
+   "v": "Permata tidak cukup"
+  },
+  {
+   "k": "chest.tap",
+   "v": "KETUK UNTUK MEMBUKA"
+  },
+  {
+   "k": "chest.gotit",
+   "v": "Kamu dapat:"
+  },
+  {
+   "k": "chest.triple",
+   "v": "TIGAKALI LIPAT"
+  },
+  {
+   "k": "chest.continue",
+   "v": "LANJUT"
+  },
+  {
+   "k": "hud.best",
+   "v": "TERBAIK"
+  },
+  {
+   "k": "hud.air",
+   "v": "Waktu di udara: +{0}"
+  },
+  {
+   "k": "complete.air",
+   "v": "Bonus udara: +{0}"
+  },
+  {
+   "k": "quests.title",
+   "v": "Misi Harian"
+  },
+  {
+   "k": "quest.coins",
+   "v": "Kumpulkan {0} koin"
+  },
+  {
+   "k": "quest.speed",
+   "v": "Capai {0} km/j"
+  },
+  {
+   "k": "quest.levels",
+   "v": "Selesaikan {0} level"
+  },
+  {
+   "k": "quest.air",
+   "v": "Habiskan {0} dtk di udara"
+  },
+  {
+   "k": "quest.turbo",
+   "v": "Gunakan turbo {0} kali"
+  },
+  {
+   "k": "quests.claim",
+   "v": "KLAIM"
+  },
+  {
+   "k": "quests.done",
+   "v": "SELESAI"
+  },
+  {
+   "k": "quest.complete",
+   "v": "Misi selesai!"
+  },
+  {
+   "k": "quests.short",
+   "v": "Misi"
+  },
+  {
+   "k": "up.glide.fx",
+   "v": "-{0}% gesekan"
+  },
+  {
+   "k": "up.power.fx",
+   "v": "+{0}% lontaran"
+  },
+  {
+   "k": "up.rocket.fx",
+   "v": "Start lebih cepat"
+  },
+  {
+   "k": "cos_chef.fx",
+   "v": "+5% koin"
+  },
+  {
+   "k": "cos_sunglasses.fx",
+   "v": "+3% lontaran"
+  },
+  {
+   "k": "cos_scarf_blue.fx",
+   "v": "+3% gesekan lebih kecil"
+  },
+  {
+   "k": "cos_goggles.fx",
+   "v": "+4% gesekan lebih kecil"
+  },
+  {
+   "k": "cos_pirate.fx",
+   "v": "+8% koin"
+  },
+  {
+   "k": "up.income.fx",
+   "v": "+{0}% koin"
+  },
+  {
+   "k": "reward.title",
+   "v": "Kamu dapat!"
+  },
+  {
+   "k": "reward.collect",
+   "v": "AMBIL"
+  },
+  {
+   "k": "tut.1.1.title",
+   "v": "Mulai meluncur!"
+  },
+  {
+   "k": "tut.1.1.body",
+   "v": "Tekan layar dan geser jarimu ke kiri dan kanan untuk mengarahkan kucing."
+  },
+  {
+   "k": "tut.1.2.title",
+   "v": "Jaga kecepatanmu"
+  },
+  {
+   "k": "tut.1.2.body",
+   "v": "Di tanah datar kamu melambat. Tanjakan memberi kecepatan dan udara. Tujuan: sampai garis finis tanpa menabrak."
+  },
+  {
+   "k": "tut.2.1.title",
+   "v": "Kumpulkan koin"
+  },
+  {
+   "k": "tut.2.1.body",
+   "v": "Ambil koin di lintasan, lalu tingkatkan nampan dan kucingmu di toko."
+  },
+  {
+   "k": "tut.2.2.title",
+   "v": "Awas rintangan"
+  },
+  {
+   "k": "tut.2.2.body",
+   "v": "Menabrak rintangan memperlambatmu. Pakai boost untuk ngebut dan terbang dari tanjakan."
+  },
+  {
+   "k": "tut.ok",
+   "v": "MENGERTI"
+  },
+  {
+   "k": "tut.next",
+   "v": "Berikutnya"
+  },
+  {
+   "k": "tut.skip",
+   "v": "Lewati"
+  },
+  {
+   "k": "map.w0",
+   "v": "KOTA"
+  },
+  {
+   "k": "map.w1",
+   "v": "GUNUNG MUSIM PANAS"
+  },
+  {
+   "k": "map.w2",
+   "v": "GUNUNG SALJU"
+  },
+  {
+   "k": "map.w3",
+   "v": "KAMAR MANDI & LAUT"
+  }
+ ]
+}

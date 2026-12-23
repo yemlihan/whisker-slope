@@ -1,75 +1,304 @@
-{"entries":[
-    {"k":"generic.ok","v":"OK"},
-    {"k":"generic.cancel","v":"Annuleren"},
-    {"k":"generic.close","v":"Sluiten"},
-    {"k":"generic.back","v":"Terug"},
-    {"k":"generic.loading","v":"Laden..."},
-    {"k":"generic.free","v":"Gratis"},
-    {"k":"generic.owned","v":"In bezit"},
-    {"k":"generic.locked","v":"Vergrendeld"},
-    {"k":"generic.equip","v":"Uitrusten"},
-    {"k":"generic.equipped","v":"Uitgerust"},
-    {"k":"generic.buy","v":"Kopen"},
-    {"k":"generic.upgrade","v":"Upgraden"},
-    {"k":"generic.max","v":"MAX"},
-    {"k":"generic.claim","v":"Claimen"},
-    {"k":"generic.watch_ad","v":"Advertentie kijken"},
-    {"k":"settings.title","v":"Instellingen"},
-    {"k":"settings.music","v":"Muziek"},
-    {"k":"settings.sound","v":"Geluid"},
-    {"k":"settings.vibration","v":"Trillen"},
-    {"k":"settings.language","v":"Taal"},
-    {"k":"settings.sensitivity","v":"Gevoeligheid"},
-    {"k":"settings.privacy","v":"Privacybeleid"},
-    {"k":"settings.restore","v":"Aankopen herstellen"},
-    {"k":"settings.support","v":"Support"},
-    {"k":"settings.restore_done","v":"Aankopen hersteld!"},
-    {"k":"settings.restore_fail","v":"Niets om te herstellen."},
-    {"k":"shop.title","v":"Winkel"},
-    {"k":"shop.tab_gems","v":"Edelstenen"},
-    {"k":"shop.tab_coins","v":"Munten"},
-    {"k":"shop.tab_packs","v":"Pakketten"},
-    {"k":"shop.tab_costumes","v":"Kostuums"},
-    {"k":"shop.starter_pack","v":"Startpakket"},
-    {"k":"shop.best_value","v":"Beste deal"},
-    {"k":"shop.no_ads","v":"Advertenties verwijderen"},
-    {"k":"shop.purchase_ok","v":"Aankoop gelukt!"},
-    {"k":"shop.purchase_fail","v":"Aankoop mislukt. Probeer het opnieuw."},
-    {"k":"shop.not_enough_gems","v":"Niet genoeg edelstenen!"},
-    {"k":"shop.not_enough_coins","v":"Niet genoeg munten!"},
-    {"k":"item.tray_silver","v":"Zilveren dienblad"},
-    {"k":"item.tray_skate","v":"Skate-dienblad"},
-    {"k":"item.tray_carpet","v":"Tapijt-dienblad"},
-    {"k":"item.tray_pizza","v":"Pizza-dienblad"},
-    {"k":"item.cos_chef","v":"Koksmuts"},
-    {"k":"item.cos_sunglasses","v":"Zonnebril"},
-    {"k":"item.cos_scarf_blue","v":"Blauwe sjaal"},
-    {"k":"daily.title","v":"Dagelijkse beloning"},
-    {"k":"daily.day","v":"Dag {0}"},
-    {"k":"daily.claim","v":"Claimen"},
-    {"k":"daily.double","v":"Verdubbelen (advertentie)"},
-    {"k":"daily.big_prize","v":"Hoofdprijs!"},
-    {"k":"daily.claimed","v":"Geclaimd"},
-    {"k":"garage.title","v":"Garage"},
-    {"k":"garage.trays","v":"Dienbladen"},
-    {"k":"garage.costumes","v":"Kostuums"},
-    {"k":"garage.level","v":"LV. {0}"},
-    {"k":"lang.en","v":"English"},
-    {"k":"lang.tr","v":"Türkçe"},
-    {"k":"lang.es","v":"Español"},
-    {"k":"lang.pt-BR","v":"Português (Brasil)"},
-    {"k":"lang.de","v":"Deutsch"},
-    {"k":"lang.fr","v":"Français"},
-    {"k":"lang.it","v":"Italiano"},
-    {"k":"lang.ru","v":"Русский"},
-    {"k":"lang.ja","v":"日本語"},
-    {"k":"lang.ko","v":"한국어"},
-    {"k":"lang.zh-CN","v":"简体中文"},
-    {"k":"lang.zh-TW","v":"繁體中文"},
-    {"k":"lang.id","v":"Bahasa Indonesia"},
-    {"k":"lang.pl","v":"Polski"},
-    {"k":"lang.nl","v":"Nederlands"},
-    {"k":"lang.vi","v":"Tiếng Việt"},
-    {"k":"lang.th","v":"ไทย"},
-    {"k":"lang.ar","v":"العربية"}
-]}
+{
+ "entries": [
+  {
+   "k": "generic.ok",
+   "v": "OK"
+  },
+  {
+   "k": "generic.cancel",
+   "v": "Annuleren"
+  },
+  {
+   "k": "generic.close",
+   "v": "Sluiten"
+  },
+  {
+   "k": "generic.back",
+   "v": "Terug"
+  },
+  {
+   "k": "generic.loading",
+   "v": "Laden..."
+  },
+  {
+   "k": "generic.free",
+   "v": "Gratis"
+  },
+  {
+   "k": "generic.owned",
+   "v": "In bezit"
+  },
+  {
+   "k": "generic.locked",
+   "v": "Vergrendeld"
+  },
+  {
+   "k": "generic.equip",
+   "v": "Uitrusten"
+  },
+  {
+   "k": "generic.equipped",
+   "v": "Uitgerust"
+  },
+  {
+   "k": "generic.buy",
+   "v": "Kopen"
+  },
+  {
+   "k": "generic.upgrade",
+   "v": "Upgraden"
+  },
+  {
+   "k": "generic.max",
+   "v": "MAX"
+  },
+  {
+   "k": "generic.claim",
+   "v": "Claimen"
+  },
+  {
+   "k": "generic.watch_ad",
+   "v": "Advertentie kijken"
+  },
+  {
+   "k": "settings.title",
+   "v": "Instellingen"
+  },
+  {
+   "k": "settings.music",
+   "v": "Muziek"
+  },
+  {
+   "k": "settings.sound",
+   "v": "Geluid"
+  },
+  {
+   "k": "settings.vibration",
+   "v": "Trillen"
+  },
+  {
+   "k": "settings.language",
+   "v": "Taal"
+  },
+  {
+   "k": "settings.sensitivity",
+   "v": "Gevoeligheid"
+  },
+  {
+   "k": "settings.privacy",
+   "v": "Privacybeleid"
+  },
+  {
+   "k": "settings.restore",
+   "v": "Aankopen herstellen"
+  },
+  {
+   "k": "settings.support",
+   "v": "Support"
+  },
+  {
+   "k": "settings.restore_done",
+   "v": "Aankopen hersteld!"
+  },
+  {
+   "k": "settings.restore_fail",
+   "v": "Niets om te herstellen."
+  },
+  {
+   "k": "shop.title",
+   "v": "Winkel"
+  },
+  {
+   "k": "shop.tab_gems",
+   "v": "Edelstenen"
+  },
+  {
+   "k": "shop.tab_coins",
+   "v": "Munten"
+  },
+  {
+   "k": "shop.tab_packs",
+   "v": "Pakketten"
+  },
+  {
+   "k": "shop.tab_costumes",
+   "v": "Kostuums"
+  },
+  {
+   "k": "shop.starter_pack",
+   "v": "Startpakket"
+  },
+  {
+   "k": "shop.best_value",
+   "v": "Beste deal"
+  },
+  {
+   "k": "shop.no_ads",
+   "v": "Advertenties verwijderen"
+  },
+  {
+   "k": "shop.purchase_ok",
+   "v": "Aankoop gelukt!"
+  },
+  {
+   "k": "shop.purchase_fail",
+   "v": "Aankoop mislukt. Probeer het opnieuw."
+  },
+  {
+   "k": "shop.not_enough_gems",
+   "v": "Niet genoeg edelstenen!"
+  },
+  {
+   "k": "shop.not_enough_coins",
+   "v": "Niet genoeg munten!"
+  },
+  {
+   "k": "item.tray_silver",
+   "v": "Zilveren dienblad"
+  },
+  {
+   "k": "item.tray_skate",
+   "v": "Skate-dienblad"
+  },
+  {
+   "k": "item.tray_carpet",
+   "v": "Tapijt-dienblad"
+  },
+  {
+   "k": "item.tray_pizza",
+   "v": "Pizza-dienblad"
+  },
+  {
+   "k": "item.cos_chef",
+   "v": "Koksmuts"
+  },
+  {
+   "k": "item.cos_sunglasses",
+   "v": "Zonnebril"
+  },
+  {
+   "k": "item.cos_scarf_blue",
+   "v": "Blauwe sjaal"
+  },
+  {
+   "k": "daily.title",
+   "v": "Dagelijkse beloning"
+  },
+  {
+   "k": "daily.day",
+   "v": "Dag {0}"
+  },
+  {
+   "k": "daily.claim",
+   "v": "Claimen"
+  },
+  {
+   "k": "daily.double",
+   "v": "Verdubbelen (advertentie)"
+  },
+  {
+   "k": "daily.big_prize",
+   "v": "Hoofdprijs!"
+  },
+  {
+   "k": "daily.claimed",
+   "v": "Geclaimd"
+  },
+  {
+   "k": "garage.title",
+   "v": "Garage"
+  },
+  {
+   "k": "garage.trays",
+   "v": "Dienbladen"
+  },
+  {
+   "k": "garage.costumes",
+   "v": "Kostuums"
+  },
+  {
+   "k": "garage.level",
+   "v": "LV. {0}"
+  },
+  {
+   "k": "lang.en",
+   "v": "English"
+  },
+  {
+   "k": "lang.tr",
+   "v": "Türkçe"
+  },
+  {
+   "k": "lang.es",
+   "v": "Español"
+  },
+  {
+   "k": "lang.pt-BR",
+   "v": "Português (Brasil)"
+  },
+  {
+   "k": "lang.de",
+   "v": "Deutsch"
+  },
+  {
+   "k": "lang.fr",
+   "v": "Français"
+  },
+  {
+   "k": "lang.it",
+   "v": "Italiano"
+  },
+  {
+   "k": "lang.ru",
+   "v": "Русский"
+  },
+  {
+   "k": "lang.ja",
+   "v": "日本語"
+  },
+  {
+   "k": "lang.ko",
+   "v": "한국어"
+  },
+  {
+   "k": "lang.zh-CN",
+   "v": "简体中文"
+  },
+  {
+   "k": "lang.zh-TW",
+   "v": "繁體中文"
+  },
+  {
+   "k": "lang.id",
+   "v": "Bahasa Indonesia"
+  },
+  {
+   "k": "lang.pl",
+   "v": "Polski"
+  },
+  {
+   "k": "lang.nl",
+   "v": "Nederlands"
+  },
+  {
+   "k": "lang.vi",
+   "v": "Tiếng Việt"
+  },
+  {
+   "k": "lang.th",
+   "v": "ไทย"
+  },
+  {
+   "k": "lang.ar",
+   "v": "العربية"
+  },
+  {
+   "k": "item.cos_goggles",
+   "v": "Skibril"
+  },
+  {
+   "k": "item.cos_pirate",
+   "v": "Piratenhoed"
+  }
+ ]
+}

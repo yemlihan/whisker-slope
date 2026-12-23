@@ -1,75 +1,304 @@
-{"entries":[
-    {"k":"generic.ok","v":"ОК"},
-    {"k":"generic.cancel","v":"Отмена"},
-    {"k":"generic.close","v":"Закрыть"},
-    {"k":"generic.back","v":"Назад"},
-    {"k":"generic.loading","v":"Загрузка..."},
-    {"k":"generic.free","v":"Бесплатно"},
-    {"k":"generic.owned","v":"Куплено"},
-    {"k":"generic.locked","v":"Закрыто"},
-    {"k":"generic.equip","v":"Надеть"},
-    {"k":"generic.equipped","v":"Надето"},
-    {"k":"generic.buy","v":"Купить"},
-    {"k":"generic.upgrade","v":"Улучшить"},
-    {"k":"generic.max","v":"МАКС"},
-    {"k":"generic.claim","v":"Забрать"},
-    {"k":"generic.watch_ad","v":"Смотреть рекламу"},
-    {"k":"settings.title","v":"Настройки"},
-    {"k":"settings.music","v":"Музыка"},
-    {"k":"settings.sound","v":"Звук"},
-    {"k":"settings.vibration","v":"Вибрация"},
-    {"k":"settings.language","v":"Язык"},
-    {"k":"settings.sensitivity","v":"Чувствительность"},
-    {"k":"settings.privacy","v":"Конфиденциальность"},
-    {"k":"settings.restore","v":"Восстановить покупки"},
-    {"k":"settings.support","v":"Поддержка"},
-    {"k":"settings.restore_done","v":"Покупки восстановлены!"},
-    {"k":"settings.restore_fail","v":"Нечего восстанавливать."},
-    {"k":"shop.title","v":"Магазин"},
-    {"k":"shop.tab_gems","v":"Кристаллы"},
-    {"k":"shop.tab_coins","v":"Монеты"},
-    {"k":"shop.tab_packs","v":"Наборы"},
-    {"k":"shop.tab_costumes","v":"Костюмы"},
-    {"k":"shop.starter_pack","v":"Стартовый набор"},
-    {"k":"shop.best_value","v":"Лучшая цена"},
-    {"k":"shop.no_ads","v":"Убрать рекламу"},
-    {"k":"shop.purchase_ok","v":"Покупка совершена!"},
-    {"k":"shop.purchase_fail","v":"Не удалось купить. Попробуйте снова."},
-    {"k":"shop.not_enough_gems","v":"Не хватает кристаллов!"},
-    {"k":"shop.not_enough_coins","v":"Не хватает монет!"},
-    {"k":"item.tray_silver","v":"Серебряный поднос"},
-    {"k":"item.tray_skate","v":"Поднос-скейт"},
-    {"k":"item.tray_carpet","v":"Поднос-ковёр"},
-    {"k":"item.tray_pizza","v":"Поднос-пицца"},
-    {"k":"item.cos_chef","v":"Колпак шефа"},
-    {"k":"item.cos_sunglasses","v":"Солнечные очки"},
-    {"k":"item.cos_scarf_blue","v":"Синий шарф"},
-    {"k":"daily.title","v":"Ежедневная награда"},
-    {"k":"daily.day","v":"День {0}"},
-    {"k":"daily.claim","v":"Забрать"},
-    {"k":"daily.double","v":"Удвоить (реклама)"},
-    {"k":"daily.big_prize","v":"Главный приз!"},
-    {"k":"daily.claimed","v":"Получено"},
-    {"k":"garage.title","v":"Гараж"},
-    {"k":"garage.trays","v":"Подносы"},
-    {"k":"garage.costumes","v":"Костюмы"},
-    {"k":"garage.level","v":"УР. {0}"},
-    {"k":"lang.en","v":"English"},
-    {"k":"lang.tr","v":"Türkçe"},
-    {"k":"lang.es","v":"Español"},
-    {"k":"lang.pt-BR","v":"Português (Brasil)"},
-    {"k":"lang.de","v":"Deutsch"},
-    {"k":"lang.fr","v":"Français"},
-    {"k":"lang.it","v":"Italiano"},
-    {"k":"lang.ru","v":"Русский"},
-    {"k":"lang.ja","v":"日本語"},
-    {"k":"lang.ko","v":"한국어"},
-    {"k":"lang.zh-CN","v":"简体中文"},
-    {"k":"lang.zh-TW","v":"繁體中文"},
-    {"k":"lang.id","v":"Bahasa Indonesia"},
-    {"k":"lang.pl","v":"Polski"},
-    {"k":"lang.nl","v":"Nederlands"},
-    {"k":"lang.vi","v":"Tiếng Việt"},
-    {"k":"lang.th","v":"ไทย"},
-    {"k":"lang.ar","v":"العربية"}
-]}
+{
+ "entries": [
+  {
+   "k": "generic.ok",
+   "v": "ОК"
+  },
+  {
+   "k": "generic.cancel",
+   "v": "Отмена"
+  },
+  {
+   "k": "generic.close",
+   "v": "Закрыть"
+  },
+  {
+   "k": "generic.back",
+   "v": "Назад"
+  },
+  {
+   "k": "generic.loading",
+   "v": "Загрузка..."
+  },
+  {
+   "k": "generic.free",
+   "v": "Бесплатно"
+  },
+  {
+   "k": "generic.owned",
+   "v": "Куплено"
+  },
+  {
+   "k": "generic.locked",
+   "v": "Закрыто"
+  },
+  {
+   "k": "generic.equip",
+   "v": "Надеть"
+  },
+  {
+   "k": "generic.equipped",
+   "v": "Надето"
+  },
+  {
+   "k": "generic.buy",
+   "v": "Купить"
+  },
+  {
+   "k": "generic.upgrade",
+   "v": "Улучшить"
+  },
+  {
+   "k": "generic.max",
+   "v": "МАКС"
+  },
+  {
+   "k": "generic.claim",
+   "v": "Забрать"
+  },
+  {
+   "k": "generic.watch_ad",
+   "v": "Смотреть рекламу"
+  },
+  {
+   "k": "settings.title",
+   "v": "Настройки"
+  },
+  {
+   "k": "settings.music",
+   "v": "Музыка"
+  },
+  {
+   "k": "settings.sound",
+   "v": "Звук"
+  },
+  {
+   "k": "settings.vibration",
+   "v": "Вибрация"
+  },
+  {
+   "k": "settings.language",
+   "v": "Язык"
+  },
+  {
+   "k": "settings.sensitivity",
+   "v": "Чувствительность"
+  },
+  {
+   "k": "settings.privacy",
+   "v": "Конфиденциальность"
+  },
+  {
+   "k": "settings.restore",
+   "v": "Восстановить покупки"
+  },
+  {
+   "k": "settings.support",
+   "v": "Поддержка"
+  },
+  {
+   "k": "settings.restore_done",
+   "v": "Покупки восстановлены!"
+  },
+  {
+   "k": "settings.restore_fail",
+   "v": "Нечего восстанавливать."
+  },
+  {
+   "k": "shop.title",
+   "v": "Магазин"
+  },
+  {
+   "k": "shop.tab_gems",
+   "v": "Кристаллы"
+  },
+  {
+   "k": "shop.tab_coins",
+   "v": "Монеты"
+  },
+  {
+   "k": "shop.tab_packs",
+   "v": "Наборы"
+  },
+  {
+   "k": "shop.tab_costumes",
+   "v": "Костюмы"
+  },
+  {
+   "k": "shop.starter_pack",
+   "v": "Стартовый набор"
+  },
+  {
+   "k": "shop.best_value",
+   "v": "Лучшая цена"
+  },
+  {
+   "k": "shop.no_ads",
+   "v": "Убрать рекламу"
+  },
+  {
+   "k": "shop.purchase_ok",
+   "v": "Покупка совершена!"
+  },
+  {
+   "k": "shop.purchase_fail",
+   "v": "Не удалось купить. Попробуйте снова."
+  },
+  {
+   "k": "shop.not_enough_gems",
+   "v": "Не хватает кристаллов!"
+  },
+  {
+   "k": "shop.not_enough_coins",
+   "v": "Не хватает монет!"
+  },
+  {
+   "k": "item.tray_silver",
+   "v": "Серебряный поднос"
+  },
+  {
+   "k": "item.tray_skate",
+   "v": "Поднос-скейт"
+  },
+  {
+   "k": "item.tray_carpet",
+   "v": "Поднос-ковёр"
+  },
+  {
+   "k": "item.tray_pizza",
+   "v": "Поднос-пицца"
+  },
+  {
+   "k": "item.cos_chef",
+   "v": "Колпак шефа"
+  },
+  {
+   "k": "item.cos_sunglasses",
+   "v": "Солнечные очки"
+  },
+  {
+   "k": "item.cos_scarf_blue",
+   "v": "Синий шарф"
+  },
+  {
+   "k": "daily.title",
+   "v": "Ежедневная награда"
+  },
+  {
+   "k": "daily.day",
+   "v": "День {0}"
+  },
+  {
+   "k": "daily.claim",
+   "v": "Забрать"
+  },
+  {
+   "k": "daily.double",
+   "v": "Удвоить (реклама)"
+  },
+  {
+   "k": "daily.big_prize",
+   "v": "Главный приз!"
+  },
+  {
+   "k": "daily.claimed",
+   "v": "Получено"
+  },
+  {
+   "k": "garage.title",
+   "v": "Гараж"
+  },
+  {
+   "k": "garage.trays",
+   "v": "Подносы"
+  },
+  {
+   "k": "garage.costumes",
+   "v": "Костюмы"
+  },
+  {
+   "k": "garage.level",
+   "v": "УР. {0}"
+  },
+  {
+   "k": "lang.en",
+   "v": "English"
+  },
+  {
+   "k": "lang.tr",
+   "v": "Türkçe"
+  },
+  {
+   "k": "lang.es",
+   "v": "Español"
+  },
+  {
+   "k": "lang.pt-BR",
+   "v": "Português (Brasil)"
+  },
+  {
+   "k": "lang.de",
+   "v": "Deutsch"
+  },
+  {
+   "k": "lang.fr",
+   "v": "Français"
+  },
+  {
+   "k": "lang.it",
+   "v": "Italiano"
+  },
+  {
+   "k": "lang.ru",
+   "v": "Русский"
+  },
+  {
+   "k": "lang.ja",
+   "v": "日本語"
+  },
+  {
+   "k": "lang.ko",
+   "v": "한국어"
+  },
+  {
+   "k": "lang.zh-CN",
+   "v": "简体中文"
+  },
+  {
+   "k": "lang.zh-TW",
+   "v": "繁體中文"
+  },
+  {
+   "k": "lang.id",
+   "v": "Bahasa Indonesia"
+  },
+  {
+   "k": "lang.pl",
+   "v": "Polski"
+  },
+  {
+   "k": "lang.nl",
+   "v": "Nederlands"
+  },
+  {
+   "k": "lang.vi",
+   "v": "Tiếng Việt"
+  },
+  {
+   "k": "lang.th",
+   "v": "ไทย"
+  },
+  {
+   "k": "lang.ar",
+   "v": "العربية"
+  },
+  {
+   "k": "item.cos_goggles",
+   "v": "Лыжные очки"
+  },
+  {
+   "k": "item.cos_pirate",
+   "v": "Пиратская шляпа"
+  }
+ ]
+}

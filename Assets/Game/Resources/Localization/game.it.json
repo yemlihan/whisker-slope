@@ -1,0 +1,96 @@
+{
+ "entries": [
+  {
+   "k": "game.level_name.0",
+   "v": "Prima nevicata"
+  },
+  {
+   "k": "game.level_name.1",
+   "v": "Scalini innevati"
+  },
+  {
+   "k": "game.level_name.2",
+   "v": "Abbassati e scatta"
+  },
+  {
+   "k": "game.level_name.3",
+   "v": "Rampa su"
+  },
+  {
+   "k": "game.level_name.4",
+   "v": "Cascata di monete"
+  },
+  {
+   "k": "game.level_name.5",
+   "v": "Campo di addestramento"
+  },
+  {
+   "k": "game.level_name.6",
+   "v": "Panico al parcheggio"
+  },
+  {
+   "k": "game.level_name.7",
+   "v": "Zigzag gelato"
+  },
+  {
+   "k": "game.level_name.8",
+   "v": "Passaggio stretto"
+  },
+  {
+   "k": "game.level_name.9",
+   "v": "Via del boss"
+  },
+  {
+   "k": "game.level_name.10",
+   "v": "Scivolata al tramonto"
+  },
+  {
+   "k": "game.level_name.11",
+   "v": "Viale ghiacciato"
+  },
+  {
+   "k": "game.level_name.12",
+   "v": "Vicolo dei lampioni"
+  },
+  {
+   "k": "game.level_name.13",
+   "v": "Affettati freddi"
+  },
+  {
+   "k": "game.level_name.14",
+   "v": "Strada scivolosa"
+  },
+  {
+   "k": "game.level_name.15",
+   "v": "Piazza di polvere"
+  },
+  {
+   "k": "game.level_name.16",
+   "v": "Corsa dei baffi"
+  },
+  {
+   "k": "game.level_name.17",
+   "v": "Strada delle dune di neve"
+  },
+  {
+   "k": "game.level_name.18",
+   "v": "Giro del latte di mezzanotte"
+  },
+  {
+   "k": "game.level_name.19",
+   "v": "Gran finale"
+  },
+  {
+   "k": "game.shield",
+   "v": "Scudo!"
+  },
+  {
+   "k": "game.dizzy",
+   "v": "Gattino stordito!"
+  },
+  {
+   "k": "game.turbo_ready",
+   "v": "TURBO PRONTO"
+  }
+ ]
+}

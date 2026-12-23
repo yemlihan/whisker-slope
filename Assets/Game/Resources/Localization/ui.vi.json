@@ -1,0 +1,444 @@
+{
+ "entries": [
+  {
+   "k": "splash.title",
+   "v": "WHISKER\nSLOPE"
+  },
+  {
+   "k": "splash.tagline",
+   "v": "Trượt. Né. Rù rì!"
+  },
+  {
+   "k": "home.play",
+   "v": "CHƠI"
+  },
+  {
+   "k": "home.level",
+   "v": "MÀN {0}"
+  },
+  {
+   "k": "home.shop",
+   "v": "CỬA HÀNG"
+  },
+  {
+   "k": "home.garage",
+   "v": "GARA"
+  },
+  {
+   "k": "home.daily",
+   "v": "HÀNG NGÀY"
+  },
+  {
+   "k": "home.settings",
+   "v": "CÀI ĐẶT"
+  },
+  {
+   "k": "map.world",
+   "v": "THẾ GIỚI 1"
+  },
+  {
+   "k": "map.city",
+   "v": "THÀNH PHỐ"
+  },
+  {
+   "k": "map.go",
+   "v": "ĐI!"
+  },
+  {
+   "k": "hud.turbo",
+   "v": "TURBO"
+  },
+  {
+   "k": "hud.kmh",
+   "v": "{0} km/h"
+  },
+  {
+   "k": "pause.title",
+   "v": "TẠM DỪNG"
+  },
+  {
+   "k": "pause.resume",
+   "v": "TIẾP TỤC"
+  },
+  {
+   "k": "pause.retry",
+   "v": "THỬ LẠI"
+  },
+  {
+   "k": "pause.home",
+   "v": "TRANG CHỦ"
+  },
+  {
+   "k": "oops.title",
+   "v": "ÔI!"
+  },
+  {
+   "k": "oops.try_again",
+   "v": "THỬ LẠI"
+  },
+  {
+   "k": "oops.continue_ad",
+   "v": "TIẾP TỤC (XEM QUẢNG CÁO)"
+  },
+  {
+   "k": "oops.progress",
+   "v": "{0}%"
+  },
+  {
+   "k": "oops.help_title",
+   "v": "Cần giúp? Nhận khiên miễn phí!"
+  },
+  {
+   "k": "oops.help_shield",
+   "v": "KHIÊN MIỄN PHÍ (QUẢNG CÁO)"
+  },
+  {
+   "k": "complete.title",
+   "v": "HOÀN THÀNH MÀN!"
+  },
+  {
+   "k": "complete.next",
+   "v": "TIẾP"
+  },
+  {
+   "k": "complete.double",
+   "v": "x2 XU"
+  },
+  {
+   "k": "complete.reward",
+   "v": "+{0}"
+  },
+  {
+   "k": "intro.skip",
+   "v": "BỎ QUA"
+  },
+  {
+   "k": "consent.title",
+   "v": "Trước khi bắt đầu"
+  },
+  {
+   "k": "consent.body",
+   "v": "Chúng tôi dùng dữ liệu của bạn để hiển thị quảng cáo phù hợp và cải thiện trò chơi. Bạn có thể đổi lựa chọn bất cứ lúc nào trong cài đặt thiết bị."
+  },
+  {
+   "k": "consent.accept",
+   "v": "TIẾP TỤC"
+  },
+  {
+   "k": "tutorial.swipe_sides",
+   "v": "Vuốt trái hoặc phải để lái!"
+  },
+  {
+   "k": "tutorial.swipe_up",
+   "v": "Vuốt lên để nhảy!"
+  },
+  {
+   "k": "tutorial.swipe_down",
+   "v": "Vuốt xuống để cúi!"
+  },
+  {
+   "k": "tutorial.turbo",
+   "v": "Làm đầy thanh rồi chạm TURBO!"
+  },
+  {
+   "k": "tutorial.ramp",
+   "v": "Đi qua dốc để giữ tốc độ!"
+  },
+  {
+   "k": "tutorial.ramp_ahead",
+   "v": "Phía trước có dốc! Lái vào để tăng tốc!"
+  },
+  {
+   "k": "tutorial.ramp_good",
+   "v": "Tuyệt! Dốc giúp bạn tăng tốc!"
+  },
+  {
+   "k": "tutorial.low_speed",
+   "v": "Bạn đang chậm lại! Hãy bắt dốc tiếp theo!"
+  },
+  {
+   "k": "intro.tap",
+   "v": "CHẠM ĐỂ TRƯỢT!"
+  },
+  {
+   "k": "notif.daily.title",
+   "v": "Quà hàng ngày của bạn đã sẵn sàng!"
+  },
+  {
+   "k": "notif.daily.body",
+   "v": "Đến trượt cùng mèo và nhận quà nhé."
+  },
+  {
+   "k": "notif.back.title",
+   "v": "Mèo nhớ bạn"
+  },
+  {
+   "k": "notif.back.body",
+   "v": "Dốc mới đang chờ. Sẵn sàng chạy chưa?"
+  },
+  {
+   "k": "complete.home",
+   "v": "Trang chủ"
+  },
+  {
+   "k": "offer.title",
+   "v": "GÓI KHỞI ĐẦU"
+  },
+  {
+   "k": "offer.ends",
+   "v": "Kết thúc sau: {0}"
+  },
+  {
+   "k": "offer.best",
+   "v": "Giá trị nhất!"
+  },
+  {
+   "k": "offer.short",
+   "v": "Ưu đãi"
+  },
+  {
+   "k": "home.tap",
+   "v": "CHƠI"
+  },
+  {
+   "k": "up.glide",
+   "v": "TRƯỢT"
+  },
+  {
+   "k": "up.power",
+   "v": "SỨC MẠNH"
+  },
+  {
+   "k": "up.income",
+   "v": "THU NHẬP"
+  },
+  {
+   "k": "up.rocket",
+   "v": "TÊN LỬA"
+  },
+  {
+   "k": "up.max",
+   "v": "TỐI ĐA"
+  },
+  {
+   "k": "chest.open",
+   "v": "MỞ"
+  },
+  {
+   "k": "chest.got",
+   "v": "+{0} xu, +{1} đá quý"
+  },
+  {
+   "k": "cal.title",
+   "v": "LỊCH MÙA ĐÔNG"
+  },
+  {
+   "k": "cal.short",
+   "v": "Lịch"
+  },
+  {
+   "k": "cal.info",
+   "v": "Đăng nhập mỗi ngày để mở quà của ngày đó. Mở đủ 24 ngày để nhận ngày 25!"
+  },
+  {
+   "k": "cal.final",
+   "v": "QUÀ LỚN"
+  },
+  {
+   "k": "cal.final.sub",
+   "v": "Đá quý, xu và khay trượt ván!"
+  },
+  {
+   "k": "cal.wait",
+   "v": "Hãy quay lại vào ngày {0}!"
+  },
+  {
+   "k": "cal.need",
+   "v": "Hãy mở đủ 24 ngày trước!"
+  },
+  {
+   "k": "reward.coins",
+   "v": "+{0} xu"
+  },
+  {
+   "k": "reward.gems",
+   "v": "+{0} đá quý"
+  },
+  {
+   "k": "shop.not_enough_gems",
+   "v": "Không đủ đá quý"
+  },
+  {
+   "k": "chest.tap",
+   "v": "CHẠM ĐỂ MỞ"
+  },
+  {
+   "k": "chest.gotit",
+   "v": "Bạn nhận được:"
+  },
+  {
+   "k": "chest.triple",
+   "v": "NHÂN BA"
+  },
+  {
+   "k": "chest.continue",
+   "v": "TIẾP TỤC"
+  },
+  {
+   "k": "hud.best",
+   "v": "KỶ LỤC"
+  },
+  {
+   "k": "hud.air",
+   "v": "Thời gian bay: +{0}"
+  },
+  {
+   "k": "complete.air",
+   "v": "Thưởng bay: +{0}"
+  },
+  {
+   "k": "quests.title",
+   "v": "Nhiệm vụ hàng ngày"
+  },
+  {
+   "k": "quest.coins",
+   "v": "Thu thập {0} xu"
+  },
+  {
+   "k": "quest.speed",
+   "v": "Đạt {0} km/h"
+  },
+  {
+   "k": "quest.levels",
+   "v": "Hoàn thành {0} màn"
+  },
+  {
+   "k": "quest.air",
+   "v": "Ở trên không {0} giây"
+  },
+  {
+   "k": "quest.turbo",
+   "v": "Dùng turbo {0} lần"
+  },
+  {
+   "k": "quests.claim",
+   "v": "NHẬN"
+  },
+  {
+   "k": "quests.done",
+   "v": "XONG"
+  },
+  {
+   "k": "quest.complete",
+   "v": "Hoàn thành nhiệm vụ!"
+  },
+  {
+   "k": "quests.short",
+   "v": "Nhiệm vụ"
+  },
+  {
+   "k": "up.glide.fx",
+   "v": "-{0}% ma sát"
+  },
+  {
+   "k": "up.power.fx",
+   "v": "+{0}% lực phóng"
+  },
+  {
+   "k": "up.rocket.fx",
+   "v": "Xuất phát nhanh hơn"
+  },
+  {
+   "k": "cos_chef.fx",
+   "v": "+5% xu"
+  },
+  {
+   "k": "cos_sunglasses.fx",
+   "v": "+3% lực phóng"
+  },
+  {
+   "k": "cos_scarf_blue.fx",
+   "v": "Giảm 3% ma sát"
+  },
+  {
+   "k": "cos_goggles.fx",
+   "v": "Giảm 4% ma sát"
+  },
+  {
+   "k": "cos_pirate.fx",
+   "v": "+8% xu"
+  },
+  {
+   "k": "up.income.fx",
+   "v": "+{0}% xu"
+  },
+  {
+   "k": "reward.title",
+   "v": "Bạn nhận được!"
+  },
+  {
+   "k": "reward.collect",
+   "v": "THU THẬP"
+  },
+  {
+   "k": "tut.1.1.title",
+   "v": "Bắt đầu trượt!"
+  },
+  {
+   "k": "tut.1.1.body",
+   "v": "Nhấn giữ màn hình và trượt ngón tay sang trái, phải để điều khiển mèo."
+  },
+  {
+   "k": "tut.1.2.title",
+   "v": "Giữ tốc độ"
+  },
+  {
+   "k": "tut.1.2.body",
+   "v": "Trên đất bằng bạn sẽ chậm lại. Dốc cho bạn tốc độ và độ cao. Mục tiêu: về đích mà không va chạm."
+  },
+  {
+   "k": "tut.2.1.title",
+   "v": "Thu thập xu"
+  },
+  {
+   "k": "tut.2.1.body",
+   "v": "Nhặt xu trên đường đua, rồi nâng cấp khay và mèo trong cửa hàng."
+  },
+  {
+   "k": "tut.2.2.title",
+   "v": "Coi chừng chướng ngại vật"
+  },
+  {
+   "k": "tut.2.2.body",
+   "v": "Va vào chướng ngại vật sẽ làm bạn chậm lại. Dùng tăng tốc để bứt lên và bay khỏi dốc."
+  },
+  {
+   "k": "tut.ok",
+   "v": "ĐÃ HIỂU"
+  },
+  {
+   "k": "tut.next",
+   "v": "Tiếp"
+  },
+  {
+   "k": "tut.skip",
+   "v": "Bỏ qua"
+  },
+  {
+   "k": "map.w0",
+   "v": "THÀNH PHỐ"
+  },
+  {
+   "k": "map.w1",
+   "v": "NÚI MÙA HÈ"
+  },
+  {
+   "k": "map.w2",
+   "v": "NÚI TUYẾT"
+  },
+  {
+   "k": "map.w3",
+   "v": "PHÒNG TẮM & BIỂN"
+  }
+ ]
+}

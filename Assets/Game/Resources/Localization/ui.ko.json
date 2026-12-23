@@ -1,0 +1,444 @@
+{
+ "entries": [
+  {
+   "k": "splash.title",
+   "v": "WHISKER\nSLOPE"
+  },
+  {
+   "k": "splash.tagline",
+   "v": "미끄러지고, 피하고, 그르릉!"
+  },
+  {
+   "k": "home.play",
+   "v": "플레이"
+  },
+  {
+   "k": "home.level",
+   "v": "레벨 {0}"
+  },
+  {
+   "k": "home.shop",
+   "v": "상점"
+  },
+  {
+   "k": "home.garage",
+   "v": "차고"
+  },
+  {
+   "k": "home.daily",
+   "v": "일일"
+  },
+  {
+   "k": "home.settings",
+   "v": "설정"
+  },
+  {
+   "k": "map.world",
+   "v": "월드 1"
+  },
+  {
+   "k": "map.city",
+   "v": "도시"
+  },
+  {
+   "k": "map.go",
+   "v": "출발!"
+  },
+  {
+   "k": "hud.turbo",
+   "v": "터보"
+  },
+  {
+   "k": "hud.kmh",
+   "v": "{0} km/h"
+  },
+  {
+   "k": "pause.title",
+   "v": "일시정지"
+  },
+  {
+   "k": "pause.resume",
+   "v": "계속"
+  },
+  {
+   "k": "pause.retry",
+   "v": "다시 시도"
+  },
+  {
+   "k": "pause.home",
+   "v": "홈"
+  },
+  {
+   "k": "oops.title",
+   "v": "앗!"
+  },
+  {
+   "k": "oops.try_again",
+   "v": "다시 도전"
+  },
+  {
+   "k": "oops.continue_ad",
+   "v": "계속하기 (광고 시청)"
+  },
+  {
+   "k": "oops.progress",
+   "v": "{0}%"
+  },
+  {
+   "k": "oops.help_title",
+   "v": "도움이 필요하세요? 무료 방패를 받으세요!"
+  },
+  {
+   "k": "oops.help_shield",
+   "v": "무료 방패 (광고)"
+  },
+  {
+   "k": "complete.title",
+   "v": "레벨 클리어!"
+  },
+  {
+   "k": "complete.next",
+   "v": "다음"
+  },
+  {
+   "k": "complete.double",
+   "v": "코인 x2"
+  },
+  {
+   "k": "complete.reward",
+   "v": "+{0}"
+  },
+  {
+   "k": "intro.skip",
+   "v": "건너뛰기"
+  },
+  {
+   "k": "consent.title",
+   "v": "시작하기 전에"
+  },
+  {
+   "k": "consent.body",
+   "v": "회원님께 맞는 광고를 보여주고 게임을 개선하기 위해 데이터를 사용합니다. 선택은 언제든 기기 설정에서 바꿀 수 있어요."
+  },
+  {
+   "k": "consent.accept",
+   "v": "계속"
+  },
+  {
+   "k": "tutorial.swipe_sides",
+   "v": "좌우로 스와이프해서 조종하세요!"
+  },
+  {
+   "k": "tutorial.swipe_up",
+   "v": "위로 스와이프해서 점프!"
+  },
+  {
+   "k": "tutorial.swipe_down",
+   "v": "아래로 스와이프해서 숙이기!"
+  },
+  {
+   "k": "tutorial.turbo",
+   "v": "게이지를 채우고 터보를 누르세요!"
+  },
+  {
+   "k": "tutorial.ramp",
+   "v": "경사로를 타고 속도를 유지하세요!"
+  },
+  {
+   "k": "tutorial.ramp_ahead",
+   "v": "경사로가 앞에 있어요! 올라타서 가속하세요!"
+  },
+  {
+   "k": "tutorial.ramp_good",
+   "v": "좋아요! 경사로가 속도를 줘요!"
+  },
+  {
+   "k": "tutorial.low_speed",
+   "v": "느려지고 있어요! 다음 경사로를 잡으세요!"
+  },
+  {
+   "k": "intro.tap",
+   "v": "탭해서 미끄러지세요!"
+  },
+  {
+   "k": "notif.daily.title",
+   "v": "일일 보상이 준비됐어요!"
+  },
+  {
+   "k": "notif.daily.body",
+   "v": "고양이와 함께 미끄러지며 받아가세요."
+  },
+  {
+   "k": "notif.back.title",
+   "v": "고양이가 보고 싶대요"
+  },
+  {
+   "k": "notif.back.body",
+   "v": "새로운 슬로프가 기다려요. 달릴 준비 됐나요?"
+  },
+  {
+   "k": "complete.home",
+   "v": "홈"
+  },
+  {
+   "k": "offer.title",
+   "v": "스타터 팩"
+  },
+  {
+   "k": "offer.ends",
+   "v": "종료까지: {0}"
+  },
+  {
+   "k": "offer.best",
+   "v": "최고의 가치!"
+  },
+  {
+   "k": "offer.short",
+   "v": "특가"
+  },
+  {
+   "k": "home.tap",
+   "v": "플레이"
+  },
+  {
+   "k": "up.glide",
+   "v": "활강"
+  },
+  {
+   "k": "up.power",
+   "v": "파워"
+  },
+  {
+   "k": "up.income",
+   "v": "수입"
+  },
+  {
+   "k": "up.rocket",
+   "v": "로켓"
+  },
+  {
+   "k": "up.max",
+   "v": "MAX"
+  },
+  {
+   "k": "chest.open",
+   "v": "열기"
+  },
+  {
+   "k": "chest.got",
+   "v": "+{0} 코인, +{1} 보석"
+  },
+  {
+   "k": "cal.title",
+   "v": "겨울 달력"
+  },
+  {
+   "k": "cal.short",
+   "v": "달력"
+  },
+  {
+   "k": "cal.info",
+   "v": "매일 접속해서 그날의 선물을 열어요. 24일을 모두 열면 25일째 선물을 받아요!"
+  },
+  {
+   "k": "cal.final",
+   "v": "대형 선물"
+  },
+  {
+   "k": "cal.final.sub",
+   "v": "보석, 코인, 스케이트 트레이!"
+  },
+  {
+   "k": "cal.wait",
+   "v": "{0}일째에 다시 오세요!"
+  },
+  {
+   "k": "cal.need",
+   "v": "먼저 24일을 모두 여세요!"
+  },
+  {
+   "k": "reward.coins",
+   "v": "+{0} 코인"
+  },
+  {
+   "k": "reward.gems",
+   "v": "+{0} 보석"
+  },
+  {
+   "k": "shop.not_enough_gems",
+   "v": "보석이 부족해요"
+  },
+  {
+   "k": "chest.tap",
+   "v": "탭해서 열기"
+  },
+  {
+   "k": "chest.gotit",
+   "v": "획득:"
+  },
+  {
+   "k": "chest.triple",
+   "v": "3배로"
+  },
+  {
+   "k": "chest.continue",
+   "v": "계속"
+  },
+  {
+   "k": "hud.best",
+   "v": "최고"
+  },
+  {
+   "k": "hud.air",
+   "v": "공중 시간: +{0}"
+  },
+  {
+   "k": "complete.air",
+   "v": "공중 보너스: +{0}"
+  },
+  {
+   "k": "quests.title",
+   "v": "일일 퀘스트"
+  },
+  {
+   "k": "quest.coins",
+   "v": "코인 {0}개 모으기"
+  },
+  {
+   "k": "quest.speed",
+   "v": "{0} km/h 달성하기"
+  },
+  {
+   "k": "quest.levels",
+   "v": "레벨 {0}개 클리어하기"
+  },
+  {
+   "k": "quest.air",
+   "v": "공중에서 {0}초 보내기"
+  },
+  {
+   "k": "quest.turbo",
+   "v": "터보 {0}번 사용하기"
+  },
+  {
+   "k": "quests.claim",
+   "v": "받기"
+  },
+  {
+   "k": "quests.done",
+   "v": "완료"
+  },
+  {
+   "k": "quest.complete",
+   "v": "퀘스트 완료!"
+  },
+  {
+   "k": "quests.short",
+   "v": "퀘스트"
+  },
+  {
+   "k": "up.glide.fx",
+   "v": "마찰 -{0}%"
+  },
+  {
+   "k": "up.power.fx",
+   "v": "발사 +{0}%"
+  },
+  {
+   "k": "up.rocket.fx",
+   "v": "빠른 출발"
+  },
+  {
+   "k": "cos_chef.fx",
+   "v": "코인 +5%"
+  },
+  {
+   "k": "cos_sunglasses.fx",
+   "v": "발사 +3%"
+  },
+  {
+   "k": "cos_scarf_blue.fx",
+   "v": "마찰 3% 감소"
+  },
+  {
+   "k": "cos_goggles.fx",
+   "v": "마찰 4% 감소"
+  },
+  {
+   "k": "cos_pirate.fx",
+   "v": "코인 +8%"
+  },
+  {
+   "k": "up.income.fx",
+   "v": "코인 +{0}%"
+  },
+  {
+   "k": "reward.title",
+   "v": "획득!"
+  },
+  {
+   "k": "reward.collect",
+   "v": "수령"
+  },
+  {
+   "k": "tut.1.1.title",
+   "v": "미끄러지기 시작!"
+  },
+  {
+   "k": "tut.1.1.body",
+   "v": "화면을 누른 채 손가락을 좌우로 움직여 고양이를 조종하세요."
+  },
+  {
+   "k": "tut.1.2.title",
+   "v": "속도를 유지하세요"
+  },
+  {
+   "k": "tut.1.2.body",
+   "v": "평지에서는 느려져요. 경사로는 속도와 체공을 줘요. 목표: 충돌 없이 결승선에 도착하기."
+  },
+  {
+   "k": "tut.2.1.title",
+   "v": "코인을 모으세요"
+  },
+  {
+   "k": "tut.2.1.body",
+   "v": "트랙의 코인을 모으고 상점에서 트레이와 고양이를 업그레이드하세요."
+  },
+  {
+   "k": "tut.2.2.title",
+   "v": "장애물을 조심하세요"
+  },
+  {
+   "k": "tut.2.2.body",
+   "v": "장애물에 부딪히면 느려져요. 부스트로 가속하고 경사로에서 날아오르세요."
+  },
+  {
+   "k": "tut.ok",
+   "v": "알겠어요"
+  },
+  {
+   "k": "tut.next",
+   "v": "다음"
+  },
+  {
+   "k": "tut.skip",
+   "v": "건너뛰기"
+  },
+  {
+   "k": "map.w0",
+   "v": "도시"
+  },
+  {
+   "k": "map.w1",
+   "v": "여름 산"
+  },
+  {
+   "k": "map.w2",
+   "v": "눈 덮인 산"
+  },
+  {
+   "k": "map.w3",
+   "v": "욕실과 바다"
+  }
+ ]
+}

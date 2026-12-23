@@ -1,75 +1,304 @@
-{"entries":[
-    {"k":"generic.ok","v":"OK"},
-    {"k":"generic.cancel","v":"Anuluj"},
-    {"k":"generic.close","v":"Zamknij"},
-    {"k":"generic.back","v":"Wstecz"},
-    {"k":"generic.loading","v":"Wczytywanie..."},
-    {"k":"generic.free","v":"Za darmo"},
-    {"k":"generic.owned","v":"Posiadane"},
-    {"k":"generic.locked","v":"Zablokowane"},
-    {"k":"generic.equip","v":"Załóż"},
-    {"k":"generic.equipped","v":"Założone"},
-    {"k":"generic.buy","v":"Kup"},
-    {"k":"generic.upgrade","v":"Ulepsz"},
-    {"k":"generic.max","v":"MAKS"},
-    {"k":"generic.claim","v":"Odbierz"},
-    {"k":"generic.watch_ad","v":"Obejrzyj reklamę"},
-    {"k":"settings.title","v":"Ustawienia"},
-    {"k":"settings.music","v":"Muzyka"},
-    {"k":"settings.sound","v":"Dźwięk"},
-    {"k":"settings.vibration","v":"Wibracje"},
-    {"k":"settings.language","v":"Język"},
-    {"k":"settings.sensitivity","v":"Czułość"},
-    {"k":"settings.privacy","v":"Polityka prywatności"},
-    {"k":"settings.restore","v":"Przywróć zakupy"},
-    {"k":"settings.support","v":"Pomoc"},
-    {"k":"settings.restore_done","v":"Zakupy przywrócone!"},
-    {"k":"settings.restore_fail","v":"Brak zakupów do przywrócenia."},
-    {"k":"shop.title","v":"Sklep"},
-    {"k":"shop.tab_gems","v":"Klejnoty"},
-    {"k":"shop.tab_coins","v":"Monety"},
-    {"k":"shop.tab_packs","v":"Pakiety"},
-    {"k":"shop.tab_costumes","v":"Stroje"},
-    {"k":"shop.starter_pack","v":"Pakiet startowy"},
-    {"k":"shop.best_value","v":"Najlepsza oferta"},
-    {"k":"shop.no_ads","v":"Usuń reklamy"},
-    {"k":"shop.purchase_ok","v":"Zakup udany!"},
-    {"k":"shop.purchase_fail","v":"Zakup nie powiódł się. Spróbuj ponownie."},
-    {"k":"shop.not_enough_gems","v":"Za mało klejnotów!"},
-    {"k":"shop.not_enough_coins","v":"Za mało monet!"},
-    {"k":"item.tray_silver","v":"Srebrna taca"},
-    {"k":"item.tray_skate","v":"Taca deskorolka"},
-    {"k":"item.tray_carpet","v":"Taca dywan"},
-    {"k":"item.tray_pizza","v":"Taca pizza"},
-    {"k":"item.cos_chef","v":"Czapka kucharza"},
-    {"k":"item.cos_sunglasses","v":"Okulary przeciwsłoneczne"},
-    {"k":"item.cos_scarf_blue","v":"Niebieski szalik"},
-    {"k":"daily.title","v":"Nagroda dzienna"},
-    {"k":"daily.day","v":"Dzień {0}"},
-    {"k":"daily.claim","v":"Odbierz"},
-    {"k":"daily.double","v":"Podwój (reklama)"},
-    {"k":"daily.big_prize","v":"Główna nagroda!"},
-    {"k":"daily.claimed","v":"Odebrano"},
-    {"k":"garage.title","v":"Garaż"},
-    {"k":"garage.trays","v":"Tace"},
-    {"k":"garage.costumes","v":"Stroje"},
-    {"k":"garage.level","v":"POZ. {0}"},
-    {"k":"lang.en","v":"English"},
-    {"k":"lang.tr","v":"Türkçe"},
-    {"k":"lang.es","v":"Español"},
-    {"k":"lang.pt-BR","v":"Português (Brasil)"},
-    {"k":"lang.de","v":"Deutsch"},
-    {"k":"lang.fr","v":"Français"},
-    {"k":"lang.it","v":"Italiano"},
-    {"k":"lang.ru","v":"Русский"},
-    {"k":"lang.ja","v":"日本語"},
-    {"k":"lang.ko","v":"한국어"},
-    {"k":"lang.zh-CN","v":"简体中文"},
-    {"k":"lang.zh-TW","v":"繁體中文"},
-    {"k":"lang.id","v":"Bahasa Indonesia"},
-    {"k":"lang.pl","v":"Polski"},
-    {"k":"lang.nl","v":"Nederlands"},
-    {"k":"lang.vi","v":"Tiếng Việt"},
-    {"k":"lang.th","v":"ไทย"},
-    {"k":"lang.ar","v":"العربية"}
-]}
+{
+ "entries": [
+  {
+   "k": "generic.ok",
+   "v": "OK"
+  },
+  {
+   "k": "generic.cancel",
+   "v": "Anuluj"
+  },
+  {
+   "k": "generic.close",
+   "v": "Zamknij"
+  },
+  {
+   "k": "generic.back",
+   "v": "Wstecz"
+  },
+  {
+   "k": "generic.loading",
+   "v": "Wczytywanie..."
+  },
+  {
+   "k": "generic.free",
+   "v": "Za darmo"
+  },
+  {
+   "k": "generic.owned",
+   "v": "Posiadane"
+  },
+  {
+   "k": "generic.locked",
+   "v": "Zablokowane"
+  },
+  {
+   "k": "generic.equip",
+   "v": "Załóż"
+  },
+  {
+   "k": "generic.equipped",
+   "v": "Założone"
+  },
+  {
+   "k": "generic.buy",
+   "v": "Kup"
+  },
+  {
+   "k": "generic.upgrade",
+   "v": "Ulepsz"
+  },
+  {
+   "k": "generic.max",
+   "v": "MAKS"
+  },
+  {
+   "k": "generic.claim",
+   "v": "Odbierz"
+  },
+  {
+   "k": "generic.watch_ad",
+   "v": "Obejrzyj reklamę"
+  },
+  {
+   "k": "settings.title",
+   "v": "Ustawienia"
+  },
+  {
+   "k": "settings.music",
+   "v": "Muzyka"
+  },
+  {
+   "k": "settings.sound",
+   "v": "Dźwięk"
+  },
+  {
+   "k": "settings.vibration",
+   "v": "Wibracje"
+  },
+  {
+   "k": "settings.language",
+   "v": "Język"
+  },
+  {
+   "k": "settings.sensitivity",
+   "v": "Czułość"
+  },
+  {
+   "k": "settings.privacy",
+   "v": "Polityka prywatności"
+  },
+  {
+   "k": "settings.restore",
+   "v": "Przywróć zakupy"
+  },
+  {
+   "k": "settings.support",
+   "v": "Pomoc"
+  },
+  {
+   "k": "settings.restore_done",
+   "v": "Zakupy przywrócone!"
+  },
+  {
+   "k": "settings.restore_fail",
+   "v": "Brak zakupów do przywrócenia."
+  },
+  {
+   "k": "shop.title",
+   "v": "Sklep"
+  },
+  {
+   "k": "shop.tab_gems",
+   "v": "Klejnoty"
+  },
+  {
+   "k": "shop.tab_coins",
+   "v": "Monety"
+  },
+  {
+   "k": "shop.tab_packs",
+   "v": "Pakiety"
+  },
+  {
+   "k": "shop.tab_costumes",
+   "v": "Stroje"
+  },
+  {
+   "k": "shop.starter_pack",
+   "v": "Pakiet startowy"
+  },
+  {
+   "k": "shop.best_value",
+   "v": "Najlepsza oferta"
+  },
+  {
+   "k": "shop.no_ads",
+   "v": "Usuń reklamy"
+  },
+  {
+   "k": "shop.purchase_ok",
+   "v": "Zakup udany!"
+  },
+  {
+   "k": "shop.purchase_fail",
+   "v": "Zakup nie powiódł się. Spróbuj ponownie."
+  },
+  {
+   "k": "shop.not_enough_gems",
+   "v": "Za mało klejnotów!"
+  },
+  {
+   "k": "shop.not_enough_coins",
+   "v": "Za mało monet!"
+  },
+  {
+   "k": "item.tray_silver",
+   "v": "Srebrna taca"
+  },
+  {
+   "k": "item.tray_skate",
+   "v": "Taca deskorolka"
+  },
+  {
+   "k": "item.tray_carpet",
+   "v": "Taca dywan"
+  },
+  {
+   "k": "item.tray_pizza",
+   "v": "Taca pizza"
+  },
+  {
+   "k": "item.cos_chef",
+   "v": "Czapka kucharza"
+  },
+  {
+   "k": "item.cos_sunglasses",
+   "v": "Okulary przeciwsłoneczne"
+  },
+  {
+   "k": "item.cos_scarf_blue",
+   "v": "Niebieski szalik"
+  },
+  {
+   "k": "daily.title",
+   "v": "Nagroda dzienna"
+  },
+  {
+   "k": "daily.day",
+   "v": "Dzień {0}"
+  },
+  {
+   "k": "daily.claim",
+   "v": "Odbierz"
+  },
+  {
+   "k": "daily.double",
+   "v": "Podwój (reklama)"
+  },
+  {
+   "k": "daily.big_prize",
+   "v": "Główna nagroda!"
+  },
+  {
+   "k": "daily.claimed",
+   "v": "Odebrano"
+  },
+  {
+   "k": "garage.title",
+   "v": "Garaż"
+  },
+  {
+   "k": "garage.trays",
+   "v": "Tace"
+  },
+  {
+   "k": "garage.costumes",
+   "v": "Stroje"
+  },
+  {
+   "k": "garage.level",
+   "v": "POZ. {0}"
+  },
+  {
+   "k": "lang.en",
+   "v": "English"
+  },
+  {
+   "k": "lang.tr",
+   "v": "Türkçe"
+  },
+  {
+   "k": "lang.es",
+   "v": "Español"
+  },
+  {
+   "k": "lang.pt-BR",
+   "v": "Português (Brasil)"
+  },
+  {
+   "k": "lang.de",
+   "v": "Deutsch"
+  },
+  {
+   "k": "lang.fr",
+   "v": "Français"
+  },
+  {
+   "k": "lang.it",
+   "v": "Italiano"
+  },
+  {
+   "k": "lang.ru",
+   "v": "Русский"
+  },
+  {
+   "k": "lang.ja",
+   "v": "日本語"
+  },
+  {
+   "k": "lang.ko",
+   "v": "한국어"
+  },
+  {
+   "k": "lang.zh-CN",
+   "v": "简体中文"
+  },
+  {
+   "k": "lang.zh-TW",
+   "v": "繁體中文"
+  },
+  {
+   "k": "lang.id",
+   "v": "Bahasa Indonesia"
+  },
+  {
+   "k": "lang.pl",
+   "v": "Polski"
+  },
+  {
+   "k": "lang.nl",
+   "v": "Nederlands"
+  },
+  {
+   "k": "lang.vi",
+   "v": "Tiếng Việt"
+  },
+  {
+   "k": "lang.th",
+   "v": "ไทย"
+  },
+  {
+   "k": "lang.ar",
+   "v": "العربية"
+  },
+  {
+   "k": "item.cos_goggles",
+   "v": "Gogle narciarskie"
+  },
+  {
+   "k": "item.cos_pirate",
+   "v": "Piracki kapelusz"
+  }
+ ]
+}

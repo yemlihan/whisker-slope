@@ -1,0 +1,96 @@
+{
+ "entries": [
+  {
+   "k": "game.level_name.0",
+   "v": "첫눈 소나기"
+  },
+  {
+   "k": "game.level_name.1",
+   "v": "눈 쌓인 계단"
+  },
+  {
+   "k": "game.level_name.2",
+   "v": "숙이고 질주"
+  },
+  {
+   "k": "game.level_name.3",
+   "v": "경사로 업"
+  },
+  {
+   "k": "game.level_name.4",
+   "v": "코인 폭포"
+  },
+  {
+   "k": "game.level_name.5",
+   "v": "훈련소"
+  },
+  {
+   "k": "game.level_name.6",
+   "v": "주차장 대소동"
+  },
+  {
+   "k": "game.level_name.7",
+   "v": "얼음 지그재그"
+  },
+  {
+   "k": "game.level_name.8",
+   "v": "좁은 틈새"
+  },
+  {
+   "k": "game.level_name.9",
+   "v": "보스 거리"
+  },
+  {
+   "k": "game.level_name.10",
+   "v": "노을 슬라이드"
+  },
+  {
+   "k": "game.level_name.11",
+   "v": "얼음 대로"
+  },
+  {
+   "k": "game.level_name.12",
+   "v": "가로등 골목"
+  },
+  {
+   "k": "game.level_name.13",
+   "v": "차가운 햄"
+  },
+  {
+   "k": "game.level_name.14",
+   "v": "미끄러운 길"
+  },
+  {
+   "k": "game.level_name.15",
+   "v": "파우더 광장"
+  },
+  {
+   "k": "game.level_name.16",
+   "v": "수염 질주"
+  },
+  {
+   "k": "game.level_name.17",
+   "v": "눈더미 드라이브"
+  },
+  {
+   "k": "game.level_name.18",
+   "v": "한밤의 우유 배달"
+  },
+  {
+   "k": "game.level_name.19",
+   "v": "그랜드 피날레"
+  },
+  {
+   "k": "game.shield",
+   "v": "방패!"
+  },
+  {
+   "k": "game.dizzy",
+   "v": "어지러운 고양이!"
+  },
+  {
+   "k": "game.turbo_ready",
+   "v": "터보 준비 완료"
+  }
+ ]
+}

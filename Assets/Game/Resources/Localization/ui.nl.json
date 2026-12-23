@@ -1,0 +1,444 @@
+{
+ "entries": [
+  {
+   "k": "splash.title",
+   "v": "WHISKER\nSLOPE"
+  },
+  {
+   "k": "splash.tagline",
+   "v": "Glij. Ontwijk. Spin!"
+  },
+  {
+   "k": "home.play",
+   "v": "SPELEN"
+  },
+  {
+   "k": "home.level",
+   "v": "LEVEL {0}"
+  },
+  {
+   "k": "home.shop",
+   "v": "WINKEL"
+  },
+  {
+   "k": "home.garage",
+   "v": "GARAGE"
+  },
+  {
+   "k": "home.daily",
+   "v": "DAGELIJKS"
+  },
+  {
+   "k": "home.settings",
+   "v": "INSTELLINGEN"
+  },
+  {
+   "k": "map.world",
+   "v": "WERELD 1"
+  },
+  {
+   "k": "map.city",
+   "v": "STAD"
+  },
+  {
+   "k": "map.go",
+   "v": "GA!"
+  },
+  {
+   "k": "hud.turbo",
+   "v": "TURBO"
+  },
+  {
+   "k": "hud.kmh",
+   "v": "{0} km/u"
+  },
+  {
+   "k": "pause.title",
+   "v": "PAUZE"
+  },
+  {
+   "k": "pause.resume",
+   "v": "HERVATTEN"
+  },
+  {
+   "k": "pause.retry",
+   "v": "OPNIEUW"
+  },
+  {
+   "k": "pause.home",
+   "v": "HOME"
+  },
+  {
+   "k": "oops.title",
+   "v": "OEPS!"
+  },
+  {
+   "k": "oops.try_again",
+   "v": "PROBEER OPNIEUW"
+  },
+  {
+   "k": "oops.continue_ad",
+   "v": "DOORGAAN (KIJK ADVERTENTIE)"
+  },
+  {
+   "k": "oops.progress",
+   "v": "{0}%"
+  },
+  {
+   "k": "oops.help_title",
+   "v": "Hulp nodig? Pak een gratis schild!"
+  },
+  {
+   "k": "oops.help_shield",
+   "v": "GRATIS SCHILD (ADVERTENTIE)"
+  },
+  {
+   "k": "complete.title",
+   "v": "LEVEL VOLTOOID!"
+  },
+  {
+   "k": "complete.next",
+   "v": "VOLGENDE"
+  },
+  {
+   "k": "complete.double",
+   "v": "x2 MUNTEN"
+  },
+  {
+   "k": "complete.reward",
+   "v": "+{0}"
+  },
+  {
+   "k": "intro.skip",
+   "v": "OVERSLAAN"
+  },
+  {
+   "k": "consent.title",
+   "v": "Voor we beginnen"
+  },
+  {
+   "k": "consent.body",
+   "v": "We gebruiken je gegevens om passende advertenties te tonen en het spel te verbeteren. Je kunt je keuzes altijd wijzigen in de instellingen van je apparaat."
+  },
+  {
+   "k": "consent.accept",
+   "v": "DOORGAAN"
+  },
+  {
+   "k": "tutorial.swipe_sides",
+   "v": "Veeg naar links of rechts om te sturen!"
+  },
+  {
+   "k": "tutorial.swipe_up",
+   "v": "Veeg omhoog om te springen!"
+  },
+  {
+   "k": "tutorial.swipe_down",
+   "v": "Veeg omlaag om te bukken!"
+  },
+  {
+   "k": "tutorial.turbo",
+   "v": "Vul de balk en tik dan op TURBO!"
+  },
+  {
+   "k": "tutorial.ramp",
+   "v": "Rij over de hellingen om snelheid te houden!"
+  },
+  {
+   "k": "tutorial.ramp_ahead",
+   "v": "Helling voor je! Stuur erheen om te versnellen!"
+  },
+  {
+   "k": "tutorial.ramp_good",
+   "v": "Top! Hellingen geven je snelheid!"
+  },
+  {
+   "k": "tutorial.low_speed",
+   "v": "Je gaat langzamer! Pak de volgende helling!"
+  },
+  {
+   "k": "intro.tap",
+   "v": "TIK OM TE GLIJDEN!"
+  },
+  {
+   "k": "notif.daily.title",
+   "v": "Je dagelijkse beloning staat klaar!"
+  },
+  {
+   "k": "notif.daily.body",
+   "v": "Kom glijden met de kat en pak hem."
+  },
+  {
+   "k": "notif.back.title",
+   "v": "De kat mist je"
+  },
+  {
+   "k": "notif.back.body",
+   "v": "Nieuwe pistes wachten. Klaar voor een rit?"
+  },
+  {
+   "k": "complete.home",
+   "v": "Home"
+  },
+  {
+   "k": "offer.title",
+   "v": "STARTERSPAKKET"
+  },
+  {
+   "k": "offer.ends",
+   "v": "Eindigt over: {0}"
+  },
+  {
+   "k": "offer.best",
+   "v": "Beste waarde!"
+  },
+  {
+   "k": "offer.short",
+   "v": "Aanbieding"
+  },
+  {
+   "k": "home.tap",
+   "v": "SPELEN"
+  },
+  {
+   "k": "up.glide",
+   "v": "GLIJ"
+  },
+  {
+   "k": "up.power",
+   "v": "KRACHT"
+  },
+  {
+   "k": "up.income",
+   "v": "INKOMEN"
+  },
+  {
+   "k": "up.rocket",
+   "v": "RAKET"
+  },
+  {
+   "k": "up.max",
+   "v": "MAX"
+  },
+  {
+   "k": "chest.open",
+   "v": "OPENEN"
+  },
+  {
+   "k": "chest.got",
+   "v": "+{0} munten, +{1} edelstenen"
+  },
+  {
+   "k": "cal.title",
+   "v": "WINTERKALENDER"
+  },
+  {
+   "k": "cal.short",
+   "v": "Kalender"
+  },
+  {
+   "k": "cal.info",
+   "v": "Log elke dag in om het cadeau van die dag te openen. Open alle 24 dagen en pak dag 25!"
+  },
+  {
+   "k": "cal.final",
+   "v": "GROOT CADEAU"
+  },
+  {
+   "k": "cal.final.sub",
+   "v": "Edelstenen, munten en een skateblad!"
+  },
+  {
+   "k": "cal.wait",
+   "v": "Kom terug op dag {0}!"
+  },
+  {
+   "k": "cal.need",
+   "v": "Open eerst alle 24 dagen!"
+  },
+  {
+   "k": "reward.coins",
+   "v": "+{0} munten"
+  },
+  {
+   "k": "reward.gems",
+   "v": "+{0} edelstenen"
+  },
+  {
+   "k": "shop.not_enough_gems",
+   "v": "Niet genoeg edelstenen"
+  },
+  {
+   "k": "chest.tap",
+   "v": "TIK OM TE OPENEN"
+  },
+  {
+   "k": "chest.gotit",
+   "v": "Je kreeg:"
+  },
+  {
+   "k": "chest.triple",
+   "v": "VERDRIEVOUDIG"
+  },
+  {
+   "k": "chest.continue",
+   "v": "DOORGAAN"
+  },
+  {
+   "k": "hud.best",
+   "v": "RECORD"
+  },
+  {
+   "k": "hud.air",
+   "v": "Luchttijd: +{0}"
+  },
+  {
+   "k": "complete.air",
+   "v": "Luchtbonus: +{0}"
+  },
+  {
+   "k": "quests.title",
+   "v": "Dagelijkse opdrachten"
+  },
+  {
+   "k": "quest.coins",
+   "v": "Verzamel {0} munten"
+  },
+  {
+   "k": "quest.speed",
+   "v": "Haal {0} km/u"
+  },
+  {
+   "k": "quest.levels",
+   "v": "Voltooi {0} levels"
+  },
+  {
+   "k": "quest.air",
+   "v": "Blijf {0} s in de lucht"
+  },
+  {
+   "k": "quest.turbo",
+   "v": "Gebruik turbo {0} keer"
+  },
+  {
+   "k": "quests.claim",
+   "v": "OPHALEN"
+  },
+  {
+   "k": "quests.done",
+   "v": "KLAAR"
+  },
+  {
+   "k": "quest.complete",
+   "v": "Opdracht voltooid!"
+  },
+  {
+   "k": "quests.short",
+   "v": "Opdrachten"
+  },
+  {
+   "k": "up.glide.fx",
+   "v": "-{0}% wrijving"
+  },
+  {
+   "k": "up.power.fx",
+   "v": "+{0}% lancering"
+  },
+  {
+   "k": "up.rocket.fx",
+   "v": "Snellere start"
+  },
+  {
+   "k": "cos_chef.fx",
+   "v": "+5% munten"
+  },
+  {
+   "k": "cos_sunglasses.fx",
+   "v": "+3% lancering"
+  },
+  {
+   "k": "cos_scarf_blue.fx",
+   "v": "+3% minder wrijving"
+  },
+  {
+   "k": "cos_goggles.fx",
+   "v": "+4% minder wrijving"
+  },
+  {
+   "k": "cos_pirate.fx",
+   "v": "+8% munten"
+  },
+  {
+   "k": "up.income.fx",
+   "v": "+{0}% munten"
+  },
+  {
+   "k": "reward.title",
+   "v": "Je kreeg!"
+  },
+  {
+   "k": "reward.collect",
+   "v": "OPHALEN"
+  },
+  {
+   "k": "tut.1.1.title",
+   "v": "Begin met glijden!"
+  },
+  {
+   "k": "tut.1.1.body",
+   "v": "Houd het scherm ingedrukt en beweeg je vinger naar links en rechts om de kat te sturen."
+  },
+  {
+   "k": "tut.1.2.title",
+   "v": "Houd je snelheid vast"
+  },
+  {
+   "k": "tut.1.2.body",
+   "v": "Op vlak terrein ga je langzamer. Hellingen geven snelheid en lucht. Doel: haal de finish zonder te crashen."
+  },
+  {
+   "k": "tut.2.1.title",
+   "v": "Verzamel munten"
+  },
+  {
+   "k": "tut.2.1.body",
+   "v": "Pak de munten op de baan en verbeter daarna je blad en kat in de winkel."
+  },
+  {
+   "k": "tut.2.2.title",
+   "v": "Let op de obstakels"
+  },
+  {
+   "k": "tut.2.2.body",
+   "v": "Obstakels remmen je af. Gebruik boost om te versnellen en van hellingen te vliegen."
+  },
+  {
+   "k": "tut.ok",
+   "v": "BEGREPEN"
+  },
+  {
+   "k": "tut.next",
+   "v": "Volgende"
+  },
+  {
+   "k": "tut.skip",
+   "v": "Overslaan"
+  },
+  {
+   "k": "map.w0",
+   "v": "STAD"
+  },
+  {
+   "k": "map.w1",
+   "v": "ZOMERBERG"
+  },
+  {
+   "k": "map.w2",
+   "v": "SNEEUWBERG"
+  },
+  {
+   "k": "map.w3",
+   "v": "BAD & ZEE"
+  }
+ ]
+}

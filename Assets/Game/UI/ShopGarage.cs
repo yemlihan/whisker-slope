@@ -114,7 +114,7 @@ namespace WhiskerSlope.UI
 
         public static GlossyButton Tab(Transform parent, string name, string key, float x, float w, Action onClick)
         {
-            var b = GlossyButton.Create(parent, name, BtnColor.Gray, key, w, 100, 34, null, onClick, false);
+            var b = GlossyButton.Create(parent, name, BtnColor.Gray, key, w, 100, 30, null, onClick, false);
             return b;
         }
     }
@@ -146,12 +146,12 @@ namespace WhiskerSlope.UI
             GlossyButton.Attach(gems.GetComponent<Image>(), () => { tab = TabId.Gems; Refresh(); });
 
             string[] keys = { "shop.tab_gems", "shop.tab_coins", "shop.tab_packs", "shop.tab_costumes" };
-            float tw = 245f;
+            float tw = 228f;
             for (int i = 0; i < 4; i++)
             {
                 int idx = i;
                 var b = CardKit.Tab(Safe, "Tab" + i, keys[i], 0, tw, () => { tab = (TabId)idx; Refresh(); });
-                float x = (i - 1.5f) * (tw + 10f);
+                float x = (i - 1.5f) * (tw + 8f);
                 UIB.At(b.GetComponent<RectTransform>(), 0.5f, 1f, x, -280, tw, 100);
                 tabBtns[i] = b;
             }
@@ -315,21 +315,21 @@ namespace WhiskerSlope.UI
             UIB.At(head.rectTransform, 0.5f, 1f, 30, -30, 520, 130);
 
             previewRoot = UIB.Rect("Preview", Safe);
-            UIB.At(previewRoot, 0.5f, 1f, 0, -180, 700, 420);
-            var floor = UIB.Img(previewRoot, "Floor", UISprites.Pill(null, new Color(0.85f, 0.93f, 1f, 1f), new Color(0.7f, 0.82f, 0.95f, 1f), UIC.Navy), Color.white, false);
-            UIB.At(floor.rectTransform, 0.5f, 0f, 0, 10, 640, 90);
-            trayBar = UIB.Img(previewRoot, "Tray", UISprites.WhitePill(), UIC.Gray, false);
-            UIB.At(trayBar.rectTransform, 0.5f, 0f, 0, 70, 520, 100);
+            UIB.At(previewRoot, 0.5f, 1f, 0, -190, 700, 430);
+            var floor = UIB.Img(previewRoot, "Floor", UISprites.Soft("gfloor", 40, new Color(0.78f, 0.88f, 1f, 1f), true), Color.white, false);
+            UIB.At(floor.rectTransform, 0.5f, 0f, 0, 10, 640, 84);
+            trayBar = UIB.Img(previewRoot, "Tray", UISprites.Soft("gtray", 34, Color.white, true), UIC.Gray, false);
+            UIB.At(trayBar.rectTransform, 0.5f, 0f, 0, 64, 500, 84);
             catHolder = UIB.Rect("Cat", previewRoot);
-            UIB.At(catHolder, 0.5f, 0f, 0, 150, 300, 300);
+            UIB.At(catHolder, 0.5f, 0f, 0, 122, 270, 270);
 
             tabTrays = GlossyButton.Create(Safe, "TabTrays", BtnColor.Orange, "garage.trays", 330, 100, 40, null, () => { showCostumes = false; Refresh(); }, false);
-            UIB.At(tabTrays.GetComponent<RectTransform>(), 0.5f, 1f, -180, -620, 330, 100);
+            UIB.At(tabTrays.GetComponent<RectTransform>(), 0.5f, 1f, -180, -640, 330, 100);
             tabCos = GlossyButton.Create(Safe, "TabCos", BtnColor.Gray, "garage.costumes", 330, 100, 40, null, () => { showCostumes = true; Refresh(); }, false);
-            UIB.At(tabCos.GetComponent<RectTransform>(), 0.5f, 1f, 180, -620, 330, 100);
+            UIB.At(tabCos.GetComponent<RectTransform>(), 0.5f, 1f, 180, -640, 330, 100);
             if (UIB.Rtl) { UIB.MirrorIfRtl(tabTrays.GetComponent<RectTransform>()); UIB.MirrorIfRtl(tabCos.GetComponent<RectTransform>()); }
 
-            var sr = CardKit.GridScroll(Safe, 740, 20, out content);
+            var sr = CardKit.GridScroll(Safe, 760, 20, out content);
             var g = content.GetComponent<GridLayoutGroup>();
             g.cellSize = new Vector2(450, 640);
 
@@ -358,7 +358,7 @@ namespace WhiskerSlope.UI
             string cosId = inv != null ? inv.EquippedCostume : "";
             trayBar.color = CardKit.ItemColor(trayId);
             var cat = UIIcons.Make("cat", catHolder, 300);
-            UIB.At(cat, 0.5f, 0.5f, 0, 0, 300, 300);
+            UIB.At(cat, 0.5f, 0.5f, 0, 0, 270, 270);
             if (!string.IsNullOrEmpty(cosId)) CardKit.Accessory(cat, cosId);
 
             CardKit.Clear(content);

@@ -493,23 +493,23 @@ namespace WhiskerSlope.UI
 
         public static SliderW Create(Transform parent, string name, float w, float h, float initial)
         {
-            var bg = UIB.Img(parent, name, UISprites.Soft("swpill", 64, Color.white, true), new Color(0.72f, 0.78f, 0.86f, 1f), true);
+            var bg = UIB.Img(parent, name, UISprites.Pill("wp_plain", Color.white, Color.white, Color.white), new Color(0.74f, 0.8f, 0.88f, 1f), true);
             bg.rectTransform.sizeDelta = new Vector2(w, h);
             var s = bg.gameObject.AddComponent<SliderW>();
             s.track = bg.rectTransform;
-            var f = UIB.Img(bg.transform, "Fill", UISprites.Soft("swpill", 64, Color.white, true), UIC.Green, false);
+            var f = UIB.Img(bg.transform, "Fill", UISprites.Pill("wp_plain", Color.white, Color.white, Color.white), UIC.Green, false);
             s.fill = f.rectTransform;
             s.fill.anchorMin = new Vector2(0, 0);
             s.fill.anchorMax = new Vector2(0, 1);
             s.fill.pivot = new Vector2(0, 0.5f);
             s.fill.offsetMin = new Vector2(2, 2);
             s.fill.offsetMax = new Vector2(0, -2);
-            var hd = UIB.Img(bg.transform, "Handle", UISprites.Soft("swknob", 64, Color.white, false), Color.white, false);
+            var hd = UIB.Img(bg.transform, "Handle", UISprites.Circle("wc_handle", Color.white, new Color(0.93f, 0.95f, 0.98f, 1f), new Color(0.62f, 0.7f, 0.82f, 1f)), Color.white, false);
             s.handle = hd.rectTransform;
             s.handle.anchorMin = new Vector2(0, 0.5f);
             s.handle.anchorMax = new Vector2(0, 0.5f);
             s.handle.pivot = new Vector2(0.5f, 0.5f);
-            s.handle.sizeDelta = new Vector2(h * 2.3f, h * 2.3f);
+            s.handle.sizeDelta = new Vector2(h * 1.9f, h * 1.9f);
             s.v = Mathf.Clamp01(initial);
             s.Apply();
             return s;
@@ -586,6 +586,7 @@ namespace WhiskerSlope.UI
         protected virtual Vector2 CardSize { get { return new Vector2(900, 1000); } }
         protected virtual bool DimmerCloses { get { return false; } }
         protected virtual bool CardBackground { get { return true; } }
+        protected virtual float DimAlpha { get { return 0.62f; } }
         protected abstract void Build(RectTransform card);
         public virtual void OnBack() { Close(); }
 
@@ -637,7 +638,7 @@ namespace WhiskerSlope.UI
                 float e = 1f + c3 * x * x * x + c1 * x * x;
                 float s = Mathf.LerpUnclamped(0.6f, 1f, e);
                 if (Card != null) Card.localScale = new Vector3(s, s, 1f);
-                dimmer.color = new Color(0, 0, 0, 0.62f * t);
+                dimmer.color = new Color(0, 0, 0, DimAlpha * t);
             }
         }
 

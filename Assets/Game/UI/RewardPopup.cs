@@ -19,6 +19,7 @@ namespace WhiskerSlope.UI
 
         protected override Vector2 CardSize { get { return new Vector2(1000, 1100); } }
         protected override bool CardBackground { get { return false; } }
+        protected override float DimAlpha { get { return 0.9f; } }
 
         RectTransform icon;
         readonly List<Spark> sparks = new List<Spark>();

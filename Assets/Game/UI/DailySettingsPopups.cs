@@ -189,10 +189,12 @@ namespace WhiskerSlope.UI
 
             // sensitivity: label row + slider
             var sp = RowPanel(card, "SensRow", y, 160, "gear", UIC.Blue);
+            var disc0 = sp.Find("IconBg");
+            if (disc0 != null) UIB.At(disc0.GetComponent<RectTransform>(), 0f, 1f, 24, -14, 76, 76);
             var sl = UIB.LText(sp, "SensLabel", "settings.sensitivity", UIType.Body, UIC.Navy, TextAnchor.MiddleLeft, false);
-            UIB.At(sl.GetComponent<RectTransform>(), 0f, 1f, 120, -14, 680, 60);
-            var slider = SliderW.Create(sp, "Sens", 690, 22, save != null ? save.controlSensitivity : 0.5f);
-            UIB.At(slider.GetComponent<RectTransform>(), 0.5f, 0f, 0, 38, 690, 22);
+            UIB.At(sl.GetComponent<RectTransform>(), 0f, 1f, 120, -14, 680, 76);
+            var slider = SliderW.Create(sp, "Sens", 740, 26, save != null ? save.controlSensitivity : 0.5f);
+            UIB.At(slider.GetComponent<RectTransform>(), 0.5f, 0f, 0, 36, 740, 26);
             slider.Value = save != null ? save.controlSensitivity : 0.5f;
             slider.OnChanged = v => { if (save != null) { save.controlSensitivity = v; Services.Save.Save(); } };
             if (UIB.Rtl) UIB.MirrorIfRtl(sl.GetComponent<RectTransform>());
@@ -234,22 +236,24 @@ namespace WhiskerSlope.UI
                 var lrt = lt.GetComponent<RectTransform>();
                 UIB.Stretch(lrt);
                 lrt.offsetMin = new Vector2(34, 4); lrt.offsetMax = new Vector2(-110, -4);
-                var radio = UIB.Img(row.transform, "Radio", UISprites.Soft("swknob", 64, Color.white, false), Color.white, false);
-                UIB.At(radio.rectTransform, 1f, 0.5f, -28, 0, 44, 44);
-                var dot = UIB.Img(radio.transform, "Dot", UISprites.Soft("swknob", 64, Color.white, false), UIC.Green, false);
-                UIB.At(dot.rectTransform, 0.5f, 0.5f, 0, 0, 24, 24);
+                var radio = UIB.Img(row.transform, "Radio", UISprites.Circle("wc_plain", Color.white, Color.white, Color.white), new Color(0.74f, 0.8f, 0.88f, 1f), false);
+                UIB.At(radio.rectTransform, 1f, 0.5f, -26, 0, 46, 46);
+                var inner = UIB.Img(radio.transform, "Inner", UISprites.Circle("wc_plain", Color.white, Color.white, Color.white), Color.white, false);
+                UIB.At(inner.rectTransform, 0.5f, 0.5f, 0, 0, 34, 34);
+                var dot = UIB.Img(radio.transform, "Dot", UISprites.Circle("wc_plain", Color.white, Color.white, Color.white), UIC.Green, false);
+                UIB.At(dot.rectTransform, 0.5f, 0.5f, 0, 0, 20, 20);
                 UIB.MirrorIfRtl(lrt);
                 langButtons.Add(new LangRow { bg = row, radio = radio, dot = dot });
             }
             RefreshLangs();
 
             // bottom buttons
-            var priv = GlossyButton.Create(card, "Privacy", BtnColor.Blue, "settings.privacy", 270, 84, UIType.Small, null, () => Application.OpenURL("https://example.com/privacy"), false); // TODO: real privacy policy URL
-            UIB.At(priv.GetComponent<RectTransform>(), 0.5f, 0f, -290, 50, 270, 84);
-            var rest = GlossyButton.Create(card, "Restore", BtnColor.Orange, "settings.restore", 270, 84, UIType.Small, null, DoRestore, false);
-            UIB.At(rest.GetComponent<RectTransform>(), 0.5f, 0f, 0, 50, 270, 84);
-            var sup = GlossyButton.Create(card, "Support", BtnColor.Blue, "settings.support", 270, 84, UIType.Small, null, () => Application.OpenURL("https://example.com/support"), false); // TODO: real support URL
-            UIB.At(sup.GetComponent<RectTransform>(), 0.5f, 0f, 290, 50, 270, 84);
+            var priv = GlossyButton.Create(card, "Privacy", BtnColor.Blue, "settings.privacy", 250, 84, 26, null, () => Application.OpenURL("https://example.com/privacy"), false); // TODO: real privacy policy URL
+            UIB.At(priv.GetComponent<RectTransform>(), 0.5f, 0f, -295, 50, 250, 84);
+            var rest = GlossyButton.Create(card, "Restore", BtnColor.Orange, "settings.restore", 330, 84, 26, null, DoRestore, false);
+            UIB.At(rest.GetComponent<RectTransform>(), 0.5f, 0f, 0, 50, 330, 84);
+            var sup = GlossyButton.Create(card, "Support", BtnColor.Blue, "settings.support", 250, 84, 26, null, () => Application.OpenURL("https://example.com/support"), false); // TODO: real support URL
+            UIB.At(sup.GetComponent<RectTransform>(), 0.5f, 0f, 295, 50, 250, 84);
         }
 
         void ToggleRow(RectTransform card, string key, string iconKind, Color iconColor, bool initial, float y, Action<bool> onChange)
@@ -286,9 +290,9 @@ namespace WhiskerSlope.UI
                 bool sel = codes[i] == cur;
                 var r = langButtons[i];
                 r.bg.color = sel ? new Color(0.86f, 0.97f, 0.87f, 1f) : Color.white;
-                r.radio.color = sel ? UIC.Green : new Color(0.84f, 0.88f, 0.93f, 1f);
+                r.radio.color = sel ? UIC.Green : new Color(0.74f, 0.8f, 0.88f, 1f);
                 r.dot.gameObject.SetActive(sel);
-                r.dot.color = Color.white;
+                r.dot.color = UIC.Green;
             }
         }
 

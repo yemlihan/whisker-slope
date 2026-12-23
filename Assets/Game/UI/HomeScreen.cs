@@ -168,6 +168,8 @@ namespace WhiskerSlope.UI
             rocket.level = Badge(p.transform);
             var title = UIB.LText(p.transform, "T", "up.rocket", UIType.Label, Color.white, TextAnchor.MiddleCenter, true);
             UIB.At(title.GetComponent<RectTransform>(), 0.5f, 1f, -16, -6, 90, 38);
+            var rfx = UIB.LText(p.transform, "Fx", "up.rocket.fx", UIType.Small, new Color(0.9f, 0.96f, 1f, 1f), TextAnchor.MiddleCenter, true, 0);
+            UIB.At(rfx.GetComponent<RectTransform>(), 0.5f, 1f, 0, -150, 140, 70);
             rocket.btn = GlossyButton.Create(p.transform, "Up", BtnColor.Blue, null, 134, 70, UIType.ButtonSmall, null, () => Buy(rocket), false);
             UIB.At(rocket.btn.GetComponent<RectTransform>(), 0.5f, 0f, 0, 10, 134, 70);
             rocket.price = UIB.Txt(rocket.btn.transform, "P", "", UIType.ButtonSmall, Color.white, TextAnchor.MiddleCenter, true);
@@ -210,11 +212,11 @@ namespace WhiskerSlope.UI
             c.fx = UIB.LText(p.transform, "Fx", key + ".fx", UIType.Small, new Color(0.85f, 0.95f, 1f, 1f), TextAnchor.MiddleCenter, true, 0);
             UIB.At(c.fx.GetComponent<RectTransform>(), 0.5f, 1f, 0, -228, 280, 40);
             c.pips = new Image[HomeUpgrades.Max];
-            float pw = 54f, pg = 8f, total = HomeUpgrades.Max * pw + (HomeUpgrades.Max - 1) * pg;
+            float pw = 30f, pg = 14f, total = HomeUpgrades.Max * pw + (HomeUpgrades.Max - 1) * pg;
             for (int i = 0; i < HomeUpgrades.Max; i++)
             {
-                var pip = UIB.Img(p.transform, "Pip" + i, UISprites.Flat(UIC.Gray), Color.white, false);
-                UIB.At(pip.rectTransform, 0.5f, 0f, -total * 0.5f + pw * 0.5f + i * (pw + pg), 104, pw, 26);
+                var pip = UIB.Img(p.transform, "Pip" + i, UISprites.FlatCircle(UIC.Gray), Color.white, false);
+                UIB.At(pip.rectTransform, 0.5f, 0f, -total * 0.5f + pw * 0.5f + i * (pw + pg), 104, pw, pw);
                 c.pips[i] = pip;
             }
             c.btn = GlossyButton.Create(p.transform, "Up", col, null, 270, 80, UIType.ButtonSmall, null, () => Buy(c), false);
@@ -254,7 +256,7 @@ namespace WhiskerSlope.UI
             if (c.pips != null)
                 for (int i = 0; i < c.pips.Length; i++) c.pips[i].color = i < lv ? Color.white : new Color(1f, 1f, 1f, 1f);
             if (c.pips != null)
-                for (int i = 0; i < c.pips.Length; i++) c.pips[i].sprite = UISprites.Flat(i < lv ? on : UIC.Gray);
+                for (int i = 0; i < c.pips.Length; i++) c.pips[i].sprite = UISprites.FlatCircle(i < lv ? on : UIC.Gray);
             if (!c.gems)
             {
                 var inv = ServicesExt.Inventory;

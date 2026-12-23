@@ -345,6 +345,10 @@
    "v": "+{0}% launch"
   },
   {
+   "k": "up.rocket.fx",
+   "v": "Faster start"
+  },
+  {
    "k": "up.income.fx",
    "v": "+{0}% coins"
   },

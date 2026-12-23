@@ -181,6 +181,44 @@ namespace WhiskerSlope.Gameplay
             return go;
         }
 
+        /// Single-sided asset meshes seen from behind look like gray skeletons; render both faces.
+        static readonly Dictionary<Material, Material> dsMats = new Dictionary<Material, Material>();
+        static void MakeDoubleSided(GameObject g)
+        {
+            Renderer[] rs = g.GetComponentsInChildren<Renderer>(true);
+            for (int i = 0; i < rs.Length; i++)
+            {
+                Material[] ms = rs[i].sharedMaterials;
+                for (int j = 0; j < ms.Length; j++)
+                {
+                    Material m = ms[j];
+                    if (m == null) continue;
+                    Material d;
+                    if (!dsMats.TryGetValue(m, out d) || d == null)
+                    {
+                        d = new Material(m);
+                        if (d.HasProperty("_Cull")) d.SetFloat("_Cull", 0f);
+                        dsMats[m] = d;
+                    }
+                    ms[j] = d;
+                }
+                rs[i].sharedMaterials = ms;
+            }
+        }
+
+        /// Wraps an asset prefab so its footprint is centered on x/z with the base at y=0 (pivots of asset buildings are arbitrary).
+        static GameObject Recentered(GameObject g, string kind)
+        {
+            Renderer[] rs = g.GetComponentsInChildren<Renderer>(true);
+            if (rs.Length == 0) return g;
+            Bounds b = rs[0].bounds;
+            for (int i = 1; i < rs.Length; i++) b.Encapsulate(rs[i].bounds);
+            GameObject root = new GameObject(kind);
+            g.transform.SetParent(root.transform, false);
+            g.transform.localPosition = new Vector3(-b.center.x, -b.min.y, -b.center.z);
+            return root;
+        }
+
         // ---------- spawning ----------
         public static GameObject Spawn(string kind)
         {
@@ -190,6 +228,11 @@ namespace WhiskerSlope.Gameplay
             {
                 GameObject g = Object.Instantiate(prefab);
                 g.name = kind;
+                if (kind.StartsWith("building"))
+                {
+                    MakeDoubleSided(g);
+                    return Recentered(g, kind);
+                }
                 return g;
             }
             GameObject root = new GameObject(kind);

@@ -72,14 +72,25 @@ namespace WhiskerSlope.UI
             Color c = ItemColor(id);
             if (id.StartsWith("tray_"))
             {
-                UIIcons.Shp(root, UISprites.Flat(c), 0.5f, 0.4f, 0.95f, 0.26f, 0f, Color.white);
-                UIIcons.Shp(root, UISprites.FlatCircle(UIC.Navy), 0.2f, 0.2f, 0.18f, 0.18f, 0f, Color.white);
-                UIIcons.Shp(root, UISprites.FlatCircle(UIC.Navy), 0.8f, 0.2f, 0.18f, 0.18f, 0f, Color.white);
-                var cat = UIIcons.Make("cat", root, size * 0.5f);
-                cat.anchorMin = new Vector2(0.25f, 0.45f);
-                cat.anchorMax = new Vector2(0.75f, 0.95f);
-                cat.offsetMin = Vector2.zero;
-                cat.offsetMax = Vector2.zero;
+                string art = id == "tray_silver" ? "icon_tray_blue" : id == "tray_skate" ? "icon_tray_skate" : id == "tray_carpet" ? "icon_tray_carpet" : "icon_tray_red";
+                Sprite sp = Resources.Load<Sprite>("UI/" + art);
+                if (sp != null)
+                {
+                    var im = UIB.Img(root, "trayArt", sp, Color.white, false);
+                    im.preserveAspect = true;
+                    UIB.Stretch(im.rectTransform);
+                }
+                else
+                {
+                    UIIcons.Shp(root, UISprites.Flat(c), 0.5f, 0.4f, 0.95f, 0.26f, 0f, Color.white);
+                    UIIcons.Shp(root, UISprites.FlatCircle(UIC.Navy), 0.2f, 0.2f, 0.18f, 0.18f, 0f, Color.white);
+                    UIIcons.Shp(root, UISprites.FlatCircle(UIC.Navy), 0.8f, 0.2f, 0.18f, 0.18f, 0f, Color.white);
+                    var cat = UIIcons.Make("cat", root, size * 0.5f);
+                    cat.anchorMin = new Vector2(0.25f, 0.45f);
+                    cat.anchorMax = new Vector2(0.75f, 0.95f);
+                    cat.offsetMin = Vector2.zero;
+                    cat.offsetMax = Vector2.zero;
+                }
             }
             else
             {

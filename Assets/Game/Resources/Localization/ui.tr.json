@@ -345,6 +345,10 @@
    "v": "+%{0} fırlatma"
   },
   {
+   "k": "up.rocket.fx",
+   "v": "Hızlı başlangıç"
+  },
+  {
    "k": "up.income.fx",
    "v": "+%{0} jeton"
   },

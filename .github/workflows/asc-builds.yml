@@ -1,0 +1,17 @@
+name: ASC builds
+on:
+  workflow_dispatch:
+  push:
+    paths: ["tools/asc/list_builds.py", ".github/workflows/asc-builds.yml"]
+jobs:
+  builds:
+    runs-on: ubuntu-latest
+    environment: APPSTOREWHISKER
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pyjwt cryptography requests
+      - env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_CONTENT: ${{ secrets.ASC_KEY_CONTENT }}
+        run: python tools/asc/list_builds.py

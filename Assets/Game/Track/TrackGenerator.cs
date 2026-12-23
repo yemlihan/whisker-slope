@@ -148,6 +148,8 @@ namespace WhiskerSlope.Track
             float h0 = lv.H0OfChunk(ci);
             float zs = ch.z0 + gapM;                 // start of the solid part
             float len = L - gapM;
+            if (gapM > 0.5f && lv.KindAt(ci) != SegKind.Room)
+                AddTilted(ch, "blk_pit", 0f, 90f, 1f, -13f, ch.z0, gapM, h0, h0);      // visual floor of the gap, so it reads as a ravine and not as empty sky
             if (len > 0.5f)
             {
                 bool room = lv.KindAt(ci) == SegKind.Room;
@@ -288,6 +290,7 @@ namespace WhiskerSlope.Track
         {
             switch (key)
             {
+                case "blk_pit": return Art.Block(key, Art.Rgb(78, 62, 50));
                 case "blk_road": return Art.Block(key, Art.Rgb(78, 84, 106));
                 case "blk_walk": return Art.Block(key, Art.Rgb(246, 249, 255));
                 case "blk_ground": return Art.Block(key, Art.Rgb(224, 234, 250));

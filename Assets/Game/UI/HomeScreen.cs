@@ -64,9 +64,9 @@ namespace WhiskerSlope.UI
             UIB.At(gic, 0.5f, 0.5f, 0, 0, 52, 52);
 
             // level title + chest bar
-            levelText = UIB.LText(Safe, "Level", "home.level", UIType.H1, new Color(0.93f, 0.95f, 1f, 1f), TextAnchor.MiddleCenter, true, 1);
-            UIB.At(levelText.GetComponent<RectTransform>(), 0.5f, 1f, 0, -150, 700, 120);
-            levelText.gameObject.SetActive(false);   // world/level title is shown on the map screen
+            levelText = UIB.LText(Safe, "Level", "home.level", UIType.H2, new Color(1f, 0.97f, 0.88f, 1f), TextAnchor.MiddleCenter, true, 1);
+            UIB.At(levelText.GetComponent<RectTransform>(), 0.5f, 1f, 0, -128, 700, 90);
+
             BuildChest();
 
             // left column
@@ -135,7 +135,7 @@ namespace WhiskerSlope.UI
         void BuildChest()
         {
             var bg = UIB.Img(Safe, "Chest", UISprites.Soft("schest", 40, new Color(1f, 0.78f, 0.22f, 1f), true), Color.white, false);
-            UIB.At(bg.rectTransform, 0.5f, 1f, 0, -160, 600, 110);
+            UIB.At(bg.rectTransform, 0.5f, 1f, 0, -235, 600, 110);
             var ic = UIIcons.Make("chest", bg.transform, 120);
             UIB.At(ic, 0f, 0.5f, 10, 6, 120, 120);
             chestBar = ProgressBar.Create(bg.transform, "Bar", 400, 60, UIC.Green);

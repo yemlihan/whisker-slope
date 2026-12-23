@@ -64,7 +64,7 @@ namespace WhiskerSlope.UI
         {
             var rt = Rect(name, parent);
             var t = rt.gameObject.AddComponent<Text>();
-            t.font = UISprites.Font;
+            t.font = size >= UIType.H2 ? UISprites.TitleFont : UISprites.Font;
             t.fontSize = size;
             t.fontStyle = FontStyle.Normal;   // UI/Font.ttf is already ExtraBold
             t.alignment = anchor;

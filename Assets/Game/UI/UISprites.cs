@@ -68,6 +68,17 @@ namespace WhiskerSlope.UI
             }
         }
 
+        static Font titleFont;
+        /// Chunky rounded display font (Paytone One, OFL) for titles and big numbers.
+        public static Font TitleFont
+        {
+            get
+            {
+                if (titleFont == null) { titleFont = Resources.Load<Font>("UI/TitleFont"); if (titleFont == null) titleFont = Font; }
+                return titleFont;
+            }
+        }
+
         static string Key(string art, string kind, Color a, Color b, Color c)
         {
             return (art ?? "") + "|" + kind + "|" + ColorUtility.ToHtmlStringRGBA(a) + ColorUtility.ToHtmlStringRGBA(b) + ColorUtility.ToHtmlStringRGBA(c);

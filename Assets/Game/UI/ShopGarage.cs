@@ -123,6 +123,8 @@ namespace WhiskerSlope.UI
     {
         enum TabId { Gems = 0, Coins = 1, Packs = 2, Costumes = 3 }
         TabId tab = TabId.Gems;
+        /// Set before Show<ShopScreen>() to open a given tab (0 gems, 1 coins).
+        public static int PendingTab = -1;
         RectTransform content;
         readonly GlossyButton[] tabBtns = new GlossyButton[4];
         IInventory invHooked;
@@ -164,7 +166,7 @@ namespace WhiskerSlope.UI
             base.OnDestroy();
         }
 
-        public override void OnShow() { Refresh(); }
+        public override void OnShow() { if (PendingTab >= 0 && PendingTab < 4) { tab = (TabId)PendingTab; PendingTab = -1; } Refresh(); }
         public override void OnBack() { ui.Show<HomeScreen>(); }
 
         public override void Refresh()

@@ -54,6 +54,8 @@ namespace WhiskerSlope.UI
             var gems = CounterPill.Create(Safe, "Gems", "gem", 210, 68, true);
             UIB.At(gems.GetComponent<RectTransform>(), 0f, 1f, 330, -34, 210, 68);
             UIB.MirrorIfRtl(gems.GetComponent<RectTransform>());
+            GlossyButton.Attach(coins.GetComponent<Image>(), () => { ShopScreen.PendingTab = 1; ui.Show<ShopScreen>(); });
+            GlossyButton.Attach(gems.GetComponent<Image>(), () => { ShopScreen.PendingTab = 0; ui.Show<ShopScreen>(); });
             var ring = UIB.Img(Safe, "Settings", UISprites.FlatCircle(Color.white), new Color(1f, 1f, 1f, 0.55f), true);
             UIB.At(ring.rectTransform, 1f, 1f, -28, -30, 80, 80);
             UIB.MirrorIfRtl(ring.rectTransform);

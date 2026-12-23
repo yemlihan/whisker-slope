@@ -69,6 +69,7 @@ namespace WhiskerSlope.Gameplay
 
         float x, y, z, vy, speed, targetX, xVel;
         float knockVx;
+        string lastHitKey = "";
         bool grounded = true, running, crashed, finished, shield, queuedSlide, subscribed, stalled, dying;
         float runT, dieT, dieDecel, fricMul = 1f, powerMul = 1f;
         float stallWait, slideTimer, slideBlend, squash, invuln, turboTimer, charge, rampCd, jumpBuf;
@@ -311,7 +312,7 @@ namespace WhiskerSlope.Gameplay
                     case ObstacleKind.Solid:
                     case ObstacleKind.Low:
                     case ObstacleKind.High:
-                        hitSolid = true;
+                        hitSolid = true; lastHitKey = o.key;
                         hitCx = (o.min.x + o.max.x) * 0.5f - (lv != null ? lv.CenterAt(z) : 0f);
                         break;
                 }
@@ -427,6 +428,11 @@ namespace WhiskerSlope.Gameplay
 
         void DoCrash(bool stall)
         {
+            string crashMsg = "[Crash] stall=" + stall + " dying=" + dying + " z=" + z.ToString("F1") + " x=" + x.ToString("F1") + " y=" + y.ToString("F2") + " ground=" + (lv != null ? lv.GroundAt(z) : 0f).ToString("F2") + " speed=" + speed.ToString("F1") + " grounded=" + grounded + " lastHit=" + lastHitKey + " onRampNear=" + NearRamp();
+            Debug.Log(crashMsg);
+#if UNITY_EDITOR
+            try { System.IO.File.AppendAllText(Application.dataPath + "/../Library/ws_crash.log", System.DateTime.Now.ToString("HH:mm:ss") + " L" + (lv != null ? lv.index : -1) + " " + crashMsg + "\n"); } catch { }
+#endif
             crashed = true;
             crashT = 0f;
             crashSpin = stall ? 0f : 900f;

@@ -240,9 +240,26 @@ namespace WhiskerSlope.Track
         void AddPlacement(Chunk ch, Placement p, bool forceDecor)
         {
             ArtInfo info = Art.Info(p.kind);
-            Obstacle o = Rent(p.kind);
             float sx = p.sx > 0f ? p.sx : 1f;
             float sz = p.sz > 0f ? p.sz : 1f;
+            // summer mountain: walls become rows of boulders; the wall itself stays as an invisible collider
+            string[] mrocks = (p.kind == "wall" && LevelCatalog.World(lv.index) == 1) ? WorldArt.RocksOf(1) : null;
+            if (mrocks != null)
+            {
+                int nx = Mathf.Max(1, Mathf.RoundToInt(sx / 4.2f)), nz = Mathf.Max(1, Mathf.RoundToInt(sz / 4.2f));
+                System.Random rr = new System.Random((int)(ch.z0 * 7f + p.z * 13f + p.x * 31f));
+                for (int ix = 0; ix < nx; ix++)
+                    for (int iz = 0; iz < nz; iz++)
+                    {
+                        Placement q;
+                        q.kind = (rr.Next(3) == 0 && mrocks.Length > 4) ? mrocks[4] : mrocks[rr.Next(Mathf.Min(2, mrocks.Length))];
+                        q.x = p.x - sx * 0.5f + (ix + 0.5f) * sx / nx;
+                        q.z = p.z - sz * 0.5f + (iz + 0.5f) * sz / nz;
+                        q.y = -0.5f; q.yaw = (float)rr.NextDouble() * 360f; q.sx = 1f; q.sz = 1f; q.decor = true;
+                        AddPlacement(ch, q, true);
+                    }
+            }
+            Obstacle o = Rent(mrocks != null ? "wall_inv" : p.kind);
             float gy = lv.SurfaceAt(ch.z0 + p.z);
             float wx = lv.CenterAt(ch.z0 + p.z) + p.x;
             Vector3 pos = new Vector3(wx, gy + p.y, ch.z0 + p.z);
@@ -290,6 +307,7 @@ namespace WhiskerSlope.Track
         {
             switch (key)
             {
+                case "wall_inv": return new GameObject("wall_inv");
                 case "blk_pit": return Art.Block(key, Art.Rgb(78, 62, 50));
                 case "blk_road": return Art.Block(key, Art.Rgb(78, 84, 106));
                 case "blk_walk": return Art.Block(key, Art.Rgb(246, 249, 255));

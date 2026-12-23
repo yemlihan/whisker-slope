@@ -11,7 +11,11 @@ out=[]
 app=api("GET","/v1/apps",params={"filter[bundleId]":"com.yemlihan.whiskerslope"}).json()["data"][0]["id"]
 iaps={x["attributes"]["productId"]:x["id"] for x in api("GET","/v1/apps/%s/inAppPurchasesV2"%app,params={"limit":200}).json().get("data",[])}
 d=os.path.join(os.path.dirname(__file__),"review")
+NOTE={"ws_remove_ads":"Open the app, tap SHOP in the bottom bar, then the OFFERS tab. The Remove Ads card is there.","ws_starter_pack":"Open the app, tap SHOP in the bottom bar, then the OFFERS tab. The Starter Pack card is there.","ws_coins_small":"Open the app, tap SHOP in the bottom bar, then the COINS tab.","ws_coins_large":"Open the app, tap SHOP in the bottom bar, then the COINS tab."}
 for pid,iid in sorted(iaps.items()):
+    n=NOTE.get(pid,"Open the app, tap SHOP in the bottom bar, then the GEMS tab. The product is a card with a price button. The screenshot is an illustration of the shop screen.")
+    rn=api("PATCH","/v2/inAppPurchases/"+iid,{"data":{"type":"inAppPurchases","id":iid,"attributes":{"reviewNote":n}}})
+    out.append("%s note %s"%(pid,rn.status_code))
     f=os.path.join(d,pid+".png")
     if not os.path.exists(f): out.append(pid+" nofile"); continue
     ex=api("GET","/v2/inAppPurchases/%s/appStoreReviewScreenshot"%iid)

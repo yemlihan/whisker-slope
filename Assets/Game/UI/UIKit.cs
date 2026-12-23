@@ -104,11 +104,11 @@ namespace WhiskerSlope.UI
 
         public static Image Banner(Transform parent, string name, string key, float w, float h, Color baseColor, int fontSize)
         {
-            var im = Img(parent, name, UISprites.Rounded(null, UIC.Lighten(baseColor, 0.3f), UIC.Shade(baseColor, 0.9f), UIC.Navy), Color.white, false);
+            var im = Img(parent, name, UISprites.Soft("sban_" + ColorUtility.ToHtmlStringRGB(baseColor), 36, baseColor, false), Color.white, false);
             im.rectTransform.sizeDelta = new Vector2(w, h);
             var sd = im.gameObject.AddComponent<Shadow>();
-            sd.effectColor = new Color(0, 0, 0, 0.3f);
-            sd.effectDistance = new Vector2(0, -8);
+            sd.effectColor = new Color(0, 0, 0, 0.2f);
+            sd.effectDistance = new Vector2(0, -5);
             if (key != null)
             {
                 var lt = LText(im.transform, "Label", key, fontSize, Color.white, TextAnchor.MiddleCenter, true);
@@ -437,18 +437,20 @@ namespace WhiskerSlope.UI
 
         public bool IsOn { get { return on; } }
 
+        static readonly Color ToggleOff = new Color(0.72f, 0.78f, 0.86f, 1f);
+
         public static ToggleW Create(Transform parent, string name, float w, float h, bool initial)
         {
-            var bg = UIB.Img(parent, name, UISprites.WhitePill(), UIC.Gray, true);
+            var bg = UIB.Img(parent, name, UISprites.Soft("swpill", 64, Color.white, true), ToggleOff, true);
             bg.rectTransform.sizeDelta = new Vector2(w, h);
             var t = bg.gameObject.AddComponent<ToggleW>();
             t.bg = bg; t.w = w; t.h = h;
-            var k = UIB.Img(bg.transform, "Knob", UISprites.WhiteCircle(), Color.white, false);
+            var k = UIB.Img(bg.transform, "Knob", UISprites.Soft("swknob", 64, Color.white, false), Color.white, false);
             t.knob = k.rectTransform;
             t.knob.anchorMin = new Vector2(0, 0.5f);
             t.knob.anchorMax = new Vector2(0, 0.5f);
             t.knob.pivot = new Vector2(0.5f, 0.5f);
-            t.knob.sizeDelta = new Vector2(h - 10, h - 10);
+            t.knob.sizeDelta = new Vector2(h - 14, h - 14);
             t.on = initial;
             t.anim = initial ? 1f : 0f;
             t.Apply();
@@ -460,7 +462,7 @@ namespace WhiskerSlope.UI
         void Apply()
         {
             knob.anchoredPosition = new Vector2(Mathf.Lerp(h * 0.5f, w - h * 0.5f, anim), 0);
-            bg.color = Color.Lerp(UIC.Gray, UIC.Green, anim);
+            bg.color = Color.Lerp(ToggleOff, UIC.Green, anim);
         }
 
         void Update()
@@ -491,23 +493,23 @@ namespace WhiskerSlope.UI
 
         public static SliderW Create(Transform parent, string name, float w, float h, float initial)
         {
-            var bg = UIB.Img(parent, name, UISprites.WhitePill(), UIC.Dark, true);
+            var bg = UIB.Img(parent, name, UISprites.Soft("swpill", 64, Color.white, true), new Color(0.72f, 0.78f, 0.86f, 1f), true);
             bg.rectTransform.sizeDelta = new Vector2(w, h);
             var s = bg.gameObject.AddComponent<SliderW>();
             s.track = bg.rectTransform;
-            var f = UIB.Img(bg.transform, "Fill", UISprites.WhitePill(), UIC.Green, false);
+            var f = UIB.Img(bg.transform, "Fill", UISprites.Soft("swpill", 64, Color.white, true), UIC.Green, false);
             s.fill = f.rectTransform;
             s.fill.anchorMin = new Vector2(0, 0);
             s.fill.anchorMax = new Vector2(0, 1);
             s.fill.pivot = new Vector2(0, 0.5f);
-            s.fill.offsetMin = new Vector2(4, 4);
-            s.fill.offsetMax = new Vector2(0, -4);
-            var hd = UIB.Img(bg.transform, "Handle", UISprites.WhiteCircle(), Color.white, false);
+            s.fill.offsetMin = new Vector2(2, 2);
+            s.fill.offsetMax = new Vector2(0, -2);
+            var hd = UIB.Img(bg.transform, "Handle", UISprites.Soft("swknob", 64, Color.white, false), Color.white, false);
             s.handle = hd.rectTransform;
             s.handle.anchorMin = new Vector2(0, 0.5f);
             s.handle.anchorMax = new Vector2(0, 0.5f);
             s.handle.pivot = new Vector2(0.5f, 0.5f);
-            s.handle.sizeDelta = new Vector2(h * 1.5f, h * 1.5f);
+            s.handle.sizeDelta = new Vector2(h * 2.3f, h * 2.3f);
             s.v = Mathf.Clamp01(initial);
             s.Apply();
             return s;
@@ -519,7 +521,7 @@ namespace WhiskerSlope.UI
             if (w <= 1f) w = track.sizeDelta.x;
             float x = v * w;
             handle.anchoredPosition = new Vector2(x, 0);
-            fill.offsetMax = new Vector2(Mathf.Max(x, 8f), -4f);
+            fill.offsetMax = new Vector2(Mathf.Max(x, 8f), -2f);
         }
 
         void Pick(PointerEventData e)

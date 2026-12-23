@@ -152,7 +152,8 @@ namespace WhiskerSlope.UI
     {
         static readonly string[] FallbackLangs = { "en", "tr", "es", "pt-BR", "de", "fr", "it", "ru", "ja", "ko", "zh-CN", "zh-TW", "id", "pl", "nl", "vi", "th", "ar" };
         readonly List<string> codes = new List<string>();
-        readonly List<GlossyButton> langButtons = new List<GlossyButton>();
+        class LangRow { public Image bg, radio, dot; }
+        readonly List<LangRow> langButtons = new List<LangRow>();
 
         protected override Vector2 CardSize { get { return new Vector2(960, 1500); } }
 
@@ -190,8 +191,8 @@ namespace WhiskerSlope.UI
             var sp = RowPanel(card, "SensRow", y, 160, "gear", UIC.Blue);
             var sl = UIB.LText(sp, "SensLabel", "settings.sensitivity", UIType.Body, UIC.Navy, TextAnchor.MiddleLeft, false);
             UIB.At(sl.GetComponent<RectTransform>(), 0f, 1f, 120, -14, 680, 60);
-            var slider = SliderW.Create(sp, "Sens", 700, 36, save != null ? save.controlSensitivity : 0.5f);
-            UIB.At(slider.GetComponent<RectTransform>(), 0.5f, 0f, 0, 32, 700, 36);
+            var slider = SliderW.Create(sp, "Sens", 690, 22, save != null ? save.controlSensitivity : 0.5f);
+            UIB.At(slider.GetComponent<RectTransform>(), 0.5f, 0f, 0, 38, 690, 22);
             slider.Value = save != null ? save.controlSensitivity : 0.5f;
             slider.OnChanged = v => { if (save != null) { save.controlSensitivity = v; Services.Save.Save(); } };
             if (UIB.Rtl) UIB.MirrorIfRtl(sl.GetComponent<RectTransform>());
@@ -221,16 +222,24 @@ namespace WhiskerSlope.UI
             for (int i = 0; i < codes.Count; i++)
             {
                 string code = codes[i];
-                var b = GlossyButton.Create(sr.content, "L_" + code, BtnColor.Gray, null, 780, rowH, 38, null, () => PickLang(code), false);
-                var brt = b.GetComponent<RectTransform>();
+                var row = UIB.Img(sr.content, "L_" + code, UISprites.Soft("slrow", 28, Color.white, true), Color.white, true);
+                var brt = row.rectTransform;
                 brt.anchorMin = new Vector2(0.5f, 1f);
                 brt.anchorMax = new Vector2(0.5f, 1f);
                 brt.pivot = new Vector2(0.5f, 1f);
                 brt.anchoredPosition = new Vector2(0, -8f - i * (rowH + 8f));
                 brt.sizeDelta = new Vector2(760, rowH);
-                var lt = UIB.LText(b.transform, "Label", "lang." + code, 32, Color.white, TextAnchor.MiddleCenter, true);
-                UIB.Stretch(lt.GetComponent<RectTransform>());
-                langButtons.Add(b);
+                GlossyButton.Attach(row, () => PickLang(code));
+                var lt = UIB.LText(row.transform, "Label", "lang." + code, 32, UIC.Navy, TextAnchor.MiddleLeft, false);
+                var lrt = lt.GetComponent<RectTransform>();
+                UIB.Stretch(lrt);
+                lrt.offsetMin = new Vector2(34, 4); lrt.offsetMax = new Vector2(-110, -4);
+                var radio = UIB.Img(row.transform, "Radio", UISprites.Soft("swknob", 64, Color.white, false), Color.white, false);
+                UIB.At(radio.rectTransform, 1f, 0.5f, -28, 0, 44, 44);
+                var dot = UIB.Img(radio.transform, "Dot", UISprites.Soft("swknob", 64, Color.white, false), UIC.Green, false);
+                UIB.At(dot.rectTransform, 0.5f, 0.5f, 0, 0, 24, 24);
+                UIB.MirrorIfRtl(lrt);
+                langButtons.Add(new LangRow { bg = row, radio = radio, dot = dot });
             }
             RefreshLangs();
 
@@ -275,7 +284,11 @@ namespace WhiskerSlope.UI
             for (int i = 0; i < langButtons.Count; i++)
             {
                 bool sel = codes[i] == cur;
-                langButtons[i].SetSprite(UISprites.Button(sel ? BtnColor.Green : BtnColor.Gray));
+                var r = langButtons[i];
+                r.bg.color = sel ? new Color(0.86f, 0.97f, 0.87f, 1f) : Color.white;
+                r.radio.color = sel ? UIC.Green : new Color(0.84f, 0.88f, 0.93f, 1f);
+                r.dot.gameObject.SetActive(sel);
+                r.dot.color = Color.white;
             }
         }
 

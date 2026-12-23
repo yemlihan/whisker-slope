@@ -68,6 +68,7 @@ namespace WhiskerSlope.Gameplay
         readonly List<Obstacle> nearHits = new List<Obstacle>(16);
 
         float x, y, z, vy, speed, targetX, xVel;
+        float knockVx;
         bool grounded = true, running, crashed, finished, shield, queuedSlide, subscribed, stalled, dying;
         float runT, dieT, dieDecel, fricMul = 1f, powerMul = 1f;
         float stallWait, slideTimer, slideBlend, squash, invuln, turboTimer, charge, rampCd, jumpBuf;
@@ -134,7 +135,7 @@ namespace WhiskerSlope.Gameplay
             int cpp = Services.Config != null ? Services.Config.CoinsPerPickup : 5;
             coinValue = Mathf.Max(1, Mathf.RoundToInt((cpp > 0 ? cpp : 1) * WhiskerSlope.Economy.HomeUpgrades.IncomeMul));
             speed = level.baseSpeed * StartBoost + WhiskerSlope.Economy.HomeUpgrades.RocketSpeed;
-            stalled = false; dying = false; runT = 0f;
+            stalled = false; dying = false; knockVx = 0f; runT = 0f;
             ReadTray();
             havePointer = false;
             GameEvents.RaiseTurboCharge(0f);
@@ -150,7 +151,7 @@ namespace WhiskerSlope.Gameplay
             z = lv != null ? lv.SafeZ(newZ, 0f) : Mathf.Max(0f, newZ);
             y = lv != null ? lv.SurfaceAt(z) : 0f; vy = 0f; grounded = true; slideTimer = 0f; queuedSlide = false;
             speed = (lv != null ? lv.baseSpeed : 14f) * StartBoost;
-            stalled = false; dying = false; runT = 0f;
+            stalled = false; dying = false; knockVx = 0f; runT = 0f;
             invuln = 2f;
             crashSpin = 0f;
             if (vis != null) { vis.SetDizzy(false, 0f); vis.Root.localRotation = Quaternion.identity; }
@@ -224,6 +225,7 @@ namespace WhiskerSlope.Gameplay
             float half = lv.roadWidth * 0.5f - 0.5f;
             targetX = Mathf.Clamp(targetX, -half, half);
             targetX = Mathf.Clamp(targetX, x - MaxLead, x + MaxLead);   // target never runs far ahead of the cat
+            if (Mathf.Abs(knockVx) > 0.05f) { targetX = x + knockVx * 0.14f; knockVx *= Mathf.Exp(-2.2f * dt); } else knockVx = 0f;
             float prevX = x;
             x = Mathf.SmoothDamp(x, targetX, ref xVel, 0.11f, MaxLateralSpeed, dt);
             x = Mathf.Clamp(x, -half, half);
@@ -268,6 +270,7 @@ namespace WhiskerSlope.Gameplay
             bool onRamp = false;
             track.Query(x + (lv != null ? lv.CenterAt(z) : 0f), y + 0.12f, z, HalfW, HalfD, h - 0.12f, hits);
             bool hitSolid = false;
+            float hitCx = 0f;
             for (int i = 0; i < hits.Count; i++)
             {
                 Obstacle o = hits[i];
@@ -309,6 +312,7 @@ namespace WhiskerSlope.Gameplay
                     case ObstacleKind.Low:
                     case ObstacleKind.High:
                         hitSolid = true;
+                        hitCx = (o.min.x + o.max.x) * 0.5f - (lv != null ? lv.CenterAt(z) : 0f);
                         break;
                 }
             }
@@ -329,6 +333,10 @@ namespace WhiskerSlope.Gameplay
                     dying = true; dieT = 0f;
                     dieDecel = Mathf.Max(speed, 6f) / 2.6f;
                     squash = 1f;
+                    // knocked sideways away from what it hit, with a little hop
+                    float dxk = x - hitCx;
+                    knockVx = (Mathf.Abs(dxk) < 0.25f ? (x >= 0f ? 1f : -1f) : Mathf.Sign(dxk)) * Mathf.Clamp(speed * 0.45f, 6f, 11f);
+                    if (grounded) Launch(3.5f);
                     if (vis != null) vis.SetAnim("Hit");
                     GameEvents.RaiseTurboActive(false); turboTimer = 0f;
                 }

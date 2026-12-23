@@ -25,8 +25,8 @@ for i in infos:
     g=api("GET","/v1/appInfos/%s/ageRatingDeclaration"%iid)
     if g.status_code!=200: out.append("age get %s %s"%(g.status_code,err(g))); continue
     d=g.json()["data"]; cur=d["attributes"]
-    ENUM=["alcoholTobaccoOrDrugUseOrReferences","contests","gamblingSimulated","datingAndRelationships","gunsOrOtherWeapons","horrorOrFearThemes","matureOrSuggestiveThemes","medicalOrTreatmentInformation","profanityOrCrudeHumor","sexualContentGraphicAndNudity","sexualContentOrNudity","violenceCartoonOrFantasy","violenceRealistic","violenceRealisticProlongedGraphicOrSadistic"]
-    BOOL=["gambling","healthOrWellnessTopics","lootBox","messagingAndChat","parentalControls","ageAssurance","unrestrictedWebAccess","userGeneratedContent","sharedLocation","socialMedia","socialMediaAgeRestricted"]
+    ENUM=["alcoholTobaccoOrDrugUseOrReferences","contests","gamblingSimulated","gunsOrOtherWeapons","horrorOrFearThemes","matureOrSuggestiveThemes","medicalOrTreatmentInformation","profanityOrCrudeHumor","sexualContentGraphicAndNudity","sexualContentOrNudity","violenceCartoonOrFantasy","violenceRealistic","violenceRealisticProlongedGraphicOrSadistic"]
+    BOOL=["gambling","healthOrWellnessTopics","lootBox","messagingAndChat","parentalControls","ageAssurance","unrestrictedWebAccess","userGeneratedContent","sharedLocation","socialMedia","socialMediaAgeRestricted","datingAndRelationships"]
     attrs={k:"NONE" for k in ENUM if k in cur}
     attrs.update({k:False for k in BOOL if k in cur})
     if "advertising" in cur: attrs["advertising"]=True

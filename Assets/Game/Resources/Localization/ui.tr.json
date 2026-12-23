@@ -423,6 +423,22 @@
   {
    "k": "tut.skip",
    "v": "Atla"
+  },
+  {
+   "k": "map.w0",
+   "v": "ŞEHİR"
+  },
+  {
+   "k": "map.w1",
+   "v": "YAZ DAĞI"
+  },
+  {
+   "k": "map.w2",
+   "v": "KARLI DAĞ"
+  },
+  {
+   "k": "map.w3",
+   "v": "BANYO VE DENİZ"
   }
  ]
 }

@@ -423,6 +423,22 @@
   {
    "k": "tut.skip",
    "v": "Skip"
+  },
+  {
+   "k": "map.w0",
+   "v": "CITY"
+  },
+  {
+   "k": "map.w1",
+   "v": "SUMMER MOUNTAIN"
+  },
+  {
+   "k": "map.w2",
+   "v": "SNOW MOUNTAIN"
+  },
+  {
+   "k": "map.w3",
+   "v": "BATH & SEA"
   }
  ]
 }

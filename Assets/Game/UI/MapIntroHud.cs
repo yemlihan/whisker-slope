@@ -12,13 +12,19 @@ namespace WhiskerSlope.UI
     {
         ScrollRect scroll;
         RectTransform content;
+        Text worldTxt, nameTxt;
+        Image bg;
         const float NodeSize = 150f, Step = 230f, Pad = 160f;
         float contentH;
         readonly List<GameObject> built = new List<GameObject>();
 
+        // sky colours per world: city sunset, summer mountain, snow mountain, bathroom / sea
+        static readonly Color[] SkyTop = { new Color(0.78f, 0.66f, 0.88f), new Color(0.55f, 0.82f, 0.98f), new Color(0.70f, 0.84f, 0.98f), new Color(0.50f, 0.85f, 0.88f) };
+        static readonly Color[] SkyBot = { new Color(1f, 0.86f, 0.74f), new Color(0.80f, 0.95f, 0.70f), new Color(0.95f, 0.98f, 1f), new Color(0.96f, 0.93f, 0.80f) };
+
         protected override void Build()
         {
-            UIB.GradientBg(Rt, new Color(0.62f, 0.85f, 1f, 1f), new Color(0.92f, 0.97f, 1f, 1f), 0.94f);
+            bg = UIB.GradientBg(Rt, SkyTop[0], SkyBot[0], 1f);
 
             scroll = UIB.Scroll(Safe, "Scroll", true);
             var srt = scroll.GetComponent<RectTransform>();
@@ -27,12 +33,13 @@ namespace WhiskerSlope.UI
             srt.offsetMax = new Vector2(0, -230);
             content = scroll.content;
 
-            var head = UIB.Img(Safe, "Header", UISprites.Rounded(null, new Color(0.12f, 0.22f, 0.4f, 0.95f), new Color(0.08f, 0.15f, 0.3f, 0.95f), UIC.Navy), Color.white, false);
+            // wooden-orange ribbon like the reference art
+            var head = UIB.Img(Safe, "Header", UISprites.Pill(null, new Color(1f, 0.72f, 0.25f, 1f), new Color(0.93f, 0.50f, 0.12f, 1f), new Color(0.55f, 0.28f, 0.08f, 1f)), Color.white, false);
             UIB.At(head.rectTransform, 0.5f, 1f, 0, -30, 620, 150);
-            var w = UIB.LText(head.transform, "World", "map.world", UIType.Label, UIC.Gold, TextAnchor.MiddleCenter, false);
-            UIB.At(w.GetComponent<RectTransform>(), 0.5f, 1f, 0, -16, 560, 44);
-            var c = UIB.LText(head.transform, "City", "map.city", UIType.H2, Color.white, TextAnchor.MiddleCenter, true);
-            UIB.At(c.GetComponent<RectTransform>(), 0.5f, 0f, 0, 14, 560, 80);
+            worldTxt = UIB.Txt(head.transform, "World", "", UIType.Label, Color.white, TextAnchor.MiddleCenter, true);
+            UIB.At(worldTxt.rectTransform, 0.5f, 1f, 0, -14, 560, 44);
+            nameTxt = UIB.Txt(head.transform, "City", "", UIType.H2, Color.white, TextAnchor.MiddleCenter, true);
+            UIB.At(nameTxt.rectTransform, 0.5f, 0f, 0, 12, 560, 80);
 
             var back = GlossyButton.Create(Safe, "Back", BtnColor.Blue, null, 120, 120, 40, "back", () => ui.Show<HomeScreen>(), false);
             UIB.At(back.GetComponent<RectTransform>(), 0f, 1f, 20, -30, 120, 120);
@@ -49,6 +56,30 @@ namespace WhiskerSlope.UI
 
         float NodeY(int i) { return Pad + i * Step; }                       // from bottom of content
         float NodeX(int i) { return Mathf.Sin(i * 0.95f) * 300f; }
+        Vector2 P(int i) { return new Vector2(NodeX(i), -(contentH - NodeY(i))); }
+
+        void SetWorld(int w)
+        {
+            w = Mathf.Clamp(w, 0, 3);
+            bg.sprite = UISprites.Gradient(SkyTop[w], SkyBot[w]);
+            worldTxt.text = Services.T("map.world").Replace("1", (w + 1).ToString());
+            nameTxt.text = Services.T("map.w" + w);
+        }
+
+        /// A thick road segment between two points (content space, anchored top-centre).
+        void Road(Vector2 a, Vector2 b, float width, Sprite spr, Color col)
+        {
+            var im = UIB.Img(content, "road", spr, col, false);
+            var rt = im.rectTransform;
+            rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 1f);
+            rt.pivot = new Vector2(0.5f, 0.5f);
+            Vector2 d = b - a;
+            rt.sizeDelta = new Vector2(d.magnitude + width * 0.9f, width);
+            rt.anchoredPosition = (a + b) * 0.5f;
+            rt.localRotation = Quaternion.Euler(0, 0, Mathf.Atan2(d.y, d.x) * Mathf.Rad2Deg);
+            im.raycastTarget = false;
+            built.Add(im.gameObject);
+        }
 
         public override void Refresh()
         {
@@ -59,20 +90,60 @@ namespace WhiskerSlope.UI
             int highest = UIData.Highest;
             contentH = Pad * 2f + (count - 1) * Step;
             content.sizeDelta = new Vector2(0, contentH);
+            SetWorld(highest / 10);
 
-            // dotted path
+            // snowy road: gold edge, white body, blue ice lane, dashed centre line
+            Sprite edge = UISprites.Soft("map_edge", 40, new Color(0.96f, 0.76f, 0.30f), false);
+            Sprite body = UISprites.Soft("map_body", 40, new Color(0.97f, 0.98f, 1f), false);
+            Sprite lane = UISprites.Soft("map_lane", 40, new Color(0.78f, 0.90f, 0.98f), false);
+            const int sub = 6;
+            for (int pass = 0; pass < 3; pass++)
+                for (int i = 0; i < count - 1; i++)
+                    for (int k = 0; k < sub; k++)
+                    {
+                        Vector2 a = Vector2.Lerp(P(i), P(i + 1), (float)k / sub);
+                        Vector2 b = Vector2.Lerp(P(i), P(i + 1), (k + 1f) / sub);
+                        // smooth the zigzag with a sine bend so the road curves
+                        float ta = (float)k / sub, tb = (k + 1f) / sub;
+                        a.x = Mathf.Lerp(NodeX(i), NodeX(i + 1), Mathf.SmoothStep(0, 1, ta));
+                        b.x = Mathf.Lerp(NodeX(i), NodeX(i + 1), Mathf.SmoothStep(0, 1, tb));
+                        if (pass == 0) Road(a, b, 190f, edge, Color.white);
+                        else if (pass == 1) Road(a, b, 168f, body, Color.white);
+                        else if (i < highest) Road(a, b, 70f, lane, Color.white);
+                    }
+            // dashed centre line
             for (int i = 0; i < count - 1; i++)
-            {
                 for (int k = 1; k <= 3; k++)
                 {
                     float f = k / 4f;
-                    float x = Mathf.Lerp(NodeX(i), NodeX(i + 1), f);
+                    float x = Mathf.Lerp(NodeX(i), NodeX(i + 1), Mathf.SmoothStep(0, 1, f));
                     float y = Mathf.Lerp(NodeY(i), NodeY(i + 1), f);
-                    var d = UIB.Img(content, "dot", UISprites.FlatCircle(i < highest ? UIC.Gold : UIC.Gray), Color.white, false);
-                    UIB.At(d.rectTransform, 0.5f, 1f, x, -(contentH - y), 30, 30);
+                    var d = UIB.Img(content, "dot", UISprites.FlatCircle(i < highest ? UIC.Gold : new Color(0.66f, 0.76f, 0.88f)), Color.white, false);
+                    UIB.At(d.rectTransform, 0.5f, 1f, x, -(contentH - y), 26, 26);
                     d.rectTransform.pivot = new Vector2(0.5f, 0.5f);
+                    d.raycastTarget = false;
                     built.Add(d.gameObject);
                 }
+            // snowy trees along the road
+            for (int i = 0; i < count; i++)
+            {
+                float side = (i % 2 == 0) ? -1f : 1f;
+                float x = NodeX(i) + side * (330f + 40f * Mathf.Sin(i * 2.1f));
+                var tr = UIIcons.Make("snow", content, 90f);
+                UIB.At(tr, 0.5f, 1f, x, -(contentH - NodeY(i) - 60f), 110, 110);
+                var gr = tr.GetComponentInChildren<Graphic>(); if (gr != null) gr.raycastTarget = false;
+                built.Add(tr.gameObject);
+            }
+            // world banners at each new world
+            for (int w = 1; w * 10 < count; w++)
+            {
+                float y = (NodeY(w * 10 - 1) + NodeY(w * 10)) * 0.5f;
+                var ban = UIB.Img(content, "WorldBanner", UISprites.Pill(null, new Color(1f, 0.72f, 0.25f, 1f), new Color(0.93f, 0.50f, 0.12f, 1f), new Color(0.55f, 0.28f, 0.08f, 1f)), Color.white, false);
+                UIB.At(ban.rectTransform, 0.5f, 1f, 0, -(contentH - y), 560, 96);
+                ban.rectTransform.pivot = new Vector2(0.5f, 0.5f);
+                var tt = UIB.Txt(ban.transform, "T", Services.T("map.w" + w), UIType.Label + 6, Color.white, TextAnchor.MiddleCenter, true);
+                UIB.Stretch(tt.rectTransform);
+                built.Add(ban.gameObject);
             }
             for (int i = 0; i < count; i++) MakeNode(i, highest);
         }

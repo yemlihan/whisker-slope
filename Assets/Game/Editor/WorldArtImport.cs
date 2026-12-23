@@ -106,6 +106,8 @@ namespace WhiskerSlope.EditorTools
 
         static void Save(ArtRegistry reg, string key, GameObject root, GameObject inst, float h, float maxW, float maxD)
         {
+            if (PrefabUtility.IsPartOfPrefabInstance(inst)) PrefabUtility.UnpackPrefabInstance(inst, PrefabUnpackMode.Completely, InteractionMode.AutomatedAction);
+            foreach (Transform t in inst.GetComponentsInChildren<Transform>(true)) GameObjectUtility.RemoveMonoBehavioursWithMissingScript(t.gameObject);
             foreach (Collider c in inst.GetComponentsInChildren<Collider>()) Object.DestroyImmediate(c);
             foreach (Light l in inst.GetComponentsInChildren<Light>()) Object.DestroyImmediate(l);
             foreach (Renderer r in inst.GetComponentsInChildren<Renderer>()) Fix(r);

@@ -24,14 +24,14 @@ Shader "Whisker Slope/Terrain"
             CBUFFER_END
 
             struct Attributes { float4 pos : POSITION; float3 nrm : NORMAL; half4 col : COLOR; };
-            struct Varyings { float4 cs : SV_POSITION; half4 col : COLOR; float3 nrm : TEXCOORD0; half fog : TEXCOORD1; float2 wxz : TEXCOORD2; };
+            struct Varyings { float4 cs : SV_POSITION; half4 col : COLOR; float3 nrm : TEXCOORD0; half fog : TEXCOORD1; float3 wp : TEXCOORD2; };
 
             Varyings vert(Attributes i)
             {
                 Varyings o;
                 float3 wp = TransformObjectToWorld(i.pos.xyz);
                 o.cs = TransformWorldToHClip(wp);
-                o.col = i.col; o.wxz = wp.xz;
+                o.col = i.col; o.wp = wp;
                 o.nrm = TransformObjectToWorldNormal(i.nrm);
                 o.fog = ComputeFogFactor(o.cs.z);
                 return o;
@@ -39,7 +39,9 @@ Shader "Whisker Slope/Terrain"
 
             half4 frag(Varyings i) : SV_Target
             {
-                float2 uv = i.wxz * 0.16;
+                half3 an = abs(normalize(i.nrm));
+                float2 uvp = (an.y >= an.x && an.y >= an.z) ? i.wp.xz : (an.x > an.z ? i.wp.zy : i.wp.xy);      // vertical faces use their own projection (no stretched streaks)
+                float2 uv = uvp * 0.16;
                 half3 g = SAMPLE_TEXTURE2D(_Grass, sampler_Grass, uv).rgb * SAMPLE_TEXTURE2D(_Grass, sampler_Grass, uv * 0.21 + 0.37).rgb * 2.0h;
                 half3 m = SAMPLE_TEXTURE2D(_Mud, sampler_Mud, uv * 0.8).rgb * SAMPLE_TEXTURE2D(_Mud, sampler_Mud, uv * 0.17 + 0.11).rgb * 2.0h;
                 half3 vc = i.col.rgb;

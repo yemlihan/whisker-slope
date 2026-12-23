@@ -156,9 +156,9 @@ namespace WhiskerSlope.Track
                 if (!room)
                 {
                     bool green = WhiskerSlope.Gameplay.LevelCatalog.World(lv.index) == 1;      // summer mountain: grass instead of snow
-                    AddTilted(ch, green ? "blk_walk1" : "blk_walk", -(rh + 2f), 4f, 0.3f, 0f, zs, len, h0, hE);
-                    AddTilted(ch, green ? "blk_walk1" : "blk_walk", rh + 2f, 4f, 0.3f, 0f, zs, len, h0, hE);
-                    AddTilted(ch, green ? "blk_ground1" : "blk_ground", 0f, 90f, 0.6f, -0.5f, zs, len, h0, hE);
+                    AddTilted(ch, green ? "blk_walk1" : "blk_walk", -(rh + 2f), 4f, green ? 0.2f : 0.3f, green ? -0.1f : 0f, zs, len, h0, hE);
+                    AddTilted(ch, green ? "blk_walk1" : "blk_walk", rh + 2f, 4f, green ? 0.2f : 0.3f, green ? -0.1f : 0f, zs, len, h0, hE);
+                    AddTilted(ch, green ? "blk_ground1" : "blk_ground", 0f, 90f, 0.6f, green ? -0.32f : -0.5f, zs, len, h0, hE);
                 }
                 else
                 {

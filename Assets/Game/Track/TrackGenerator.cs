@@ -17,6 +17,8 @@ namespace WhiskerSlope.Track
             public float z0;
             public readonly List<Obstacle> items = new List<Obstacle>(48);
             public readonly List<Obstacle> colliders = new List<Obstacle>(24);
+            public GameObject[] hills;      // two terrain meshes (left / right), only used in the mountain worlds
+            public Mesh[] hillMeshes;
         }
 
         LevelData lv;
@@ -164,7 +166,36 @@ namespace WhiskerSlope.Track
             tmp.Clear();
             ChunkLayout.BuildObstacles(lv, idx, tmp);
             for (int i = 0; i < tmp.Count; i++) AddPlacement(ch, tmp[i], false);
+            BuildHills(ch);
             active.Add(ch);
+        }
+
+        void BuildHills(Chunk ch)
+        {
+            int aw = LevelCatalog.World(lv.index);
+            bool want = (aw == 1 || aw == 2) && lv.KindAt(Mathf.Clamp(ch.index, 0, lv.chunks.Length - 1)) != SegKind.Room;
+            if (ch.hills != null) { ch.hills[0].SetActive(want); ch.hills[1].SetActive(want); }
+            if (!want) return;
+            if (ch.hills == null)
+            {
+                ch.hills = new GameObject[2];
+                ch.hillMeshes = new Mesh[2];
+                for (int i = 0; i < 2; i++)
+                {
+                    GameObject g = new GameObject("WS_Hills");
+                    g.transform.SetParent(transform, false);
+                    ch.hillMeshes[i] = new Mesh();
+                    ch.hillMeshes[i].MarkDynamic();
+                    g.AddComponent<MeshFilter>().sharedMesh = ch.hillMeshes[i];
+                    MeshRenderer mr = g.AddComponent<MeshRenderer>();
+                    mr.sharedMaterial = Terrain.Mat();
+                    mr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+                    mr.receiveShadows = false;
+                    ch.hills[i] = g;
+                }
+            }
+            Terrain.Build(lv, aw, ch.z0, L, ch.hillMeshes);
+            ch.hills[0].SetActive(true); ch.hills[1].SetActive(true);
         }
 
         /// A slab that follows the slope between heights hS and hE over [zStart, zStart+length].
@@ -279,6 +310,7 @@ namespace WhiskerSlope.Track
             }
             c.items.Clear();
             c.colliders.Clear();
+            if (c.hills != null) { c.hills[0].SetActive(false); c.hills[1].SetActive(false); }
             chunkPool.Push(c);
         }
     }

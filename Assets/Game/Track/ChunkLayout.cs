@@ -278,17 +278,49 @@ namespace WhiskerSlope.Track
                     }
                     continue;
                 }
-                // mountain and bathroom worlds: rocks / trees / small props on both sides (summer mountain is dense and lush)
-                bool lush = w == 1;
-                if (wr != null)
-                    for (int k = 0; k < (lush ? 3 : 2); k++)
-                        Add(l, wr[rng.Next(wr.Length)], side * (rh + 4.5f + (float)rng.NextDouble() * (lush ? 9f : 3f)), 3f + (lush ? 8f : 12f) * k + R(rng, -2f, 2f), 0f, 1f, 1f, R(rng, 0f, 360f), true);
-                if (wt != null)
-                    for (int k = 0; k < (lush ? 6 : 2); k++)
-                        if (rng.NextDouble() < (lush ? 0.9 : 0.8)) Add(l, wt[rng.Next(wt.Length)], side * (rh + 2.5f + (float)rng.NextDouble() * (lush ? 11f : 3f)), R(rng, 1f, 23f), 0f, 1f, 1f, R(rng, 0f, 360f), true);
+                // mountain worlds: rolling hills (see Terrain) with rock clusters, trees and grass sitting on the slopes; bathroom world: props on the floor
+                if (w == 1 || w == 2)
+                {
+                    float zb = idx * ChunkLen;
+                    bool lush = w == 1;
+                    if (wr != null)
+                    {
+                        // a couple of rocks right beside the road
+                        for (int k = 0; k < 2; k++)
+                        {
+                            float d = R(rng, 4f, 9f), z = 3f + 12f * k + R(rng, -2f, 2f);
+                            Add(l, wr[rng.Next(wr.Length)], side * (rh + d), z, Terrain.Disp(side, d, zb + z) - 0.3f, 1f, 1f, R(rng, 0f, 360f), true);
+                        }
+                        // rock formations up on the hillsides: tight groups of big rocks, half buried
+                        for (int g = 0; g < 2; g++)
+                        {
+                            float cd = R(rng, 12f, 42f), cz = R(rng, 3f, 21f);
+                            int n = 3 + rng.Next(2);
+                            for (int k = 0; k < n; k++)
+                            {
+                                float d = cd + R(rng, -3.5f, 3.5f), z = Mathf.Clamp(cz + R(rng, -4f, 4f), 0f, 23.5f);
+                                Add(l, wr[rng.Next(wr.Length)], side * (rh + d), z, Terrain.Disp(side, d, zb + z) - 0.9f, 1f, 1f, R(rng, 0f, 360f), true);
+                            }
+                        }
+                    }
+                    if (wt != null)
+                        for (int k = 0; k < (lush ? 5 : 4); k++)
+                            if (rng.NextDouble() < 0.9)
+                            {
+                                float d = R(rng, 3f, 32f), z = R(rng, 1f, 23f);
+                                Add(l, wt[rng.Next(wt.Length)], side * (rh + d), z, Terrain.Disp(side, d, zb + z) - 0.15f, 1f, 1f, R(rng, 0f, 360f), true);
+                            }
+                    if (ws != null)
+                        for (int k = 0; k < 7; k++)
+                        {
+                            float d = R(rng, 2f, 12f), z = R(rng, 0.5f, 23.5f);
+                            Add(l, ws[rng.Next(ws.Length)], side * (rh + d), z, Terrain.Disp(side, d, zb + z) - 0.1f, 1f, 1f, R(rng, 0f, 360f), true);
+                        }
+                    continue;
+                }
                 if (ws != null)
-                    for (int k = 0; k < (lush ? 9 : 3); k++)
-                        if (rng.NextDouble() < (w == 3 ? 0.9 : 0.8)) Add(l, ws[rng.Next(ws.Length)], side * (rh + (w == 3 ? 3f : 1.2f) + (float)rng.NextDouble() * (lush ? 6f : 2f)), R(rng, 1f, 23f), 0f, 1f, 1f, w == 3 ? -side * 90f : R(rng, 0f, 360f), true);
+                    for (int k = 0; k < 3; k++)
+                        if (rng.NextDouble() < 0.9) Add(l, ws[rng.Next(ws.Length)], side * (rh + 3f + (float)rng.NextDouble() * 2f), R(rng, 1f, 23f), 0f, 1f, 1f, -side * 90f, true);
             }
         }
     }

@@ -11,6 +11,12 @@ if "BEGIN" not in KEY:
     import base64
     try: KEY = base64.b64decode(KEY).decode()
     except Exception: pass
+import re
+KEY_ID = KEY_ID.strip(); ISSUER = ISSUER.strip().strip('"')
+_b = KEY.strip().strip('"')
+_body = re.sub(r"-----[A-Z ]+-----|\s", "", _b.replace("\\n", ""))
+KEY = "-----BEGIN PRIVATE KEY-----\n" + "\n".join(_body[i:i+64] for i in range(0, len(_body), 64)) + "\n-----END PRIVATE KEY-----\n"
+print("::notice::diag keyid_len=%d issuer_len=%d issuer_dashes=%d key_b64_len=%d" % (len(KEY_ID), len(ISSUER), ISSUER.count("-"), len(_body)))
 BASE = "https://api.appstoreconnect.apple.com"
 cfg = json.load(open(os.path.join(os.path.dirname(__file__), "products.json")))
 

@@ -349,6 +349,18 @@
    "v": "Hızlı başlangıç"
   },
   {
+   "k": "cos_chef.fx",
+   "v": "+%5 jeton"
+  },
+  {
+   "k": "cos_sunglasses.fx",
+   "v": "+%3 fırlatma"
+  },
+  {
+   "k": "cos_scarf_blue.fx",
+   "v": "-%3 sürtünme"
+  },
+  {
    "k": "up.income.fx",
    "v": "+%{0} jeton"
   },

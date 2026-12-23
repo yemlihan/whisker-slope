@@ -397,6 +397,11 @@ namespace WhiskerSlope.UI
             CardKit.IconDisc(rt, -80, 230, locked ? new Color(0.7f, 0.76f, 0.86f, 1f) : new Color(0.88f, 0.94f, 1f, 1f));
             var ic = CardKit.ItemIcon(d.id, rt, 190);
             UIB.At(ic, 0.5f, 1f, 0, -100, 190, 190);
+            if (!isTray)
+            {
+                var fx = UIB.LText(rt, "Fx", d.id + ".fx", UIType.Small + 5, UIC.Navy, TextAnchor.MiddleCenter, false, 0);
+                UIB.At(fx.GetComponent<RectTransform>(), 0.5f, 1f, 0, -300, 400, 60);
+            }
 
             string id = d.id;
             float y = 24f;

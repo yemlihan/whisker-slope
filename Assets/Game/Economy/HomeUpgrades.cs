@@ -11,9 +11,10 @@ namespace WhiskerSlope.Economy
         public const int ChestNeeded = 3;
 
         public static int Level(string id) { var inv = ServicesExt.Inventory; return inv != null ? inv.UpgradeLevel(id) : 0; }
-        public static float GlideBonus { get { return Level(Glide) * 0.05f; } }
-        public static float PowerBonus { get { return Level(Power) * 0.06f; } }
-        public static float IncomeMul { get { return 1f + Level(Income) * 0.15f; } }
+        static float Costume(string id) { var inv = ServicesExt.Inventory; return inv != null && inv.EquippedCostume == id ? 1f : 0f; }
+        public static float GlideBonus { get { return Level(Glide) * 0.05f + Costume("cos_scarf_blue") * 0.03f; } }
+        public static float PowerBonus { get { return Level(Power) * 0.06f + Costume("cos_sunglasses") * 0.03f; } }
+        public static float IncomeMul { get { return 1f + Level(Income) * 0.15f + Costume("cos_chef") * 0.05f; } }
         public static float RocketSpeed { get { return Level(Rocket) * 1.5f; } }
 
         static readonly int[] CoinCosts = { 250, 600, 1200, 2500 };

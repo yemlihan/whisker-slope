@@ -349,6 +349,18 @@
    "v": "Faster start"
   },
   {
+   "k": "cos_chef.fx",
+   "v": "+5% coins"
+  },
+  {
+   "k": "cos_sunglasses.fx",
+   "v": "+3% launch"
+  },
+  {
+   "k": "cos_scarf_blue.fx",
+   "v": "+3% less friction"
+  },
+  {
    "k": "up.income.fx",
    "v": "+{0}% coins"
   },

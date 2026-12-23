@@ -375,7 +375,7 @@ namespace WhiskerSlope.Gameplay
             else
             {
                 float lat = level != null ? pp.x - level.CenterAt(pp.z) : pp.x;
-                camX = Mathf.Lerp(camX, lat * 0.6f, 1f - Mathf.Exp(-6f * dt));
+                camX = Mathf.Lerp(camX, lat * 0.92f, 1f - Mathf.Exp(-9f * dt));
                 float gy = level != null ? level.SurfaceAt(pp.z) : 0f;
                 float gl = level != null ? level.SurfaceAt(pp.z + 9f) : 0f;
                 camGY = Mathf.Lerp(camGY, gy, 1f - Exp6(dt));
@@ -386,7 +386,7 @@ namespace WhiskerSlope.Gameplay
                 float cb = level != null ? level.CenterAt(pp.z - 5.6f) : 0f, cf = level != null ? level.CenterAt(pp.z + 8f) : 0f;
                 pos.x += cb;
                 look = BehindLook(pp, camLY, air);
-                look.x = cf + lat * 0.75f;
+                look.x = cf + lat * 0.92f;
                 float sp = Mathf.Clamp01((player.Speed - 12f) / 16f);
                 fovT = ended ? 60f : 60f + sp * 10f + (player.TurboActive ? 8f : 0f);
             }

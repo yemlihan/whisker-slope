@@ -1,0 +1,13 @@
+{
+  "bundleId": "com.yemlihan.whiskerslope",
+  "products": [
+    {"id":"ws_gems_small","type":"CONSUMABLE","usd":"0.99","en":["50 Gems","A small pile of gems."],"tr":["50 Elmas","Küçük elmas paketi."]},
+    {"id":"ws_gems_medium","type":"CONSUMABLE","usd":"1.99","en":["110 Gems","A handful of gems."],"tr":["110 Elmas","Bir avuç elmas."]},
+    {"id":"ws_gems_large","type":"CONSUMABLE","usd":"4.99","en":["250 Gems","A big bag of gems."],"tr":["250 Elmas","Büyük elmas çantası."]},
+    {"id":"ws_gems_huge","type":"CONSUMABLE","usd":"9.99","en":["600 Gems","A chest full of gems."],"tr":["600 Elmas","Elmas dolu sandık."]},
+    {"id":"ws_coins_small","type":"CONSUMABLE","usd":"0.99","en":["2,000 Coins","A pouch of coins."],"tr":["2.000 Altın","Bir kese altın."]},
+    {"id":"ws_coins_large","type":"CONSUMABLE","usd":"4.99","en":["12,000 Coins","A huge stack of coins."],"tr":["12.000 Altın","Dev altın yığını."]},
+    {"id":"ws_starter_pack","type":"NON_CONSUMABLE","usd":"2.99","en":["Starter Pack","500 gems, 5,000 coins and a skateboard tray."],"tr":["Başlangıç Paketi","500 elmas, 5.000 altın ve kaykay tepsi."]},
+    {"id":"ws_remove_ads","type":"NON_CONSUMABLE","usd":"4.99","en":["Remove Ads","Removes banner and forced ads."],"tr":["Reklamları Kaldır","Zorunlu reklamları kaldırır."]}
+  ]
+}

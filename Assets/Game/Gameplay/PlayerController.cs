@@ -160,7 +160,7 @@ namespace WhiskerSlope.Gameplay
         {
             if (!running || crashed || finished || dying || turboTimer > 0f || charge < 0.999f) return;
             turboTimer = TurboTime;
-            speed += 6f;                                  // instant kick on top of the current speed
+            speed = Mathf.Max(speed + 8f, 16f);          // instant kick on top of the current speed
             SetCharge(0f);
             GameEvents.RaiseTurboActive(true);
         }
@@ -209,7 +209,7 @@ namespace WhiskerSlope.Gameplay
             if (turboTimer > 0f)
             {
                 turboTimer -= dt;
-                speed += 16f * dt;                       // turbo pushes hard against friction
+                speed = Mathf.Max(speed + 26f * dt, 15f);   // turbo pushes hard and never lets speed drop below 15
                 if (turboTimer <= 0f) { turboTimer = 0f; GameEvents.RaiseTurboActive(false); }
             }
             float slopeNow = lv.SlopeAt(z);
@@ -264,6 +264,7 @@ namespace WhiskerSlope.Gameplay
             // collisions
             float h = sliding ? SlideHeight : StandHeight;
             float rampY = 0f;
+            bool onRamp = false;
             track.Query(x + (lv != null ? lv.CenterAt(z) : 0f), y + 0.12f, z, HalfW, HalfD, h - 0.12f, hits);
             bool hitSolid = false;
             for (int i = 0; i < hits.Count; i++)
@@ -282,6 +283,8 @@ namespace WhiskerSlope.Gameplay
                         if (grounded && rampCd <= 0f && !dying)
                         {
                             float t = Mathf.Clamp01((z - o.min.z) / Mathf.Max(0.01f, o.max.z - o.min.z));
+                            onRamp = true;
+                            if (speed < 6f) speed = 6f;            // never die on the ramp itself: always crawl up to the launch edge
                             rampY = Mathf.Max(rampY, t * 0.8f);
                             if (t >= 0.85f)
                             {
@@ -331,11 +334,12 @@ namespace WhiskerSlope.Gameplay
             }
 
             if (dying) { if (grounded && (speed < 1.2f || dieT > 3f)) { stalled = true; DoCrash(true); return; } }
-            else if (runT > StallGrace && grounded && speed < StopSpeed)
+            else if (runT > StallGrace && grounded && speed < StopSpeed && !onRamp && turboTimer <= 0f && rampCd <= 0f)
             {
-                // a full turbo can still save a stalling run: give the player a short window to press it
-                if (charge >= 0.999f && turboTimer <= 0f && stallWait < 0.8f) stallWait += dt;
-                else { stalled = true; DoCrash(true); return; }
+                // must stay stuck for a moment before the run ends; a full turbo can still save it
+                stallWait += dt;
+                float lim = charge >= 0.999f ? 1.6f : 0.9f;
+                if (stallWait > lim) { stalled = true; DoCrash(true); return; }
             }
             else stallWait = 0f;
 

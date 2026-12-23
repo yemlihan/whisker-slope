@@ -270,6 +270,7 @@ namespace WhiskerSlope.Track
                         Add(l, sideProps[rng.Next(sideProps.Length)], side * (rh + 2f), R(rng, 2f, 22f), 0f, 1f, 1f, -side * 90f, true);
                     for (int k = 0; k < 2; k++)
                     {
+                        if (lv.isMenu && idx < 2) break;      // home screen: no building next to the cat / camera, so the cat is never hidden
                         string b = wb != null ? wb[rng.Next(wb.Length)] : buildings[rng.Next(buildings.Length)];
                         float hz = wb != null ? 4f : Art.Info(b).half.z;
                         float x = side * (rh + 4f + hz + 0.2f);

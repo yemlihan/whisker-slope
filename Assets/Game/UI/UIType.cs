@@ -3,12 +3,12 @@ namespace WhiskerSlope.UI
 {
     public static class UIType
     {
-        public const int H1 = 72;          // screen / popup titles
-        public const int H2 = 56;          // big numbers, banners
-        public const int Button = 48;      // primary button text
-        public const int ButtonSmall = 38; // secondary button text
-        public const int Body = 40;        // sentences
-        public const int Label = 32;       // card titles, side-button labels
-        public const int Small = 26;       // captions, timers
+        public const int H1 = 60;          // screen / popup titles
+        public const int H2 = 48;          // big numbers, banners
+        public const int Button = 42;      // primary button text
+        public const int ButtonSmall = 32; // secondary button text
+        public const int Body = 34;        // sentences
+        public const int Label = 28;       // card titles, side-button labels
+        public const int Small = 23;       // captions, timers
     }
 }

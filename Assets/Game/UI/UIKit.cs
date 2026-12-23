@@ -66,7 +66,7 @@ namespace WhiskerSlope.UI
             var t = rt.gameObject.AddComponent<Text>();
             t.font = UISprites.Font;
             t.fontSize = size;
-            t.fontStyle = FontStyle.Bold;
+            t.fontStyle = FontStyle.Normal;   // UI/Font.ttf is already ExtraBold
             t.alignment = anchor;
             t.color = col;
             t.raycastTarget = false;
@@ -362,16 +362,16 @@ namespace WhiskerSlope.UI
 
         public static ProgressBar Create(Transform parent, string name, float w, float h, Color fillColor)
         {
-            var bg = UIB.Img(parent, name, UISprites.Pill(null, new Color(0.23f, 0.35f, 0.55f, 1f), new Color(0.13f, 0.22f, 0.38f, 1f), UIC.Navy), Color.white, false);
+            var bg = UIB.Img(parent, name, UISprites.BarBg(), Color.white, false);
             bg.rectTransform.sizeDelta = new Vector2(w, h);
             var pb = bg.gameObject.AddComponent<ProgressBar>();
-            var f = UIB.Img(bg.transform, "Fill", UISprites.Pill(null, UIC.Lighten(fillColor, 0.35f), fillColor, UIC.Shade(fillColor, 0.6f)), Color.white, false);
+            var f = UIB.Img(bg.transform, "Fill", UISprites.BarFill(fillColor), Color.white, false);
             pb.fill = f.rectTransform;
             pb.fill.anchorMin = new Vector2(0, 0);
             pb.fill.anchorMax = new Vector2(0, 1);
             pb.fill.pivot = new Vector2(0, 0.5f);
-            pb.fill.offsetMin = new Vector2(5, 5);
-            pb.fill.offsetMax = new Vector2(-5, -5);
+            pb.fill.offsetMin = new Vector2(4, 4);
+            pb.fill.offsetMax = new Vector2(-4, -4);
             pb.Value = 0f;
             return pb;
         }
@@ -387,7 +387,7 @@ namespace WhiskerSlope.UI
 
         public static CounterPill Create(Transform parent, string name, string kind, float w, float h, bool autoWallet)
         {
-            var bg = UIB.Img(parent, name, UISprites.Pill(null, UIC.Dark, UIC.Shade(UIC.Dark, 0.7f), UIC.Navy), Color.white, false);
+            var bg = UIB.Img(parent, name, UISprites.Soft("scnt", 40, UIC.Dark, true), Color.white, false);
             bg.rectTransform.sizeDelta = new Vector2(w, h);
             var cp = bg.gameObject.AddComponent<CounterPill>();
             cp.Kind = kind;

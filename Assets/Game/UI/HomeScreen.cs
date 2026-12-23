@@ -48,38 +48,39 @@ namespace WhiskerSlope.UI
             tb.onClick.AddListener(() => { GlossyButton.RaiseClick(); ui.Show<MapScreen>(); });
 
             // top bar
-            var coins = CounterPill.Create(Safe, "Coins", "coin", 320, 96, true);
-            UIB.At(coins.GetComponent<RectTransform>(), 0f, 1f, 70, -24, 320, 96);
+            var coins = CounterPill.Create(Safe, "Coins", "coin", 230, 68, true);
+            UIB.At(coins.GetComponent<RectTransform>(), 0f, 1f, 60, -34, 230, 68);
             UIB.MirrorIfRtl(coins.GetComponent<RectTransform>());
-            var gems = CounterPill.Create(Safe, "Gems", "gem", 280, 96, true);
-            UIB.At(gems.GetComponent<RectTransform>(), 0f, 1f, 430, -24, 280, 96);
+            var gems = CounterPill.Create(Safe, "Gems", "gem", 210, 68, true);
+            UIB.At(gems.GetComponent<RectTransform>(), 0f, 1f, 330, -34, 210, 68);
             UIB.MirrorIfRtl(gems.GetComponent<RectTransform>());
             var ring = UIB.Img(Safe, "Settings", UISprites.FlatCircle(Color.white), new Color(1f, 1f, 1f, 0.55f), true);
-            UIB.At(ring.rectTransform, 1f, 1f, -28, -26, 92, 92);
+            UIB.At(ring.rectTransform, 1f, 1f, -28, -30, 80, 80);
             UIB.MirrorIfRtl(ring.rectTransform);
             GlossyButton.Attach(ring, () => ui.OpenPopup<SettingsPopup>());
             var gin = UIB.Img(ring.transform, "In", UISprites.FlatCircle(new Color(0.1f, 0.14f, 0.22f, 1f)), new Color(1f, 1f, 1f, 0.9f), false);
-            UIB.At(gin.rectTransform, 0.5f, 0.5f, 0, 0, 82, 82);
+            UIB.At(gin.rectTransform, 0.5f, 0.5f, 0, 0, 70, 70);
             var gic = UIIcons.Make("gear", gin.transform, 52);
             UIB.At(gic, 0.5f, 0.5f, 0, 0, 52, 52);
 
             // level title + chest bar
             levelText = UIB.LText(Safe, "Level", "home.level", UIType.H1, new Color(0.93f, 0.95f, 1f, 1f), TextAnchor.MiddleCenter, true, 1);
             UIB.At(levelText.GetComponent<RectTransform>(), 0.5f, 1f, 0, -150, 700, 120);
+            levelText.gameObject.SetActive(false);   // world/level title is shown on the map screen
             BuildChest();
 
             // left column
-            Side("Shop", BtnColor.Orange, "home.shop", "shop", 285, () => ui.Show<ShopScreen>());
-            Side("Garage", BtnColor.Blue, "home.garage", "garage", 95, () => ui.Show<GarageScreen>());
-            var dg = Side("Daily", BtnColor.Purple, "home.daily", "daily", -95, () => ui.OpenPopup<DailyPopup>());
+            Side("Shop", BtnColor.Orange, null, "shop", 285, () => ui.Show<ShopScreen>());
+            Side("Garage", BtnColor.Blue, null, "garage", 95, () => ui.Show<GarageScreen>());
+            var dg = Side("Daily", BtnColor.Purple, null, "daily", -95, () => ui.OpenPopup<DailyPopup>());
             dailyDot = Dot(dg.transform);
-            var qb = Side("Quests", BtnColor.Green, "quests.short", "check", -285, () => ui.OpenPopup<QuestsPopup>());
+            var qb = Side("Quests", BtnColor.Green, null, "check", -285, () => ui.OpenPopup<QuestsPopup>());
             questDot = Dot(qb.transform);
 
             // right column: events
             var off = Event("Offer", BtnColor.Orange, "offer.short", "cat", 340, () => ui.OpenPopup<OfferPopup>(), out offerTimer, out offerTimerBox, new Color(0.45f, 0.3f, 0.8f, 1f));
             offerBtn = off.gameObject; off.Pulse = true;
-            var cal = Event("Calendar", BtnColor.Green, "cal.short", "calendar", 100, () => ui.OpenPopup<CalendarPopup>(), out calTimer, out calTimerBox, new Color(0.85f, 0.25f, 0.25f, 1f));
+            var cal = Event("Calendar", BtnColor.Green, null, "calendar", 100, () => ui.OpenPopup<CalendarPopup>(), out calTimer, out calTimerBox, new Color(0.85f, 0.25f, 0.25f, 1f));
             calBtn = cal.gameObject;
             calDot = Dot(cal.transform);
 
@@ -103,18 +104,19 @@ namespace WhiskerSlope.UI
 
         GlossyButton Side(string name, BtnColor col, string key, string icon, float y, System.Action act)
         {
-            var b = GlossyButton.Create(Safe, name, col, key, 150, 170, UIType.Label, icon, act, true);
-            UIB.At(b.GetComponent<RectTransform>(), 0f, 0.5f, 24, y, 150, 170);
+            var b = GlossyButton.Create(Safe, name, col, key, 130, 130, UIType.Label, icon, act, true);
+            UIB.At(b.GetComponent<RectTransform>(), 0f, 0.5f, 24, y, 130, 130);
             UIB.MirrorIfRtl(b.GetComponent<RectTransform>());
             return b;
         }
 
         GlossyButton Event(string name, BtnColor col, string key, string icon, float y, System.Action act, out Text timer, out GameObject box, Color timerCol)
         {
-            var b = GlossyButton.Create(Safe, name, col, key, 150, 170, UIType.Label, icon, act, true);
-            UIB.At(b.GetComponent<RectTransform>(), 1f, 0.5f, -24, y, 150, 170);
+            float eh = key == null ? 130f : 170f;
+            var b = GlossyButton.Create(Safe, name, col, key, key == null ? 130f : 150f, eh, UIType.Label, icon, act, true);
+            UIB.At(b.GetComponent<RectTransform>(), 1f, 0.5f, key == null ? -34f : -24f, y, key == null ? 130f : 150f, eh);
             UIB.MirrorIfRtl(b.GetComponent<RectTransform>());
-            var bx = UIB.Img(Safe, name + "Timer", UISprites.Pill(null, timerCol, UIC.Shade(timerCol, 0.8f), UIC.Navy), Color.white, false);
+            var bx = UIB.Img(Safe, name + "Timer", UISprites.Soft("stm_" + ColorUtility.ToHtmlStringRGB(timerCol), 24, timerCol, true), Color.white, false);
             UIB.At(bx.rectTransform, 1f, 0.5f, -24, y - 118, 150, 50);
             UIB.MirrorIfRtl(bx.rectTransform);
             timer = UIB.Txt(bx.transform, "T", "", UIType.Small, Color.white, TextAnchor.MiddleCenter, true);
@@ -132,8 +134,8 @@ namespace WhiskerSlope.UI
 
         void BuildChest()
         {
-            var bg = UIB.Img(Safe, "Chest", UISprites.Pill(null, new Color(1f, 0.85f, 0.3f, 1f), new Color(0.95f, 0.65f, 0.1f, 1f), UIC.Navy), Color.white, false);
-            UIB.At(bg.rectTransform, 0.5f, 1f, 0, -300, 600, 110);
+            var bg = UIB.Img(Safe, "Chest", UISprites.Soft("schest", 40, new Color(1f, 0.78f, 0.22f, 1f), true), Color.white, false);
+            UIB.At(bg.rectTransform, 0.5f, 1f, 0, -160, 600, 110);
             var ic = UIIcons.Make("chest", bg.transform, 120);
             UIB.At(ic, 0f, 0.5f, 10, 6, 120, 120);
             chestBar = ProgressBar.Create(bg.transform, "Bar", 400, 60, UIC.Green);

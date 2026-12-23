@@ -226,7 +226,9 @@ namespace WhiskerSlope.UI
 
         // ---------- generators ----------
         // Soft casual-game style: flat gradient, thin darker border of the same hue, subtle bottom lip, faint top highlight.
-        static Sprite Soft(string key, int radius, Color baseCol, bool panel)
+        public static Sprite BarBg() { return Soft("sbarbg", 24, new Color(0.14f, 0.23f, 0.38f, 1f), true); }
+        public static Sprite BarFill(Color c) { return Soft("sbarfill_" + ColorUtility.ToHtmlStringRGB(c), 24, c, true); }
+        public static Sprite Soft(string key, int radius, Color baseCol, bool panel)
         {
             Sprite sp;
             if (cache.TryGetValue(key, out sp) && sp != null) return sp;

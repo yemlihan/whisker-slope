@@ -161,7 +161,7 @@ namespace WhiskerSlope.UI
 
         RectTransform RowPanel(RectTransform card, string name, float y, float h, string iconKind, Color iconColor)
         {
-            var p = UIB.Img(card, name, UISprites.Rounded(null, RowTop, RowBottom, UIC.Navy), Color.white, false);
+            var p = UIB.Img(card, name, UISprites.Soft("srow", 36, new Color(0.93f, 0.96f, 1f, 1f), true), Color.white, false);
             UIB.At(p.rectTransform, 0.5f, 1f, 0, y, 840, h);
             var disc = UIB.Img(p.transform, "IconBg", UISprites.FlatCircle(iconColor), Color.white, false);
             UIB.At(disc.rectTransform, 0f, 1f, 24, -(h - 76f) * 0.5f, 76, 76);
@@ -211,12 +211,12 @@ namespace WhiskerSlope.UI
 
             var sr = UIB.Scroll(card, "Langs", true);
             var srt = sr.GetComponent<RectTransform>();
-            UIB.At(srt, 0.5f, 1f, 0, y, 840, 500);
+            UIB.At(srt, 0.5f, 1f, 0, y, 840, 520);
             srt.pivot = new Vector2(0.5f, 1f);
-            var bg = UIB.Img(srt, "ListBg", UISprites.Rounded(null, RowTop, RowBottom, UIC.Navy), Color.white, false);
+            var bg = UIB.Img(srt, "ListBg", UISprites.Soft("srow", 36, new Color(0.93f, 0.96f, 1f, 1f), true), Color.white, false);
             UIB.Stretch(bg.rectTransform);
             bg.rectTransform.SetAsFirstSibling();
-            float rowH = 80f;
+            float rowH = 68f;
             sr.content.sizeDelta = new Vector2(0, codes.Count * (rowH + 8f) + 8f);
             for (int i = 0; i < codes.Count; i++)
             {
@@ -227,20 +227,20 @@ namespace WhiskerSlope.UI
                 brt.anchorMax = new Vector2(0.5f, 1f);
                 brt.pivot = new Vector2(0.5f, 1f);
                 brt.anchoredPosition = new Vector2(0, -8f - i * (rowH + 8f));
-                brt.sizeDelta = new Vector2(780, rowH);
-                var lt = UIB.LText(b.transform, "Label", "lang." + code, 38, Color.white, TextAnchor.MiddleCenter, true);
+                brt.sizeDelta = new Vector2(760, rowH);
+                var lt = UIB.LText(b.transform, "Label", "lang." + code, 32, Color.white, TextAnchor.MiddleCenter, true);
                 UIB.Stretch(lt.GetComponent<RectTransform>());
                 langButtons.Add(b);
             }
             RefreshLangs();
 
             // bottom buttons
-            var priv = GlossyButton.Create(card, "Privacy", BtnColor.Blue, "settings.privacy", 270, 110, UIType.Small + 4, null, () => Application.OpenURL("https://example.com/privacy"), false); // TODO: real privacy policy URL
-            UIB.At(priv.GetComponent<RectTransform>(), 0.5f, 0f, -290, 40, 270, 110);
-            var rest = GlossyButton.Create(card, "Restore", BtnColor.Orange, "settings.restore", 270, 110, UIType.Small + 4, null, DoRestore, false);
-            UIB.At(rest.GetComponent<RectTransform>(), 0.5f, 0f, 0, 40, 270, 110);
-            var sup = GlossyButton.Create(card, "Support", BtnColor.Blue, "settings.support", 270, 110, UIType.Small + 4, null, () => Application.OpenURL("https://example.com/support"), false); // TODO: real support URL
-            UIB.At(sup.GetComponent<RectTransform>(), 0.5f, 0f, 290, 40, 270, 110);
+            var priv = GlossyButton.Create(card, "Privacy", BtnColor.Blue, "settings.privacy", 270, 84, UIType.Small, null, () => Application.OpenURL("https://example.com/privacy"), false); // TODO: real privacy policy URL
+            UIB.At(priv.GetComponent<RectTransform>(), 0.5f, 0f, -290, 50, 270, 84);
+            var rest = GlossyButton.Create(card, "Restore", BtnColor.Orange, "settings.restore", 270, 84, UIType.Small, null, DoRestore, false);
+            UIB.At(rest.GetComponent<RectTransform>(), 0.5f, 0f, 0, 50, 270, 84);
+            var sup = GlossyButton.Create(card, "Support", BtnColor.Blue, "settings.support", 270, 84, UIType.Small, null, () => Application.OpenURL("https://example.com/support"), false); // TODO: real support URL
+            UIB.At(sup.GetComponent<RectTransform>(), 0.5f, 0f, 290, 50, 270, 84);
         }
 
         void ToggleRow(RectTransform card, string key, string iconKind, Color iconColor, bool initial, float y, Action<bool> onChange)

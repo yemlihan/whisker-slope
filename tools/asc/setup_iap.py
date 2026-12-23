@@ -30,8 +30,10 @@ def api(method, path, body=None, params=None):
                          json=body, params=params, timeout=60)
     return r
 
-def note(msg): print("::notice::" + msg)
-def err(msg): print("::warning::" + msg)
+_log=[]
+def note(msg): _log.append(msg)
+_errs=[]
+def err(msg): _errs.append(msg)
 
 def fail_text(r):
     try: return "; ".join(e.get("detail", e.get("title", "")) for e in r.json().get("errors", []))[:300]
@@ -122,3 +124,6 @@ r = api("GET", "/v1/apps/%s/inAppPurchasesV2" % app_id, params={"limit": 200})
 if r.status_code == 200:
     for d in r.json()["data"]:
         note("STATE %s = %s" % (d["attributes"]["productId"], d["attributes"]["state"]))
+
+print("::notice::" + " | ".join(m for m in _log if m.startswith("STATE")))
+print("::warning::" + (" | ".join(_errs) or "no errors")[:1500])

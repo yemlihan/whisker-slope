@@ -27,8 +27,10 @@ for i in infos:
     d=g.json()["data"]; cur=d["attributes"]
     attrs={}
     for k,v in cur.items():
+        if k.startswith("ageRatingOverride") or k in ("kidsAgeBand",): continue
         if isinstance(v,bool): attrs[k]=False
         elif v in ("NONE","INFREQUENT_OR_MILD","FREQUENT_OR_INTENSE","INFREQUENT","FREQUENT"): attrs[k]="NONE"
+    out.append("age keys "+",".join(sorted(cur.keys()))[:500])
     r=api("PATCH","/v1/ageRatingDeclarations/"+d["id"],{"data":{"type":"ageRatingDeclarations","id":d["id"],"attributes":attrs}})
     out.append("age %s %s keys=%d"%(r.status_code,"" if r.status_code<300 else err(r),len(attrs)))
     if r.status_code<300: out.append("rating "+str(r.json()["data"]["attributes"].get("appStoreAgeRating")))

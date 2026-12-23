@@ -308,9 +308,12 @@ namespace WhiskerSlope.UI
             bestMark = bm.rectTransform;
             bestMark.anchorMin = new Vector2(0, 0.5f); bestMark.anchorMax = new Vector2(0, 0.5f);
             bestMark.sizeDelta = new Vector2(6, 90);
-            bestLabel = UIB.LText(Safe, "BestT", "hud.best", 28, Color.white, TextAnchor.MiddleRight, true).GetComponent<RectTransform>();
+            // child of the mark (which sits in the rotated bar): follows it exactly, shows/hides with it, counter-rotated to stay upright
+            bestLabel = UIB.LText(bestMark, "BestT", "hud.best", 28, Color.white, TextAnchor.MiddleRight, true).GetComponent<RectTransform>();
             bestLabel.anchorMin = bestLabel.anchorMax = bestLabel.pivot = new Vector2(0.5f, 0.5f);
             bestLabel.sizeDelta = new Vector2(150, 40);
+            bestLabel.localRotation = Quaternion.Euler(0, 0, -90);
+            bestLabel.anchoredPosition = new Vector2(0f, 135f);   // local +y of the rotated bar = screen left
             var pawBg = UIB.Img(bar.transform, "Paw", UISprites.RoundButton(BtnColor.Orange), Color.white, false);
             paw = pawBg.rectTransform;
             paw.anchorMin = new Vector2(0, 0.5f);
@@ -453,8 +456,6 @@ namespace WhiskerSlope.UI
             float best = WhiskerSlope.Economy.HomeUpgrades.Best(i);
             bestMark.gameObject.SetActive(best > 0.02f && best < 0.99f);
             bestMark.anchoredPosition = new Vector2(Mathf.Lerp(30f, bw - 30f, best), 0f);
-            bestLabel.gameObject.SetActive(bestMark.gameObject.activeSelf);
-            bestLabel.position = bestMark.position + new Vector3(-110f * Safe.lossyScale.x, 0f, 0f);
             hints.Clear();
             hintIndex = 0;
             hintTimer = 0f;

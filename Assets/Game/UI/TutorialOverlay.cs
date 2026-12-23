@@ -90,10 +90,12 @@ namespace WhiskerSlope.UI
             var skip = UIB.LText(card.transform, "Skip", "tut.skip", UIType.ButtonSmall, UIC.Gray, TextAnchor.MiddleCenter, false);
             var srt = skip.GetComponent<RectTransform>();
             UIB.At(srt, 0.5f, 0f, 0, 50, 320, 90);
-            var sImg = skip.gameObject.AddComponent<Image>();   // transparent hit area
+            var hit = UIB.Rect("SkipHit", skip.transform);
+            UIB.Stretch(hit);
+            var sImg = hit.gameObject.AddComponent<Image>();   // transparent hit area (child: Text already is the Graphic)
             sImg.color = new Color(0, 0, 0, 0f);
             sImg.raycastTarget = true;
-            var cc = skip.gameObject.AddComponent<ClickCatcher>();
+            var cc = hit.gameObject.AddComponent<ClickCatcher>();
             cc.OnClick = Finish;
         }
 

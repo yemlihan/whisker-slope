@@ -69,7 +69,7 @@ namespace WhiskerSlope.Gameplay
         float x, y, z, vy, speed, targetX, xVel;
         bool grounded = true, running, crashed, finished, shield, queuedSlide, subscribed, stalled, dying;
         float runT, dieT, dieDecel, fricMul = 1f, powerMul = 1f;
-        float slideTimer, slideBlend, squash, invuln, turboTimer, charge, rampCd, jumpBuf;
+        float stallWait, slideTimer, slideBlend, squash, invuln, turboTimer, charge, rampCd, jumpBuf;
         float rollSm, yawSm, pitchSm, idleT, crashT, crashSpin;
         int pickups, coinValue = 5;
 
@@ -116,7 +116,7 @@ namespace WhiskerSlope.Gameplay
         {
             running = false; crashed = false; finished = false;
             x = 0f; z = 0f; y = lv != null ? lv.SurfaceAt(0f) : 0f; vy = 0f; speed = 0f; targetX = 0f; xVel = 0f;
-            grounded = true; shield = false; invuln = 0f; turboTimer = 0f; charge = 0f;
+            grounded = true; shield = false; invuln = 0f; turboTimer = 0f; charge = 0f; stallWait = 0f;
             slideTimer = 0f; slideBlend = 0f; squash = 0f; idleT = 0f;
             transform.position = new Vector3(0f, y, 0f);
             if (vis != null) { vis.ResetPose(); vis.SetShield(false); }
@@ -325,7 +325,13 @@ namespace WhiskerSlope.Gameplay
             }
 
             if (dying) { if (grounded && (speed < 1.2f || dieT > 3f)) { stalled = true; DoCrash(true); return; } }
-            else if (runT > StallGrace && grounded && speed < StopSpeed) { stalled = true; DoCrash(true); return; }
+            else if (runT > StallGrace && grounded && speed < StopSpeed)
+            {
+                // a full turbo can still save a stalling run: give the player a short window to press it
+                if (charge >= 0.999f && turboTimer <= 0f && stallWait < 0.8f) stallWait += dt;
+                else { stalled = true; DoCrash(true); return; }
+            }
+            else stallWait = 0f;
 
             if (z >= lv.FinishZ)
             {

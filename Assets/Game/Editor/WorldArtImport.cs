@@ -167,7 +167,7 @@ namespace WhiskerSlope.EditorTools
                 Texture tex = null; Color col = Color.white;
                 if (m.HasProperty("_BaseMap")) tex = m.GetTexture("_BaseMap");
                 if (tex == null && m.HasProperty("_MainTex")) tex = m.GetTexture("_MainTex");
-                if (tex == null && m.HasProperty("_Albedo")) tex = m.GetTexture("_Albedo");
+                if (tex == null) tex = FirstTex(m);
                 if (m.HasProperty("_BaseColor")) col = m.GetColor("_BaseColor");
                 else if (m.HasProperty("_Color")) col = m.GetColor("_Color");
                 nu.SetTexture("_BaseMap", tex);
@@ -187,6 +187,25 @@ namespace WhiskerSlope.EditorTools
             r.sharedMaterials = mats;
             r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
             r.receiveShadows = false;
+        }
+
+        // custom shaders keep their textures under names the material does not declare: read them from the serialized data
+        static Texture FirstTex(Material m)
+        {
+            SerializedProperty envs = new SerializedObject(m).FindProperty("m_SavedProperties.m_TexEnvs");
+            Texture best = null; int bestScore = -1;
+            for (int i = 0; envs != null && i < envs.arraySize; i++)
+            {
+                SerializedProperty e = envs.GetArrayElementAtIndex(i);
+                string n = e.FindPropertyRelative("first").stringValue.ToLowerInvariant();
+                Texture t = e.FindPropertyRelative("second.m_Texture").objectReferenceValue as Texture;
+                if (t == null) continue;
+                int sc = 1;
+                if (n.Contains("basemap") || n.Contains("maintex") || n.Contains("albedo") || n.Contains("basecolor") || n.Contains("diffuse")) sc = 10;
+                else if (n.Contains("normal") || n.Contains("bump") || n.Contains("mask") || n.Contains("occlusion") || n.Contains("metal") || n.Contains("height") || n.Contains("emis") || n == "_ao") sc = 0;
+                if (sc > bestScore) { bestScore = sc; best = t; }
+            }
+            return bestScore > 0 ? best : null;
         }
 
         static Material ConiferMat(string texName, bool cut)

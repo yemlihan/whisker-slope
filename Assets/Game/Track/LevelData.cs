@@ -181,7 +181,7 @@ namespace WhiskerSlope.Gameplay
         }
 
         public static string NameKey(int i) { return "game.level_name." + Mathf.Clamp(i, 0, Count - 1); }
-        public static int World(int i) { return 0; }
+        public static int World(int i) { return Mathf.Clamp(i / 10, 0, 3); }   // a new world every 10 levels (0 city, 1 summer mountain, 2 snow mountain, 3 bathroom/sewer/seaside); art for 1+ comes later
         public static bool IsHard(int i) { return i == 9 || i == 14 || i == 19; }
 
         public static LevelData Menu
@@ -271,7 +271,7 @@ namespace WhiskerSlope.Gameplay
             lv.seed = i;
             lv.difficulty = Diff(i);
             float t = i / 19f;
-            lv.baseSpeed = Mathf.Lerp(16f, 22f, t);
+            lv.baseSpeed = Mathf.Lerp(16f, 22f, t) + (i < 5 ? (5 - i) * 0.8f : 0f);
             lv.roadWidth = Mathf.Lerp(11f, 9f, t);
 
             System.Random rng = new System.Random(i * 7919 + 17);
@@ -306,8 +306,8 @@ namespace WhiskerSlope.Gameplay
                 {
                     // long downhill, one pad now and then, a flat valley, then a single ramp
                     Run(c, rng, allowed, 3 + rng.Next(2), -0.16f, breath);
-                    if (i >= 1 && rng.NextDouble() < 0.4) Add(c, SegKind.Slope, -0.04f, ChunkPattern.BoostPad, 0f, 0f);
-                    Valley(c, rng, allowed, 2, breath);
+                    if (i >= 1 && rng.NextDouble() < (i < 8 ? 0.7 : 0.4)) Add(c, SegKind.Slope, -0.04f, ChunkPattern.BoostPad, 0f, 0f);
+                    Valley(c, rng, allowed, i < 6 ? 1 : 2, breath);
                     BoostRamp(c);
                     Run(c, rng, allowed, 2, -0.16f, breath);
                 }

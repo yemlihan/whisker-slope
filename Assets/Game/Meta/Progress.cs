@@ -11,7 +11,7 @@ namespace WhiskerSlope.Meta
         {
             level = Mathf.Max(0, level);
             // generous early game: first upgrade (300 coins) is affordable after a single level
-            return level < 10 ? 300 + 40 * level : 700 + 15 * (level - 10);
+            return level < 10 ? 450 + 60 * level : 1100 + 40 * (level - 10);
         }
 
         private static SaveData D { get { return Services.Save.Data; } }

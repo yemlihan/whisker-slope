@@ -36,7 +36,7 @@ namespace WhiskerSlope.Gameplay
         public const float RampBoost = 9f;         // m/s added by a ramp launch
         public const float MaxSpeed = 28f;
         public const float StopSpeed = 4f;         // below this (after the grace period) the cat stalls
-        public const float StallGrace = 3f;
+        public const float StallGrace = 5f;
         public const float HitPenalty = 0.45f;     // fraction of speed lost when bumping into something
         public const float StartBoost = 1.3f;      // start speed = level base speed x this         // how far the finger target may lead the cat
 
@@ -197,7 +197,9 @@ namespace WhiskerSlope.Gameplay
 
             // speed
             runT += dt;
-            float fr = (grounded ? Friction : AirFriction) * (1f + 0.08f * lv.difficulty) * fricMul;
+            // early levels are much more forgiving (friction eases in over the first 10 levels), later ones ramp up to the global-average runner difficulty
+            float ease = lv.index < 10 ? Mathf.Lerp(0.5f, 1f, lv.index / 9f) : 1f + 0.015f * (lv.index - 10);
+            float fr = (grounded ? Friction : AirFriction) * (1f + 0.08f * lv.difficulty) * fricMul * ease;
             if (dying)
             {
                 // after a crash the cat can't recover: speed drains to zero in about 2.6 s, then the run ends

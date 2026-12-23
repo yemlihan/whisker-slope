@@ -62,7 +62,7 @@ namespace WhiskerSlope.UI
             bar.Value = r.progress;
 
             float y = -325f;
-            var again = GlossyButton.Create(card, "Again", BtnColor.Green, "oops.try_again", 560, 150, UIType.Button, null, () => { ui.RetryLevel(); }, false);
+            var again = GlossyButton.Create(card, "Again", BtnColor.Green, "oops.try_again", 560, 150, UIType.Button, null, () => { Bank(); ui.RetryLevel(); }, false);
             UIB.At(again.GetComponent<RectTransform>(), 0.5f, 1f, 0, y, 560, 150);
             again.Pulse = true;
             y -= 150f + 28f;
@@ -81,8 +81,17 @@ namespace WhiskerSlope.UI
                 y -= 92f + 22f;
             }
 
-            var home = GlossyButton.Create(card, "Home", BtnColor.Gray, "pause.home", 360, 84, UIType.ButtonSmall, null, () => { ui.GoHome(null); }, false);
+            var home = GlossyButton.Create(card, "Home", BtnColor.Gray, "pause.home", 360, 84, UIType.ButtonSmall, null, () => { Bank(); ui.GoHome(null); }, false);
             UIB.At(home.GetComponent<RectTransform>(), 0.5f, 1f, 0, y, 360, 84);
+        }
+
+        bool banked;
+        // coins picked up before the crash still belong to the player (retry / home / shield retry)
+        void Bank()
+        {
+            if (banked) return;
+            banked = true;
+            if (ServicesExt.Progress != null) ServicesExt.Progress.ApplyResult(r, false);
         }
 
         void DoContinue()
@@ -102,6 +111,7 @@ namespace WhiskerSlope.UI
             Services.Ads.ShowRewarded("free_shield", ok =>
             {
                 if (!ok) return;
+                Bank();
                 WhiskerSlope.Gameplay.GameFlow.StartWithShield = true;
                 u.RetryLevel();
             });

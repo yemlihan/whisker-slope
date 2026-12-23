@@ -65,6 +65,7 @@ namespace WhiskerSlope.Gameplay
         LevelData lv;
         CatVisual vis;
         readonly List<Obstacle> hits = new List<Obstacle>(16);
+        readonly List<Obstacle> nearHits = new List<Obstacle>(16);
 
         float x, y, z, vy, speed, targetX, xVel;
         bool grounded = true, running, crashed, finished, shield, queuedSlide, subscribed, stalled, dying;
@@ -334,7 +335,7 @@ namespace WhiskerSlope.Gameplay
             }
 
             if (dying) { if (grounded && (speed < 1.2f || dieT > 3f)) { stalled = true; DoCrash(true); return; } }
-            else if (runT > StallGrace && grounded && speed < StopSpeed && !onRamp && turboTimer <= 0f && rampCd <= 0f)
+            else if (runT > StallGrace && grounded && speed < StopSpeed && !onRamp && !NearRamp() && turboTimer <= 0f && rampCd <= 0f)
             {
                 // must stay stuck for a moment before the run ends; a full turbo can still save it
                 stallWait += dt;
@@ -397,6 +398,23 @@ namespace WhiskerSlope.Gameplay
                 if (vy > -16f) vy = -16f;
                 queuedSlide = true;
             }
+        }
+
+        // true when a ramp / boost pad is just ahead (or just behind): a slow cat there is never counted as stalled
+        bool NearRamp()
+        {
+            nearHits.Clear();
+            track.Query(x + (lv != null ? lv.CenterAt(z) : 0f), y + 0.12f, z + 3f, 2.5f, 5.5f, 2f, nearHits);
+            for (int i = 0; i < nearHits.Count; i++)
+            {
+                ObstacleKind k = nearHits[i].kind;
+                if (k == ObstacleKind.Ramp || k == ObstacleKind.Boost)
+                {
+                    if (grounded && speed < 6f) speed = Mathf.MoveTowards(speed, 6f, 10f * Time.deltaTime);   // gentle pull toward the ramp
+                    return true;
+                }
+            }
+            return false;
         }
 
         void DoCrash(bool stall)

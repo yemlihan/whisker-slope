@@ -12,6 +12,8 @@ namespace WhiskerSlope.Core
         static Sfx inst;
         readonly Dictionary<string, AudioClip> clips = new Dictionary<string, AudioClip>();
         AudioSource[] voices;
+        AudioSource music;
+        float musicVol;
         int next;
 
         public static void Ensure()
@@ -31,6 +33,11 @@ namespace WhiskerSlope.Core
                 voices[i] = gameObject.AddComponent<AudioSource>();
                 voices[i].playOnAwake = false;
             }
+            music = gameObject.AddComponent<AudioSource>();
+            music.playOnAwake = false;
+            music.loop = true;
+            music.volume = 0f;
+            music.clip = Resources.Load<AudioClip>("Music/lobby");   // original loop, royalty free
             clips["click"] = Make(0.07f, t => Sine(900f - 3000f * t, t) * Env(t, 0.07f, 0.002f) * 0.5f);
             clips["coin"] = Make(0.22f, t => (Sine(1318f, t) * (t < 0.07f ? 1f : 0f) + Sine(1760f, t) * (t >= 0.07f ? 1f : 0f)) * Env(t, 0.22f, 0.003f) * 0.45f);
             clips["whoosh"] = Make(0.45f, t => Noise(t) * Mathf.Sin(Mathf.PI * t / 0.45f) * 0.35f + Sine(200f + 700f * t, t) * Env(t, 0.45f, 0.05f) * 0.25f);
@@ -53,6 +60,18 @@ namespace WhiskerSlope.Core
             GameEvents.PlayerCrashed += _ => { Play("crash"); Buzz(); };
             GameEvents.LevelCompleted += _ => Play("win");
             GameEvents.TurboActiveChanged += on => { if (on) Play("turbo"); };
+        }
+
+        void Update()
+        {
+            if (music == null || music.clip == null) return;
+            bool on = Services.Save != null && Services.Save.Data != null && Services.Save.Data.musicOn;
+            bool playing = Services.Flow != null && Services.Flow.IsPlaying;
+            float target = !on ? 0f : (playing ? 0.07f : 0.16f);   // soft in the menu, even softer while playing
+            musicVol = Mathf.MoveTowards(musicVol, target, Time.unscaledDeltaTime * 0.15f);
+            music.volume = musicVol;
+            if (musicVol > 0.001f && !music.isPlaying) music.Play();
+            else if (musicVol <= 0.001f && music.isPlaying) music.Pause();
         }
 
         static void Buzz()

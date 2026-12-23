@@ -195,7 +195,7 @@ namespace WhiskerSlope.Gameplay
                     menu.isMenu = true;
                     menu.lengthM = 40 * ChunkLayout.ChunkLen;
                     menu.baseSpeed = 0f;
-                    menu.roadWidth = 10f;
+                    menu.roadWidth = 18f;
                     menu.seed = 99;
                     menu.difficulty = 0;
                     var flat = new List<CourseChunk>();
@@ -273,6 +273,7 @@ namespace WhiskerSlope.Gameplay
             float t = i / 19f;
             lv.baseSpeed = Mathf.Lerp(16f, 22f, t) + (i < 5 ? (5 - i) * 0.8f : 0f);
             lv.roadWidth = Mathf.Lerp(11f, 9f, t);
+            if (World(i) == 1) lv.roadWidth = Mathf.Lerp(20f, 17f, t);      // open mountain meadow: wide free-roam slope
 
             System.Random rng = new System.Random(i * 7919 + 17);
             List<ChunkPattern> allowed = new List<ChunkPattern>();

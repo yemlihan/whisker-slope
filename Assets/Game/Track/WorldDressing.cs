@@ -34,6 +34,18 @@ namespace WhiskerSlope.Track
             }
         }
 
+        /// Misty mountain air for the meadow world, clear air elsewhere.
+        public static void ApplyFog(int artWorld)
+        {
+            bool mist = artWorld == 1;
+            Color c = mist ? new Color(0.70f, 0.78f, 0.82f, 1f) : SkyColor;
+            RenderSettings.fogColor = c;
+            RenderSettings.fogStartDistance = mist ? 25f : 130f;
+            RenderSettings.fogEndDistance = mist ? 190f : 320f;
+            Camera cam = Camera.main;
+            if (cam != null) cam.backgroundColor = c;
+        }
+
         public static ParticleSystem CreateSnow(Transform camTransform)
         {
             GameObject go = new GameObject("WS_Snow");

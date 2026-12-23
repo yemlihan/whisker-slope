@@ -36,6 +36,7 @@ namespace WhiskerSlope.Track
         {
             ClearAll();
             lv = level;
+            WorldDressing.ApplyFog(lv != null ? LevelCatalog.World(lv.index) : 0);
             if (lv != null && !lv.isMenu)
             {
                 finishObj = Art.SpawnFinish(lv.roadWidth);
@@ -144,7 +145,7 @@ namespace WhiskerSlope.Track
             {
                 bool room = lv.KindAt(ci) == SegKind.Room;
                 float hE = h0 + slope * len;
-                AddTilted(ch, room ? "blk_floor" : "blk_road", 0f, rw, 0.2f, -0.1f, zs, len, h0, hE);
+                AddTilted(ch, room ? "blk_floor" : (LevelCatalog.World(lv.index) == 1 ? "blk_walk1" : "blk_road"), 0f, rw, 0.2f, -0.1f, zs, len, h0, hE);
                 if (!room)
                 {
                     bool green = WhiskerSlope.Gameplay.LevelCatalog.World(lv.index) == 1;      // summer mountain: grass instead of snow

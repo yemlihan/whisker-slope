@@ -54,6 +54,8 @@ namespace WhiskerSlope.EditorTools
 
         static void Run(BuildPlayerOptions opts)
         {
+            if (!Application.isBatchMode && UnityEditor.SceneManagement.EditorSceneManager.GetActiveScene().isDirty)
+                UnityEditor.SceneManagement.EditorSceneManager.NewScene(UnityEditor.SceneManagement.NewSceneSetup.DefaultGameObjects, UnityEditor.SceneManagement.NewSceneMode.Single);   // drop unsaved play-mode leftovers so no save prompt blocks unattended builds
             BuildReport report = BuildPipeline.BuildPlayer(opts);
             BuildSummary sum = report.summary;
             Debug.Log("[WhiskerSlope] Build result: " + sum.result + ", size " + sum.totalSize + " bytes, errors " + sum.totalErrors);

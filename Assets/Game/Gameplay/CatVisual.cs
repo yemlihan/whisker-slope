@@ -133,18 +133,22 @@ namespace WhiskerSlope.Gameplay
             for (int i = 0; i < scarf.Count; i++) scarf[i].sharedMaterial = Art.Mat(sc);
         }
 
+        int catCount;
+
         void RefreshRenderers()
         {
             body.Clear();
             Renderer[] a = CatRoot.GetComponentsInChildren<Renderer>(true);
             for (int i = 0; i < a.Length; i++) body.Add(a[i]);
+            catCount = body.Count;
             Renderer[] b = trayHolder.GetComponentsInChildren<Renderer>(true);
             for (int i = 0; i < b.Length; i++) body.Add(b[i]);
         }
 
         public void SetBodyVisible(bool v)
         {
-            for (int i = 0; i < body.Count; i++) if (body[i] != null) body[i].enabled = v;
+            // only the cat blinks; the tray always stays visible
+            for (int i = 0; i < body.Count; i++) if (body[i] != null) body[i].enabled = (i >= catCount) || v;
         }
 
         public void SetShield(bool on) { if (shieldDisc.activeSelf != on) shieldDisc.SetActive(on); }

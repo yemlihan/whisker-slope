@@ -486,7 +486,7 @@ namespace WhiskerSlope.Gameplay
 
         void ApplyTransform(float dt, float lat, bool sliding)
         {
-            transform.position = WorldPos();
+            transform.position = WorldPos() + Vector3.up * 0.1f;      // lifted a hair so the thin tray never sinks into the ground when it tilts
             transform.rotation = Quaternion.Euler(0f, lv != null ? lv.YawAt(z) : 0f, 0f);
             if (vis == null) return;
             float k = 1f - Mathf.Exp(-12f * dt);

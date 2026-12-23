@@ -220,6 +220,28 @@ namespace WhiskerSlope.Gameplay
         }
 
         // ---------- spawning ----------
+        static Material grassMat;
+        /// The pack's grass uses an HDRP shader (renders white in URP): swap in our own cutout material.
+        static void GrassFix(GameObject g)
+        {
+            if (grassMat == null)
+            {
+                Shader sh = Shader.Find("Whisker Slope/GrassCutout");
+                Texture2D t = Resources.Load<Texture2D>("Art/Tex/GrassBlade");
+                if (sh == null || t == null) return;
+                grassMat = new Material(sh);
+                grassMat.SetTexture("_MainTex", t);
+                grassMat.SetColor("_BaseColor", new Color(0.62f, 0.9f, 0.38f, 1f));
+            }
+            Renderer[] rs = g.GetComponentsInChildren<Renderer>(true);
+            for (int i = 0; i < rs.Length; i++)
+            {
+                Material[] ms = new Material[rs[i].sharedMaterials.Length];
+                for (int j = 0; j < ms.Length; j++) ms[j] = grassMat;
+                rs[i].sharedMaterials = ms;
+            }
+        }
+
         public static GameObject Spawn(string kind)
         {
             ArtRegistry reg = Registry;
@@ -233,6 +255,7 @@ namespace WhiskerSlope.Gameplay
                     MakeDoubleSided(g);
                     return Recentered(g, kind);
                 }
+                if (kind.StartsWith("wg_")) GrassFix(g);
                 return g;
             }
             GameObject root = new GameObject(kind);

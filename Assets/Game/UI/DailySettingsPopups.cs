@@ -248,11 +248,11 @@ namespace WhiskerSlope.UI
             RefreshLangs();
 
             // bottom buttons
-            var priv = GlossyButton.Create(card, "Privacy", BtnColor.Blue, "settings.privacy", 250, 84, 26, null, () => Application.OpenURL("https://example.com/privacy"), false); // TODO: real privacy policy URL
+            var priv = GlossyButton.Create(card, "Privacy", BtnColor.Blue, "settings.privacy", 250, 84, 26, null, () => Application.OpenURL("https://canary-ocelot-737.notion.site/Whisker-Slope-Privacy-Policy-Gizlilik-Politikas-43fffd4c9ecd819bad45e4fa295bb36f"), false);
             UIB.At(priv.GetComponent<RectTransform>(), 0.5f, 0f, -295, 50, 250, 84);
             var rest = GlossyButton.Create(card, "Restore", BtnColor.Orange, "settings.restore", 330, 84, 26, null, DoRestore, false);
             UIB.At(rest.GetComponent<RectTransform>(), 0.5f, 0f, 0, 50, 330, 84);
-            var sup = GlossyButton.Create(card, "Support", BtnColor.Blue, "settings.support", 250, 84, 26, null, () => Application.OpenURL("https://example.com/support"), false); // TODO: real support URL
+            var sup = GlossyButton.Create(card, "Support", BtnColor.Blue, "settings.support", 250, 84, 26, null, () => Application.OpenURL("https://canary-ocelot-737.notion.site/Whisker-Slope-Support-Destek-43fffd4c9ecd812690a6e43bcebb2032"), false);
             UIB.At(sup.GetComponent<RectTransform>(), 0.5f, 0f, 295, 50, 250, 84);
         }
 

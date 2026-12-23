@@ -25,12 +25,13 @@ for i in infos:
     g=api("GET","/v1/appInfos/%s/ageRatingDeclaration"%iid)
     if g.status_code!=200: out.append("age get %s %s"%(g.status_code,err(g))); continue
     d=g.json()["data"]; cur=d["attributes"]
-    attrs={}
-    for k,v in cur.items():
-        if k.startswith("ageRatingOverride") or k in ("kidsAgeBand",): continue
-        if isinstance(v,bool): attrs[k]=False
-        elif v in ("NONE","INFREQUENT_OR_MILD","FREQUENT_OR_INTENSE","INFREQUENT","FREQUENT"): attrs[k]="NONE"
-    out.append("age keys "+",".join(sorted(cur.keys()))[:500])
+    ENUM=["alcoholTobaccoOrDrugUseOrReferences","contests","gamblingSimulated","gunsOrOtherWeapons","horrorOrFearThemes","matureOrSuggestiveThemes","medicalOrTreatmentInformation","profanityOrCrudeHumor","sexualContentGraphicAndNudity","sexualContentOrNudity","violenceCartoonOrFantasy","violenceRealistic","violenceRealisticProlongedGraphicOrSadistic"]
+    BOOL=["gambling","healthOrWellnessTopics","lootBox","messagingAndChat","parentalControls","ageAssurance","unrestrictedWebAccess","userGeneratedContent","sharedLocation"]
+    attrs={k:"NONE" for k in ENUM if k in cur}
+    attrs.update({k:False for k in BOOL if k in cur})
+    if "advertising" in cur: attrs["advertising"]=True
+    miss=[k for k,v in cur.items() if v is None and k not in attrs and not k.startswith(("ageRatingOverride","koreaAge","gracRating","developerAge","kidsAge"))]
+    out.append("unset "+",".join(miss))
     r=api("PATCH","/v1/ageRatingDeclarations/"+d["id"],{"data":{"type":"ageRatingDeclarations","id":d["id"],"attributes":attrs}})
     out.append("age %s %s keys=%d"%(r.status_code,"" if r.status_code<300 else err(r),len(attrs)))
     if r.status_code<300: out.append("rating "+str(r.json()["data"]["attributes"].get("appStoreAgeRating")))

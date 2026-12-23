@@ -2,6 +2,10 @@
 import os, sys, json, time
 import jwt, requests
 
+def _warn(m): print("::warning::" + m)
+_miss = [k for k in ("ASC_KEY_ID", "ASC_ISSUER_ID", "ASC_KEY_CONTENT") if not os.environ.get(k)]
+if _miss:
+    _warn("missing/empty secrets: " + ",".join(_miss)); sys.exit(1)
 KEY_ID = os.environ["ASC_KEY_ID"]; ISSUER = os.environ["ASC_ISSUER_ID"]; KEY = os.environ["ASC_KEY_CONTENT"]
 if "BEGIN" not in KEY:
     import base64
@@ -27,7 +31,10 @@ def fail_text(r):
     try: return "; ".join(e.get("detail", e.get("title", "")) for e in r.json().get("errors", []))[:300]
     except Exception: return r.text[:200]
 
-r = api("GET", "/v1/apps", params={"filter[bundleId]": cfg["bundleId"]})
+try:
+    r = api("GET", "/v1/apps", params={"filter[bundleId]": cfg["bundleId"]})
+except Exception as e:
+    _warn("api call crashed: %s: %s" % (type(e).__name__, str(e)[:150])); sys.exit(1)
 if r.status_code != 200 or not r.json().get("data"):
     err("app lookup failed %s %s" % (r.status_code, fail_text(r))); sys.exit(1)
 app_id = r.json()["data"][0]["id"]

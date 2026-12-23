@@ -11,6 +11,7 @@ Shader "Whisker Slope/VertexLit"
         Pass
         {
             Name "ForwardLit"
+            Cull Off
             Tags { "LightMode"="UniversalForward" }
             HLSLPROGRAM
             #pragma vertex vert

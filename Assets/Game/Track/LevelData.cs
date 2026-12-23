@@ -181,7 +181,7 @@ namespace WhiskerSlope.Gameplay
         }
 
         public static string NameKey(int i) { return "game.level_name." + Mathf.Clamp(i, 0, Count - 1); }
-        public static int World(int i) { return Mathf.Clamp(i / 10, 0, 3); }   // a new world every 10 levels (0 city, 1 summer mountain, 2 snow mountain, 3 bathroom/sewer/seaside); art for 1+ comes later
+        public static int World(int i) { int w = Mathf.Clamp(i / 10, 0, 3); return w == 0 ? 1 : (w == 1 ? 0 : w); }   // a new world every 10 levels; the first 10 levels use the bright summer mountain art, then the city (art ids: 0 city, 1 summer mountain, 2 snow mountain, 3 bathroom/sewer/seaside); art for 1+ comes later
         public static bool IsHard(int i) { return i == 9 || i == 14 || i == 19; }
 
         public static LevelData Menu

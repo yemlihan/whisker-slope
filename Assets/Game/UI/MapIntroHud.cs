@@ -24,7 +24,7 @@ namespace WhiskerSlope.UI
 
         protected override void Build()
         {
-            bg = UIB.GradientBg(Rt, SkyTop[0], SkyBot[0], 1f);
+            bg = UIB.GradientBg(Rt, SkyTop[1], SkyBot[1], 1f);
 
             scroll = UIB.Scroll(Safe, "Scroll", true);
             var srt = scroll.GetComponent<RectTransform>();
@@ -61,9 +61,10 @@ namespace WhiskerSlope.UI
         void SetWorld(int w)
         {
             w = Mathf.Clamp(w, 0, 3);
-            bg.sprite = UISprites.Gradient(SkyTop[w], SkyBot[w]);
+            int a = WhiskerSlope.Gameplay.LevelCatalog.World(w * 10);      // art / colour id of this world (first world = summer mountain)
+            bg.sprite = UISprites.Gradient(SkyTop[a], SkyBot[a]);
             worldTxt.text = Services.T("map.world").Replace("1", (w + 1).ToString());
-            nameTxt.text = Services.T("map.w" + w);
+            nameTxt.text = Services.T("map.w" + a);
         }
 
         /// A thick road segment between two points (content space, anchored top-centre).
@@ -141,7 +142,7 @@ namespace WhiskerSlope.UI
                 var ban = UIB.Img(content, "WorldBanner", UISprites.Pill(null, new Color(1f, 0.72f, 0.25f, 1f), new Color(0.93f, 0.50f, 0.12f, 1f), new Color(0.55f, 0.28f, 0.08f, 1f)), Color.white, false);
                 UIB.At(ban.rectTransform, 0.5f, 1f, 0, -(contentH - y), 560, 96);
                 ban.rectTransform.pivot = new Vector2(0.5f, 0.5f);
-                var tt = UIB.Txt(ban.transform, "T", Services.T("map.w" + w), UIType.Label + 6, Color.white, TextAnchor.MiddleCenter, true);
+                var tt = UIB.Txt(ban.transform, "T", Services.T("map.w" + WhiskerSlope.Gameplay.LevelCatalog.World(w * 10)), UIType.Label + 6, Color.white, TextAnchor.MiddleCenter, true);
                 UIB.Stretch(tt.rectTransform);
                 built.Add(ban.gameObject);
             }

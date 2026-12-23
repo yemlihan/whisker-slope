@@ -53,11 +53,26 @@ namespace WhiskerSlope.Core
                 return Sine(n[k], t) * Env(t - k * 0.14f, k == 3 ? 0.5f : 0.14f, 0.004f) * 0.45f;
             });
             clips["reward"] = Make(0.5f, t => Sine(1046f + 600f * t, t) * Env(t, 0.5f, 0.004f) * 0.45f);
+            clips["jump"] = Make(0.28f, t => Sine(260f + 900f * t - 1400f * t * t, t) * Env(t, 0.28f, 0.004f) * 0.5f + Sine(520f + 1800f * t - 2800f * t * t, t) * Env(t, 0.28f, 0.004f) * 0.18f);
+            clips["fall"] = Make(0.7f, t => (Sine(1100f - 1500f * t, t) * 0.4f + Noise(t) * 0.06f) * Env(t, 0.7f, 0.01f));
+            clips["meow"] = Make(0.5f, t =>
+            {
+                float f0 = 520f + 380f * Mathf.Sin(Mathf.PI * Mathf.Min(1f, t / 0.5f)) - 120f * t;
+                float v = Sine(f0, t) + 0.5f * Sine(2f * f0, t) + 0.35f * Sine(3f * f0 + 200f * Mathf.Sin(t * 30f), t);
+                return v * 0.28f * Mathf.Sin(Mathf.PI * t / 0.5f);
+            });
+            clips["yay"] = Make(0.45f, t =>
+            {
+                float[] n = { 784f, 988f, 1175f };
+                int k = Mathf.Min(2, (int)(t / 0.11f));
+                return (Sine(n[k], t) + 0.3f * Sine(n[k] * 2f, t)) * Env(t - k * 0.11f, k == 2 ? 0.25f : 0.11f, 0.004f) * 0.35f;
+            });
+            clips["oops"] = Make(0.5f, t => (Sine(420f - 330f * t, t) * 0.5f + Sine(210f - 160f * t, t) * 0.4f) * Env(t, 0.5f, 0.006f));
             clips["error"] = Make(0.2f, t => Sine(180f, t) * Env(t, 0.2f, 0.004f) * 0.5f);
 
             WhiskerSlope.UI.GlossyButton.ClickSound += () => Play("click");
             GameEvents.CoinCollected += _ => Play("coin");
-            GameEvents.PlayerCrashed += _ => { Play("crash"); Buzz(); };
+            GameEvents.PlayerCrashed += _ => { Play("crash"); Play("oops"); Buzz(); };
             GameEvents.LevelCompleted += _ => Play("win");
             GameEvents.TurboActiveChanged += on => { if (on) Play("turbo"); };
         }
@@ -67,8 +82,8 @@ namespace WhiskerSlope.Core
             if (music == null || music.clip == null) return;
             bool on = Services.Save != null && Services.Save.Data != null && Services.Save.Data.musicOn;
             bool playing = Services.Flow != null && Services.Flow.IsPlaying;
-            float target = !on ? 0f : (playing ? 0.07f : 0.16f);   // soft in the menu, even softer while playing
-            musicVol = Mathf.MoveTowards(musicVol, target, Time.unscaledDeltaTime * 0.15f);
+            float target = (!on || playing) ? 0f : 0.16f;   // menu music only; it stops when the run starts
+            musicVol = Mathf.MoveTowards(musicVol, target, Time.unscaledDeltaTime * (target > musicVol ? 0.15f : 0.9f));
             music.volume = musicVol;
             if (musicVol > 0.001f && !music.isPlaying) music.Play();
             else if (musicVol <= 0.001f && music.isPlaying) music.Pause();

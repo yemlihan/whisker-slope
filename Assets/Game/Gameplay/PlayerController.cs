@@ -236,13 +236,14 @@ namespace WhiskerSlope.Gameplay
                 SetCharge(charge + AirChargePerSec * dt);
                 if (inVoid)
                 {
-                    if (y < lv.FallY(z)) { stalled = true; DoCrash(true); return; }      // fell into the gap
+                    if (y < lv.FallY(z)) { stalled = true; Sfx.Play("fall"); DoCrash(true); return; }      // fell into the gap
                 }
                 else if (y <= gnd)
                 {
                     float pen = gnd - y;
                     y = gnd; vy = 0f; grounded = true; squash = 1f;
                     Sfx.Play("land");
+                    if (airNow > 1.0f) Sfx.Play("yay");
                     if (airNow > 0f) { airNow = 0f; GameEvents.RaiseAirTime(-1f); }
                     if (pen > 1.2f && !dying && invuln <= 0f)
                     {
@@ -280,7 +281,7 @@ namespace WhiskerSlope.Gameplay
                             if (t >= 0.85f)
                             {
                                 speed = Mathf.Min(MaxSpeed, speed + RampBoost * powerMul);
-                                Sfx.Play("whoosh");
+                                Sfx.Play("whoosh"); Sfx.Play("jump");
                                 Launch(RampLaunchVy);                  // fixed kick: the flight arc is the same every time, so the coins can sit on it
                                 rampCd = 0.4f; rampY = 0f;
                                 squash = -1f;

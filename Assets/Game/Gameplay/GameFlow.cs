@@ -190,6 +190,7 @@ namespace WhiskerSlope.Gameplay
                 WhiskerSlope.UI.TutorialOverlay.Show(currentLevel, delegate { if (state == State.Tutorial) BeginRun(); });
                 return;
             }
+            WhiskerSlope.Core.Sfx.Play("meow");
             bool sh = StartWithShield;
             StartWithShield = false;
             player.BeginRun(level, sh);

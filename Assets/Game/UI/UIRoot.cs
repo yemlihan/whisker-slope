@@ -162,6 +162,7 @@ namespace WhiskerSlope.UI
                 s.gameObject.SetActive(true);
                 s.transform.SetAsLastSibling();
                 s.OnShow();
+                if (Services.Analytics != null) Services.Analytics.Event(WhiskerSlope.Analytics.AnalyticsEvents.ScreenView, ("screen", typeof(T).Name));
             }
             s.Refresh();
             return (T)s;
@@ -170,7 +171,7 @@ namespace WhiskerSlope.UI
         public bool IsCurrent<T>() where T : ScreenBase { return current != null && current.GetType() == typeof(T); }
 
         // ---------- popups ----------
-        internal void RegisterPopup(PopupBase p) { popups.Add(p); }
+        internal void RegisterPopup(PopupBase p) { popups.Add(p); if (Services.Analytics != null) Services.Analytics.Event(WhiskerSlope.Analytics.AnalyticsEvents.PopupView, ("popup", p.GetType().Name)); }
         internal void UnregisterPopup(PopupBase p) { popups.Remove(p); }
         public bool HasPopup<T>() where T : PopupBase
         {

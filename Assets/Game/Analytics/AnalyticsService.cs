@@ -15,13 +15,67 @@ namespace WhiskerSlope.Analytics
         public const string CurrencyEarn = "currency_earn";
         public const string CurrencySpend = "currency_spend";
         public const string TutorialStep = "tutorial_step";
+        public const string SessionStart = "session_start";
+        public const string ScreenView = "screen_view";
+        public const string PopupView = "popup_view";
+        public const string Tap = "tap";
     }
 
+    /// Own, minimal analytics: events are queued and sent as one JSON batch to Endpoint (empty = nothing is sent).
     public sealed class AnalyticsService : IAnalytics
     {
+        /// Set to the URL of your own collector (e.g. an Apps Script / worker URL). Empty keeps events on the device only.
+        public const string Endpoint = "";
+        static readonly System.Collections.Generic.List<string> queue = new System.Collections.Generic.List<string>();
+        static string deviceId;
+        static float t0;
+
+        static string Esc(string v)
+        {
+            if (v == null) return "";
+            return v.Replace("\\", "\\\\").Replace("\"", "\\\"").Replace("\n", " ");
+        }
+
+        static string DeviceId()
+        {
+            if (deviceId == null)
+            {
+                deviceId = PlayerPrefs.GetString("ws_aid", "");
+                if (deviceId.Length == 0) { deviceId = System.Guid.NewGuid().ToString("N"); PlayerPrefs.SetString("ws_aid", deviceId); }
+            }
+            return deviceId;
+        }
+
+        static void Enqueue(string name, (string key, object value)[] parameters)
+        {
+            if (Endpoint.Length == 0) return;
+            if (queue.Count > 500) queue.RemoveRange(0, 100);
+            var sb = new StringBuilder("{\"e\":\"").Append(Esc(name)).Append("\",\"t\":").Append(System.DateTimeOffset.UtcNow.ToUnixTimeSeconds());
+            if (parameters != null)
+                for (int i = 0; i < parameters.Length; i++)
+                    sb.Append(",\"").Append(Esc(parameters[i].key)).Append("\":\"").Append(Esc(parameters[i].value == null ? "" : parameters[i].value.ToString())).Append('"');
+            queue.Add(sb.Append('}').ToString());
+        }
+
+        public static System.Collections.IEnumerator Flush()
+        {
+            if (Endpoint.Length == 0 || queue.Count == 0) yield break;
+            string batch = "{\"id\":\"" + DeviceId() + "\",\"app\":\"" + Esc(Application.version) + "\",\"os\":\"" + Esc(Application.platform.ToString()) + "\",\"lang\":\"" + Esc(Application.systemLanguage.ToString()) + "\",\"events\":[" + string.Join(",", queue) + "]}";
+            int n = queue.Count;
+            using (var req = new UnityEngine.Networking.UnityWebRequest(Endpoint, "POST"))
+            {
+                req.uploadHandler = new UnityEngine.Networking.UploadHandlerRaw(Encoding.UTF8.GetBytes(batch));
+                req.SetRequestHeader("Content-Type", "text/plain");
+                req.timeout = 15;
+                yield return req.SendWebRequest();
+                if (req.result == UnityEngine.Networking.UnityWebRequest.Result.Success) queue.RemoveRange(0, Mathf.Min(n, queue.Count));
+            }
+        }
+
         public void Event(string name, params (string key, object value)[] parameters)
         {
             if (string.IsNullOrEmpty(name)) return;
+            Enqueue(name, parameters);
 #if WS_FIREBASE
             // Real SDK (needs Firebase Analytics package + google-services files):
             // var list = new System.Collections.Generic.List<Firebase.Analytics.Parameter>();
@@ -51,6 +105,15 @@ namespace WhiskerSlope.Analytics
     {
         private void OnEnable() { GameEvents.LevelStarted += OnLevelStarted; }
         private void OnDisable() { GameEvents.LevelStarted -= OnLevelStarted; }
+        private float nextFlush = 30f;
+        private void Start() { if (Services.Analytics != null) Services.Analytics.Event(AnalyticsEvents.SessionStart); }
+        private void Update()
+        {
+            if (Time.unscaledTime < nextFlush) return;
+            nextFlush = Time.unscaledTime + 30f;
+            StartCoroutine(AnalyticsService.Flush());
+        }
+        private void OnApplicationPause(bool paused) { if (paused) StartCoroutine(AnalyticsService.Flush()); }
         private static void OnLevelStarted(int level)
         {
             if (Services.Analytics != null) Services.Analytics.Event(AnalyticsEvents.LevelStart, ("level", level));

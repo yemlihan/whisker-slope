@@ -338,6 +338,13 @@ namespace WhiskerSlope.UI
         {
             if (!interactable) return;
             if (ClickSound != null) ClickSound();
+            if (Services.Analytics != null)
+            {
+                var pop = GetComponentInParent<PopupBase>();
+                var scr = GetComponentInParent<ScreenBase>();
+                string where = pop != null ? pop.GetType().Name : (scr != null ? scr.GetType().Name : "hud");
+                Services.Analytics.Event(WhiskerSlope.Analytics.AnalyticsEvents.Tap, ("button", gameObject.name), ("screen", where));
+            }
             if (OnClick != null) OnClick();
         }
     }

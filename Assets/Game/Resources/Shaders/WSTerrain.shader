@@ -42,7 +42,7 @@ Shader "Whisker Slope/Terrain"
                 half3 an = abs(normalize(i.nrm));
                 float2 uvp = (an.y >= an.x && an.y >= an.z) ? i.wp.xz : (an.x > an.z ? i.wp.zy : i.wp.xy);      // vertical faces use their own projection (no stretched streaks)
                 float2 uv = uvp * 0.16;
-                half3 g = SAMPLE_TEXTURE2D(_Grass, sampler_Grass, uv).rgb * SAMPLE_TEXTURE2D(_Grass, sampler_Grass, uv * 0.21 + 0.37).rgb * 2.0h;
+                half3 g = lerp(SAMPLE_TEXTURE2D(_Grass, sampler_Grass, uv).rgb, SAMPLE_TEXTURE2D_LOD(_Grass, sampler_Grass, uv, 5.0).rgb, 0.7h) * SAMPLE_TEXTURE2D(_Grass, sampler_Grass, uv * 0.21 + 0.37).rgb * 2.0h;
                 half3 m = SAMPLE_TEXTURE2D(_Mud, sampler_Mud, uv * 0.8).rgb * SAMPLE_TEXTURE2D(_Mud, sampler_Mud, uv * 0.17 + 0.11).rgb * 2.0h;
                 half3 vc = i.col.rgb;
                 half mudW = saturate((vc.r - vc.g) * 5.0h);

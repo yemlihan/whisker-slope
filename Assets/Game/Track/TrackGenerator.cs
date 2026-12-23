@@ -246,6 +246,7 @@ namespace WhiskerSlope.Track
             string[] mrocks = (p.kind == "wall" && LevelCatalog.World(lv.index) == 1) ? WorldArt.RocksOf(1) : null;
             if (mrocks != null)
             {
+                sx = Mathf.Min(sx, 6f); sz = Mathf.Min(sz, 6f);
                 int nx = Mathf.Max(1, Mathf.RoundToInt(sx / 4.2f)), nz = Mathf.Max(1, Mathf.RoundToInt(sz / 4.2f));
                 System.Random rr = new System.Random((int)(ch.z0 * 7f + p.z * 13f + p.x * 31f));
                 for (int ix = 0; ix < nx; ix++)

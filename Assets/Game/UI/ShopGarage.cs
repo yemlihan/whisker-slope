@@ -142,6 +142,8 @@ namespace WhiskerSlope.UI
             UIB.At(coins.GetComponent<RectTransform>(), 0f, 1f, 30, -170, 300, 84);
             var gems = CounterPill.Create(Safe, "Gems", "gem", 260, 84, true);
             UIB.At(gems.GetComponent<RectTransform>(), 0f, 1f, 350, -170, 260, 84);
+            GlossyButton.Attach(coins.GetComponent<Image>(), () => { tab = TabId.Coins; Refresh(); });
+            GlossyButton.Attach(gems.GetComponent<Image>(), () => { tab = TabId.Gems; Refresh(); });
 
             string[] keys = { "shop.tab_gems", "shop.tab_coins", "shop.tab_packs", "shop.tab_costumes" };
             float tw = 245f;

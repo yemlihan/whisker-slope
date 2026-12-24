@@ -295,8 +295,17 @@ namespace WhiskerSlope.Gameplay
             int stanza = 0;
             while (c.Count < target)
             {
-                bool window = i >= 2 && World(i) == 0 && stanza % 4 == 3;   // house windows only make sense in the city world
-                if (window)
+                bool special = i >= 2 && stanza % 4 == 3;
+                bool window = special && World(i) == 0;     // house windows only make sense in the city world
+                bool ravine = special && World(i) == 1;     // forest: ramp, then a long jump over a ravine
+                if (ravine)
+                {
+                    Valley(c, rng, allowed, 1, breath);
+                    Add(c, SegKind.Slope, -0.04f, ChunkPattern.RampAtEnd, 0f, 0f);
+                    Add(c, SegKind.Gap, -0.30f, ChunkPattern.Empty, Mathf.Lerp(9f, 13f, t), -(3f + rng.Next(2)));
+                    Run(c, rng, allowed, 2, -0.16f, breath);
+                }
+                else if (window)
                 {
                     Valley(c, rng, allowed, 1, breath);
                     float gapIn = Mathf.Lerp(12f, 20f, t);

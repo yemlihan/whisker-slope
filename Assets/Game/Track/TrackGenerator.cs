@@ -246,7 +246,7 @@ namespace WhiskerSlope.Track
             string[] mrocks = (p.kind == "wall" && LevelCatalog.World(lv.index) == 1) ? WorldArt.RocksOf(1) : null;
             if (mrocks != null)
             {
-                sx = Mathf.Min(sx, 6f); sz = Mathf.Min(sz, 6f);
+                if (sz < 3f) sx = Mathf.Min(sx, 6f);
                 int nx = Mathf.Max(1, Mathf.RoundToInt(sx / 4.2f)), nz = Mathf.Max(1, Mathf.RoundToInt(sz / 4.2f));
                 System.Random rr = new System.Random((int)(ch.z0 * 7f + p.z * 13f + p.x * 31f));
                 for (int ix = 0; ix < nx; ix++)
@@ -270,6 +270,7 @@ namespace WhiskerSlope.Track
             t.rotation = Quaternion.Euler(0f, lv.YawAt(ch.z0 + p.z), 0f) * Quaternion.Euler(pitch, 0f, 0f) * Quaternion.Euler(0f, p.yaw, 0f);
             Vector3 half = info.half;
             if (info.scalable) { t.localScale = new Vector3(sx, 1f, sz); half.x *= sx; half.z *= sz; }
+            if (mrocks != null) { half.x *= 0.7f; half.z = Mathf.Min(half.z * 0.8f, 0.5f * Mathf.Max(1f, sz / 4f)); }   // boulders look smaller than the wall box: hit only when really touching
             else t.localScale = Vector3.one;
             o.kind = (p.decor || forceDecor) ? ObstacleKind.Decor : info.type;
             o.collected = false;

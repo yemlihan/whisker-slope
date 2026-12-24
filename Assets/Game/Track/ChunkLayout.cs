@@ -303,8 +303,17 @@ namespace WhiskerSlope.Track
                             }
                         }
                     }
+                    if (wt != null && lush)
+                    {
+                        // forest: a tree line close to the road (the track winds between trunks), then denser woods behind it
+                        for (int k = 0; k < 5; k++)
+                        {
+                            float d = R(rng, 1.6f, 6.5f), z = (k + R(rng, 0.1f, 0.9f)) * (ChunkLen / 5f);
+                            if (rng.NextDouble() < 0.8) Add(l, wt[rng.Next(wt.Length)], side * (rh + d), z, Terrain.Disp(side, d, zb + z) - 0.15f, 1f, 1f, R(rng, 0f, 360f), true);
+                        }
+                    }
                     if (wt != null)
-                        for (int k = 0; k < (lush ? 5 : 4); k++)
+                        for (int k = 0; k < (lush ? 7 : 4); k++)
                             if (rng.NextDouble() < 0.9)
                             {
                                 float d = R(rng, 3f, 32f), z = R(rng, 1f, 23f);

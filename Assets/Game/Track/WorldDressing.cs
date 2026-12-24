@@ -42,6 +42,7 @@ namespace WhiskerSlope.Track
             RenderSettings.fogColor = c;
             RenderSettings.fogStartDistance = mist ? 25f : 130f;
             RenderSettings.fogEndDistance = mist ? 190f : 320f;
+            RenderSettings.ambientLight = mist ? new Color(0.66f, 0.75f, 0.68f, 1f) : new Color(0.80f, 0.82f, 0.88f, 1f);   // greener, softer light under the canopy
             Camera cam = Camera.main;
             if (cam != null) cam.backgroundColor = c;
         }

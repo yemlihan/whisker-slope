@@ -294,7 +294,7 @@ namespace WhiskerSlope.Track
                         bb = new Bounds(); bool first = true;
                         for (int ri = 0; ri < rs.Length; ri++) { if (first) { bb = rs[ri].bounds; first = false; } else bb.Encapsulate(rs[ri].bounds); }
                     }
-                    Vector3 ex = bb.extents; ex.x *= 0.78f; ex.z *= 0.78f; ex.y *= 0.9f;
+                    Vector3 ex = bb.extents; ex.x *= 0.9f; ex.z *= 0.9f; ex.y *= 0.95f;
                     o.kind = ObstacleKind.Solid;
                     o.SetBox(bb.center, ex);
                     ch.colliders.Add(o);

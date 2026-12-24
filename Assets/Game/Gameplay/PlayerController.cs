@@ -227,10 +227,11 @@ namespace WhiskerSlope.Gameplay
             // lateral
             float half = lv.roadWidth * 0.5f - 0.5f;
             targetX = Mathf.Clamp(targetX, -half, half);
-            targetX = Mathf.Clamp(targetX, x - MaxLead, x + MaxLead);   // target never runs far ahead of the cat
+            float wk = Mathf.Max(1f, lv.roadWidth / 11f);   // wide meadow roads: the cat reaches further and moves faster sideways
+            targetX = Mathf.Clamp(targetX, x - MaxLead * wk, x + MaxLead * wk);   // target never runs far ahead of the cat
             if (Mathf.Abs(knockVx) > 0.05f) { targetX = x + knockVx * 0.14f; knockVx *= Mathf.Exp(-2.2f * dt); } else knockVx = 0f;
             float prevX = x;
-            x = Mathf.SmoothDamp(x, targetX, ref xVel, 0.11f, MaxLateralSpeed, dt);
+            x = Mathf.SmoothDamp(x, targetX, ref xVel, 0.11f, MaxLateralSpeed * wk, dt);
             x = Mathf.Clamp(x, -half, half);
 
             // vertical: the ground is the course profile, gaps are holes
@@ -550,7 +551,7 @@ namespace WhiskerSlope.Gameplay
             if (sv != null && sv.Data != null) sens = sv.Data.controlSensitivity;
             float mult = 0.55f + sens * 0.7f;
             // a full-width drag moves the cat about 0.8 road widths at default sensitivity
-            float mpp = (lv.roadWidth * 0.8f / Mathf.Max(1f, Screen.width)) * mult;
+            float mpp = (lv.roadWidth * (lv.roadWidth > 14f ? 1.05f : 0.8f) / Mathf.Max(1f, Screen.width)) * mult;
 
             Vector2 pos = Vector2.zero;
             bool began = false, held = false;

@@ -376,6 +376,8 @@ namespace WhiskerSlope.Gameplay
 
         public static ArtInfo Info(string kind)
         {
+            int us = kind.Length > 3 ? kind.LastIndexOf("_w") : -1;
+            if (us > 0 && us == kind.Length - 3 && char.IsDigit(kind[us + 2])) kind = kind.Substring(0, us);   // "car_w0" behaves like "car"
             if (kind.StartsWith("wb_")) return I(ObstacleKind.Decor, 5.5f, 5f, 4f, 0f, false);
             switch (kind)
             {

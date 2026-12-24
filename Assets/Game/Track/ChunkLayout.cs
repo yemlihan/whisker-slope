@@ -32,6 +32,20 @@ namespace WhiskerSlope.Track
         {
             Add(l, "coin", x, z, y, 1f, 1f, 0f, false);
         }
+        static bool Has(string key) { var reg = WhiskerSlope.Gameplay.Art.Registry; return reg != null && reg.FindProp(key) != null; }
+        static readonly string[][] BoxLike = { null, new[] { "ws_sn2", "ws_sn3" }, new[] { "ws_sn1", "ws_sn2", "ws_sn3", "ws_sn4", "ws_sn5" }, new[] { "wi_toilet", "wi_sink", "wi_k_stool", "wi_cabinet" } };
+        static readonly string[][] CarLike = { null, new[] { "ws_sn2", "ws_sn3" }, new[] { "ws_sn1", "ws_sn4", "ws_sn5", "ws_sn2" }, new[] { "wi_tub", "wi_p_tub", "wi_cabinet", "wi_k_island" } };
+        /// kind ("box" = small solid, "car" = big solid) -> the prop that belongs in that world
+        static string ObstacleFor(int world, string kind, int n)
+        {
+            string custom = kind + "_w" + world;
+            if (Has(custom)) return custom;
+            string[][] src = kind == "car" ? CarLike : BoxLike;
+            if (world < 0 || world >= src.Length || src[world] == null) return kind;
+            int c = 0; string[] ok = new string[src[world].Length];
+            for (int i = 0; i < ok.Length; i++) if (Has(src[world][i])) ok[c++] = src[world][i];
+            return c == 0 ? kind : ok[n % c];
+        }
         static float R(System.Random r, float a, float b) { return a + (float)r.NextDouble() * (b - a); }
 
         public static int CountCoins(LevelData lv)
@@ -222,18 +236,17 @@ namespace WhiskerSlope.Track
                     break;
             }
 
-            // forest: tree stumps instead of cardboard boxes and parked cars
-            if (WhiskerSlope.Gameplay.LevelCatalog.World(lv.index) == 1 && WhiskerSlope.Gameplay.Art.Registry != null
-                && WhiskerSlope.Gameplay.Art.Registry.FindProp("ws_sn2") != null && WhiskerSlope.Gameplay.Art.Registry.FindProp("ws_sn3") != null)
+            // every world uses obstacles that make sense there (see ASSET_SLOTS.md); real 3D art drops in as "<slot>_w<world>"
+            int ow = WhiskerSlope.Gameplay.LevelCatalog.World(lv.index);
+            for (int k = start; k < l.Count; k++)
             {
-                for (int k = start; k < l.Count; k++)
-                {
-                    Placement q = l[k];
-                    if (q.kind != "box" && q.kind != "car") continue;
-                    q.kind = ((k + idx) & 1) == 0 ? "ws_sn2" : "ws_sn3";
-                    q.yaw = (k * 97 + idx * 31) % 360;
-                    l[k] = q;
-                }
+                Placement q = l[k];
+                if (q.kind != "box" && q.kind != "car") continue;
+                string nk = ObstacleFor(ow, q.kind, k + idx);
+                if (nk == q.kind) continue;
+                q.kind = nk;
+                q.yaw = (k * 97 + idx * 31) % 360;
+                l[k] = q;
             }
 
             // nothing floats over the void at the start of a gap chunk

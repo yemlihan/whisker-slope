@@ -277,7 +277,7 @@ namespace WhiskerSlope.Track
             if (info.scalable) { t.localScale = new Vector3(sx, 1f, sz); half.x *= sx; half.z *= sz; }
             else t.localScale = Vector3.one;   // (the invisible rock wall carries no collider: every boulder gets its own, measured from its real mesh)
             o.kind = (p.decor || forceDecor || mrocks != null) ? ObstacleKind.Decor : info.type;
-            if (!forceDecor && !p.decor && o.kind == ObstacleKind.Decor && p.kind.StartsWith("ws_sn")) { o.kind = ObstacleKind.Solid; half = new Vector3(0.5f, 0.5f, 0.5f); info.cy = 0.5f; }   // forest stumps are solid
+            if (!forceDecor && !p.decor && o.kind == ObstacleKind.Decor && (p.kind.StartsWith("ws_sn") || p.kind.StartsWith("wi_"))) { o.kind = ObstacleKind.Solid; half = new Vector3(0.5f, 0.5f, 0.5f); info.cy = 0.5f; }   // forest stumps are solid
             o.collected = false;
             if (wallRocks)
             {

@@ -421,9 +421,15 @@ namespace WhiskerSlope.Gameplay
             return new Vector3(pp.x * 0.75f, aheadGround + 1.2f + air * 0.85f, pp.z + 8f);
         }
 
+        bool pausedByApp;
         void OnApplicationPause(bool paused)
         {
-            if (paused && state == State.Playing) Pause();
+            if (paused && state == State.Playing) { Pause(); pausedByApp = true; }
+            else if (!paused && pausedByApp)
+            {
+                pausedByApp = false;
+                if (state == State.Paused) Resume();
+            }
         }
 
         void OnDestroy()

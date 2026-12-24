@@ -479,8 +479,8 @@ namespace WhiskerSlope.Gameplay
             vis.SetAnim("Cat_Idle4");
             crashT += dt;
             speed = Mathf.MoveTowards(speed, 0f, dt * 16f);
-            z += speed * dt;
-            float gf = FloorAt(z);
+            z = Mathf.Min(z + speed * dt, lv.FinishZ + 3f);
+            float gf = FloorAt(Mathf.Min(z, lv.FinishZ - 0.5f));
             if (!grounded)
             {
                 vy -= Gravity * dt; y += vy * dt;

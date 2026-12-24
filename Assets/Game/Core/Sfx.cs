@@ -11,6 +11,7 @@ namespace WhiskerSlope.Core
         const int Rate = 22050;
         static Sfx inst;
         readonly Dictionary<string, AudioClip> clips = new Dictionary<string, AudioClip>();
+        readonly Dictionary<string, AudioClip> custom = new Dictionary<string, AudioClip>();
         AudioSource[] voices;
         AudioSource music;
         float musicVol;
@@ -21,6 +22,7 @@ namespace WhiskerSlope.Core
             if (inst != null) return;
             var go = new GameObject("WhiskerSlope.Sfx");
             DontDestroyOnLoad(go);
+            try { var cfg = AudioSettings.GetConfiguration(); cfg.dspBufferSize = 256; AudioSettings.Reset(cfg); } catch (Exception) { }   // smallest audio buffer: sounds start right on the event
             inst = go.AddComponent<Sfx>();
             inst.Init();
         }
@@ -102,7 +104,8 @@ namespace WhiskerSlope.Core
             if (Services.Save != null && Services.Save.Data != null && !Services.Save.Data.soundOn) return;
             AudioClip c;
             if (!inst.clips.TryGetValue(key, out c)) return;
-            AudioClip custom = Resources.Load<AudioClip>("Sfx/" + key);   // optional recorded replacement
+            AudioClip custom;
+            if (!inst.custom.TryGetValue(key, out custom)) { custom = Resources.Load<AudioClip>("Sfx/" + key); inst.custom[key] = custom; }   // optional recorded replacement (looked up once, not on every play)
             AudioSource v = inst.voices[inst.next++ % inst.voices.Length];
             v.pitch = 1f;
             v.PlayOneShot(custom != null ? custom : c, 0.8f);

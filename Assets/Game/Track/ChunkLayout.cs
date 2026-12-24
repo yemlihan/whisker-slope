@@ -120,14 +120,14 @@ namespace WhiskerSlope.Track
                 case ChunkPattern.RampWithCoins:
                 {
                     float rx = R(rng, -hw * 0.5f, hw * 0.5f);
-                    float rs = 1.7f * Mathf.Max(1f, lv.roadWidth / 10.5f);      // ramps widen with the road so the gap stays easy to hit
+                    float rs = 1.7f;
                     Add(l, "ramp", rx, 6f, 0f, rs, 1f, 0f, false);
                     break;
                 }
                 case ChunkPattern.RampAtEnd:
                 {
                     float rx = R(rng, -hw * 0.4f, hw * 0.4f);
-                    Add(l, "ramp", rx, 19.2f, 0f, 2.0f * Mathf.Max(1f, lv.roadWidth / 10.5f), 1f, 0f, false);
+                    Add(l, "ramp", rx, 19.2f, 0f, 2.0f, 1f, 0f, false);
                     for (float zz = 3f; zz < 17f; zz += 3.2f) Coin(l, rx, zz, 0.7f);
                     break;
                 }

@@ -582,14 +582,6 @@ namespace WhiskerSlope.Gameplay
                 targetX += dxFrame * mpp;
                 lastPos = pos;
                 anchorT += dt;
-                // a long swipe keeps the cat gliding that way while the finger stays down; lifting or swiping back stops it
-                if (Mathf.Abs(dxFrame) > 1.5f)
-                {
-                    if (swipeAcc != 0f && Mathf.Sign(dxFrame) != Mathf.Sign(swipeAcc)) swipeAcc = 0f;
-                    swipeAcc += dxFrame; swipeIdle = 0f;
-                }
-                else swipeIdle += dt;
-                if (swipeIdle > 0.08f && Mathf.Abs(swipeAcc) > Screen.width * 0.12f) targetX += Mathf.Sign(swipeAcc) * 5f * mult * dt;
 
             }
 

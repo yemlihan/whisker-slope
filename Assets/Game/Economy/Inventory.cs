@@ -7,7 +7,7 @@ namespace WhiskerSlope.Economy
 {
     public sealed class Inventory : IInventory
     {
-        public static readonly int[] UpgradeCosts = { 300, 700, 1500, 3000 };   // coins for level 1..4
+        public static readonly int[] UpgradeCosts = { 400, 1000, 2400, 5500 };   // coins for level 1..4
 
         private readonly List<ShopItemDef> _items = new List<ShopItemDef>();
         public event Action OnChanged;

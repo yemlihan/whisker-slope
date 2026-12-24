@@ -12,12 +12,12 @@ namespace WhiskerSlope.Economy
 
         public static int Level(string id) { var inv = ServicesExt.Inventory; return inv != null ? inv.UpgradeLevel(id) : 0; }
         static float Costume(string id) { var inv = ServicesExt.Inventory; return inv != null && inv.EquippedCostume == id ? 1f : 0f; }
-        public static float GlideBonus { get { return Level(Glide) * 0.05f + Costume("cos_scarf_blue") * 0.03f + Costume("cos_goggles") * 0.04f; } }
-        public static float PowerBonus { get { return Level(Power) * 0.06f + Costume("cos_sunglasses") * 0.03f; } }
-        public static float IncomeMul { get { return 1f + Level(Income) * 0.15f + Costume("cos_chef") * 0.05f + Costume("cos_pirate") * 0.08f; } }
+        public static float GlideBonus { get { return Level(Glide) * 0.03f + Costume("cos_scarf_blue") * 0.03f + Costume("cos_goggles") * 0.04f; } }
+        public static float PowerBonus { get { return Level(Power) * 0.04f + Costume("cos_sunglasses") * 0.03f; } }
+        public static float IncomeMul { get { return 1f + Level(Income) * 0.10f + Costume("cos_chef") * 0.05f + Costume("cos_pirate") * 0.08f; } }
         public static float RocketSpeed { get { return Level(Rocket) * 1.5f; } }
 
-        static readonly int[] CoinCosts = { 250, 600, 1200, 2500 };
+        static readonly int[] CoinCosts = { 300, 800, 2000, 4800 };
         /// Coin cost of the next level for glide/power/income, -1 at max.
         public static int CoinCost(string id) { int l = Level(id); return l >= Max ? -1 : CoinCosts[l]; }
         public static bool BuyCoin(string id)

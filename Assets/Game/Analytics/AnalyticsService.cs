@@ -46,8 +46,52 @@ namespace WhiskerSlope.Analytics
             return deviceId;
         }
 
+        // ---- local stats: counters kept on the device only (Settings -> tap the title 7 times to read them) ----
+        static System.Collections.Generic.Dictionary<string, int> stats;
+        static int unsaved;
+        static void LoadStats()
+        {
+            stats = new System.Collections.Generic.Dictionary<string, int>();
+            foreach (string line in PlayerPrefs.GetString("ws_stats", "").Split('\n'))
+            {
+                int c = line.LastIndexOf('='); int n;
+                if (c > 0 && int.TryParse(line.Substring(c + 1), out n)) stats[line.Substring(0, c)] = n;
+            }
+        }
+        public static void SaveStats()
+        {
+            if (stats == null || unsaved == 0) return;
+            var sb = new StringBuilder();
+            foreach (var kv in stats) sb.Append(kv.Key).Append('=').Append(kv.Value).Append('\n');
+            PlayerPrefs.SetString("ws_stats", sb.ToString()); PlayerPrefs.Save(); unsaved = 0;
+        }
+        static void Count(string name, (string key, object value)[] parameters)
+        {
+            if (stats == null) LoadStats();
+            string k = name;
+            if (parameters != null)
+                for (int i = 0; i < parameters.Length; i++)
+                {
+                    string pk = parameters[i].key;
+                    if (pk == "level" || pk == "screen" || pk == "button" || pk == "product" || pk == "type" || pk == "step" || pk == "source") { k += "|" + pk + "=" + parameters[i].value; break; }
+                }
+            k = k.Replace("=", ":").Replace("\n", " ");
+            int v; stats.TryGetValue(k, out v); stats[k] = v + 1;
+            if (++unsaved >= 15) SaveStats();
+        }
+        public static string Report()
+        {
+            if (stats == null) LoadStats();
+            var list = new System.Collections.Generic.List<System.Collections.Generic.KeyValuePair<string, int>>(stats);
+            list.Sort((a, b) => b.Value.CompareTo(a.Value));
+            var sb = new StringBuilder();
+            for (int i = 0; i < list.Count && i < 34; i++) sb.Append(list[i].Value).Append("  ").Append(list[i].Key.Replace("|", "  ")).Append('\n');
+            return sb.Length == 0 ? "-" : sb.ToString();
+        }
+
         static void Enqueue(string name, (string key, object value)[] parameters)
         {
+            Count(name, parameters);
             if (Endpoint.Length == 0) return;
             if (queue.Count > 500) queue.RemoveRange(0, 100);
             var sb = new StringBuilder("{\"e\":\"").Append(Esc(name)).Append("\",\"t\":").Append(System.DateTimeOffset.UtcNow.ToUnixTimeSeconds());
@@ -113,7 +157,7 @@ namespace WhiskerSlope.Analytics
             nextFlush = Time.unscaledTime + 30f;
             StartCoroutine(AnalyticsService.Flush());
         }
-        private void OnApplicationPause(bool paused) { if (paused) StartCoroutine(AnalyticsService.Flush()); }
+        private void OnApplicationPause(bool paused) { if (paused) { AnalyticsService.SaveStats(); StartCoroutine(AnalyticsService.Flush()); } }
         private static void OnLevelStarted(int level)
         {
             if (Services.Analytics != null) Services.Analytics.Event(AnalyticsEvents.LevelStart, ("level", level));

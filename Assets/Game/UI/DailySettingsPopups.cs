@@ -176,6 +176,10 @@ namespace WhiskerSlope.UI
             var save = Services.Save != null ? Services.Save.Data : null;
             var title = UIB.Banner(card, "Title", "settings.title", 600, 120, UIC.Blue, UIType.H1);
             UIB.At(title.rectTransform, 0.5f, 1f, 0, 55, 600, 120);
+            title.raycastTarget = true;
+            int statTaps = 0;
+            var stb = title.gameObject.AddComponent<Button>(); stb.transition = Selectable.Transition.None;
+            stb.onClick.AddListener(() => { if (++statTaps >= 7) { statTaps = 0; ui.OpenPopup<StatsPopup>(); } });
             var close = GlossyButton.Create(card, "Close", BtnColor.Red, null, 100, 100, 40, "x", Close, false);
             UIB.At(close.GetComponent<RectTransform>(), 1f, 1f, 10, 30, 100, 100);
 

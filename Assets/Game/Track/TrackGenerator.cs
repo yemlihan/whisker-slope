@@ -270,7 +270,7 @@ namespace WhiskerSlope.Track
             t.rotation = Quaternion.Euler(0f, lv.YawAt(ch.z0 + p.z), 0f) * Quaternion.Euler(pitch, 0f, 0f) * Quaternion.Euler(0f, p.yaw, 0f);
             Vector3 half = info.half;
             if (info.scalable) { t.localScale = new Vector3(sx, 1f, sz); half.x *= sx; half.z *= sz; }
-            if (mrocks != null) { half.x *= 0.88f; half.z *= 0.92f; }   // boulders look smaller than the wall box: hit only when really touching
+            if (mrocks != null) { half.x = half.x * 0.9f + 0.8f; half.z = Mathf.Max(half.z * 0.92f, 1.7f); }   // boulders are 4-7 m wide: the invisible box must cover their footprint, not just the thin wall
             else t.localScale = Vector3.one;
             o.kind = (p.decor || forceDecor) ? ObstacleKind.Decor : info.type;
             o.collected = false;

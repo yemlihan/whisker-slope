@@ -295,7 +295,7 @@ namespace WhiskerSlope.Gameplay
             int stanza = 0;
             while (c.Count < target)
             {
-                bool window = i >= 2 && stanza % 4 == 3;
+                bool window = i >= 2 && World(i) == 0 && stanza % 4 == 3;   // house windows only make sense in the city world
                 if (window)
                 {
                     Valley(c, rng, allowed, 1, breath);

@@ -85,11 +85,10 @@ namespace WhiskerSlope.Economy
         {
             gems = 0;
             if (!ChestReady || Services.Wallet == null) return 0;
-            int coins = Random.Range(4, 9) * 100;
-            gems = Random.Range(0, 3) == 0 ? 5 : 2;
+            int coins = Random.Range(2, 6) * 100;
+            gems = 0;
             Services.Wallet.Add(CurrencyType.Coin, coins, "chest");
-            Services.Wallet.Add(CurrencyType.Gem, gems, "chest");
-            Services.Save.Data.chestProgress = 0;
+                        Services.Save.Data.chestProgress = 0;
             Services.Save.Save();
             return coins;
         }

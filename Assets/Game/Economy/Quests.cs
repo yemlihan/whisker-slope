@@ -70,8 +70,8 @@ namespace WhiskerSlope.Economy
                 case TypeAir: q.target = 6 + 2 * r.Next(0, 4); break;
                 default: q.target = 2 + r.Next(0, 3); break;
             }
-            q.gems = r.Next(0, 3) == 0;
-            q.reward = q.gems ? 2 + r.Next(0, 4) : 100 + 50 * r.Next(0, 7);
+            q.gems = false;
+            q.reward = 60 + 30 * r.Next(0, 6);
             return q;
         }
 

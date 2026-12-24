@@ -7,7 +7,7 @@ namespace WhiskerSlope.Meta
 {
     public sealed class DailyReward : IDailyReward
     {
-        public const int BigPrizeBonusCoins = 2000;
+        public const int BigPrizeBonusCoins = 800;
 
         public static long UtcDay() { return DateTimeOffset.UtcNow.ToUnixTimeSeconds() / 86400L; }
 
@@ -27,13 +27,13 @@ namespace WhiskerSlope.Meta
         {
             switch (Mathf.Clamp(dayIndex, 0, 6))
             {
-                case 0: return (CurrencyType.Coin, 250);
-                case 1: return (CurrencyType.Gem, 25);
-                case 2: return (CurrencyType.Coin, 500);
-                case 3: return (CurrencyType.Gem, 50);
-                case 4: return (CurrencyType.Coin, 750);
-                case 5: return (CurrencyType.Gem, 75);
-                default: return (CurrencyType.Gem, 150);   // big prize (+2000 coins inside Claim)
+                case 0: return (CurrencyType.Coin, 150);
+                case 1: return (CurrencyType.Coin, 250);
+                case 2: return (CurrencyType.Coin, 300);
+                case 3: return (CurrencyType.Gem, 1);
+                case 4: return (CurrencyType.Coin, 400);
+                case 5: return (CurrencyType.Coin, 500);
+                default: return (CurrencyType.Gem, 3);   // big prize (+2000 coins inside Claim)
             }
         }
 
@@ -43,7 +43,7 @@ namespace WhiskerSlope.Meta
             int idx = TodayIndex;
             int mult = doubled ? 2 : 1;
             var reward = RewardFor(idx);
-            Services.Wallet.Add(reward.type, reward.amount * mult, "daily");
+            Services.Wallet.Add(reward.type, reward.type == CurrencyType.Gem ? reward.amount : reward.amount * mult, "daily");   // gems are never doubled
             if (idx == 6) Services.Wallet.Add(CurrencyType.Coin, BigPrizeBonusCoins * mult, "daily");
             SaveData d = Services.Save.Data;
             d.dailyStreakIndex = (idx + 1) % 7;

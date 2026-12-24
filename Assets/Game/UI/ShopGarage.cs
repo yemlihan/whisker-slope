@@ -206,6 +206,9 @@ namespace WhiskerSlope.UI
                     // TODO: amounts must match Economy.ProductGrants for these products.
                     ProductCard(Products.CoinsSmall, "coin", "2,000", "$0.99", false, false);
                     ProductCard(Products.CoinsLarge, "coin", "12,000", "$4.99", false, false);
+                    GemToCoinCard(20, 1000);
+                    GemToCoinCard(50, 3000);
+                    GemToCoinCard(150, 10000);
                     break;
                 case TabId.Packs:
                     bool starterOwned = ServicesExt.Inventory != null && ServicesExt.Inventory.Owns("tray_skate");
@@ -216,6 +219,31 @@ namespace WhiskerSlope.UI
                     CostumeCards();
                     break;
             }
+        }
+
+        /// Spend gems (bought with real money) on coins.
+        void GemToCoinCard(int gemCost, int coins)
+        {
+            var c = CardKit.Card(content, "Card_gem2coin_" + coins, false);
+            var rt = c.rectTransform;
+            CardKit.IconDisc(rt, -36, 250, new Color(1f, 0.95f, 0.8f, 1f));
+            var ic = UIIcons.Make("coin", rt, 190);
+            UIB.At(ic, 0.5f, 1f, 0, -66, 190, 190);
+            var t = UIB.Txt(rt, "Amount", coins.ToString("N0"), 84, UIC.Navy, TextAnchor.MiddleCenter, false);
+            UIB.At(t.rectTransform, 0.5f, 0f, 0, 170, 400, 100);
+            int cost = gemCost, gain = coins;
+            var btn = GlossyButton.Create(rt, "Buy", BtnColor.Orange, "generic.buy", 380, 120, 46, "gem", () =>
+            {
+                if (Services.Wallet != null && Services.Wallet.TrySpend(CurrencyType.Gem, cost, "gem2coin"))
+                {
+                    Services.Wallet.Add(CurrencyType.Coin, gain, "gem2coin");
+                    ui.Toast(Services.T("shop.purchase_ok"));
+                    Refresh();
+                }
+                else ui.Toast(Services.T("shop.not_enough_gems"));
+            }, false);
+            UIB.At(btn.GetComponent<RectTransform>(), 0.5f, 0f, 0, 24, 380, 120);
+            btn.SetRaw(cost.ToString());
         }
 
         void ProductCard(string productId, string icon, string amount, string fallbackPrice, bool starter, bool highlight)

@@ -11,16 +11,16 @@ namespace WhiskerSlope.Economy
 
         public static readonly Mile[] Weekly =
         {
-            new Mile { need = 300,  reward = 400,  gems = false },
-            new Mile { need = 900,  reward = 25,   gems = true  },
-            new Mile { need = 2000, reward = 2000, gems = false },
+            new Mile { need = 300,  reward = 200,  gems = false },
+            new Mile { need = 900,  reward = 400,  gems = false },
+            new Mile { need = 2000, reward = 1,    gems = true  },
         };
         public static readonly Mile[] Album =
         {
-            new Mile { need = 5,  reward = 500,  gems = false },
-            new Mile { need = 10, reward = 30,   gems = true  },
-            new Mile { need = 15, reward = 1500, gems = false },
-            new Mile { need = 20, reward = 80,   gems = true  },
+            new Mile { need = 5,  reward = 300,  gems = false },
+            new Mile { need = 10, reward = 2,   gems = true  },
+            new Mile { need = 15, reward = 800,  gems = false },
+            new Mile { need = 20, reward = 5,   gems = true  },
         };
 
         static SaveData D { get { return Services.Save != null ? Services.Save.Data : null; } }

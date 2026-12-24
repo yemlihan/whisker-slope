@@ -36,7 +36,7 @@ namespace WhiskerSlope.UI
         public static bool IsOpened(int i) { return (Services.Save.Data.calOpenedMask & (1 << i)) != 0; }
         public static int OpenedCount() { int n = 0; for (int i = 0; i < Days; i++) if (IsOpened(i)) n++; return n; }
         public static bool IsGem(int i) { return Array.IndexOf(GemDays, i) >= 0; }
-        public static int Amount(int i) { return IsGem(i) ? 5 + 5 * Array.IndexOf(GemDays, i) : 100 + 25 * i; }
+        public static int Amount(int i) { return IsGem(i) ? 1 + Array.IndexOf(GemDays, i) : 50 + 15 * i; }
         public static bool TodayUnopened()
         {
             int t = TodayIndex();
@@ -52,8 +52,8 @@ namespace WhiskerSlope.UI
         public static void GrantFinal()
         {
             var d = Services.Save.Data;
-            Services.Wallet.Add(CurrencyType.Coin, 3000, "calendar");
-            Services.Wallet.Add(CurrencyType.Gem, 100, "calendar");
+            Services.Wallet.Add(CurrencyType.Coin, 1500, "calendar");
+            Services.Wallet.Add(CurrencyType.Gem, 5, "calendar");
             if (!d.ownedItems.Contains("tray_skate")) d.ownedItems.Add("tray_skate");
             d.calFinalClaimed = true;
             Services.Save.Save();
@@ -178,7 +178,7 @@ namespace WhiskerSlope.UI
             if (CalendarData.OpenedCount() < CalendarData.Days) { ui.Toast(Services.T("cal.need")); return; }
             CalendarData.GrantFinal();
             Sfx.Play("win");
-            ui.OpenPopup<RewardPopup>(new RewardData { kind = "coin", amount = 3000, gems = 100 });
+            ui.OpenPopup<RewardPopup>(new RewardData { kind = "coin", amount = 1500, gems = 5 });
             Fill();
         }
     }

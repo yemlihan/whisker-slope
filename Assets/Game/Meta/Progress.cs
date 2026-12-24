@@ -11,7 +11,7 @@ namespace WhiskerSlope.Meta
         {
             level = Mathf.Max(0, level);
             // first upgrade (300-400 coins) after about one level, then upgrades take several levels each
-            return level < 10 ? 300 + 35 * level : 650 + 25 * (level - 10);
+            return level < 10 ? 200 + 25 * level : 450 + 18 * (level - 10);
         }
 
         private static SaveData D { get { return Services.Save.Data; } }

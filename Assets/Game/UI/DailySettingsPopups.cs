@@ -115,12 +115,12 @@ namespace WhiskerSlope.UI
                 // big prize: coins bonus is the main line, gems the extra line
                 rd.kind = "coin";
                 rd.amount = WhiskerSlope.Meta.DailyReward.BigPrizeBonusCoins * mult;
-                rd.gems = rw.amount * mult;
+                rd.gems = rw.amount;
             }
             else
             {
                 rd.kind = rw.type == CurrencyType.Gem ? "gem" : "coin";
-                rd.amount = rw.amount * mult;
+                rd.amount = rw.type == CurrencyType.Gem ? rw.amount : rw.amount * mult;
             }
             return rd;
         }

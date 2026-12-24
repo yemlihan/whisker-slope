@@ -18,8 +18,8 @@ namespace WhiskerSlope.UI
         class Spark { public RectTransform rt; public Vector2 v; public float life; }
 
         protected override Vector2 CardSize { get { return new Vector2(1000, 1100); } }
-        protected override bool CardBackground { get { return false; } }
-        protected override float DimAlpha { get { return 0.9f; } }
+        protected override bool CardBackground { get { return true; } }
+        protected override float DimAlpha { get { return 0.8f; } }
 
         RectTransform icon;
         readonly List<Spark> sparks = new List<Spark>();
@@ -30,21 +30,21 @@ namespace WhiskerSlope.UI
             RewardData d = Data as RewardData ?? new RewardData();
             string kind = d.kind == "gem" ? "gem" : "coin";
 
-            var title = UIB.LText(card, "Title", "reward.title", UIType.H2, Color.white, TextAnchor.MiddleCenter, true);
+            var title = UIB.LText(card, "Title", "reward.title", UIType.H2, UIC.Navy, TextAnchor.MiddleCenter, false);
             UIB.At(title.GetComponent<RectTransform>(), 0.5f, 1f, 0, -40, 900, 90);
 
             icon = UIIcons.Make(kind, card, 380);
             UIB.At(icon, 0.5f, 1f, 0, -170, 380, 380);
             icon.localScale = Vector3.zero;
 
-            var amt = UIB.Txt(card, "Amount", "+" + d.amount, UIType.H1, Color.white, TextAnchor.MiddleCenter, true);
+            var amt = UIB.Txt(card, "Amount", "+" + d.amount, UIType.H1, UIC.Navy, TextAnchor.MiddleCenter, false);
             UIB.At(amt.rectTransform, 0.5f, 1f, 0, -580, 700, 110);
 
             float y = -580f;
             if (d.gems > 0)
             {
                 y = -700f;
-                var gt = UIB.Txt(card, "Gems", "+" + d.gems, UIType.H2, Color.white, TextAnchor.MiddleCenter, true);
+                var gt = UIB.Txt(card, "Gems", "+" + d.gems, UIType.H2, UIC.Navy, TextAnchor.MiddleCenter, false);
                 UIB.At(gt.rectTransform, 0.5f, 1f, 50, y, 300, 90);
                 var gi = UIIcons.Make("gem", card, 100);
                 UIB.At(gi, 0.5f, 1f, -110, y + 5, 100, 100);

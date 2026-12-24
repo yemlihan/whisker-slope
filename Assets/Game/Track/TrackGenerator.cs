@@ -237,6 +237,7 @@ namespace WhiskerSlope.Track
             ch.items.Add(o);
         }
 
+        bool wallRocks;
         void AddPlacement(Chunk ch, Placement p, bool forceDecor)
         {
             ArtInfo info = Art.Info(p.kind);
@@ -257,7 +258,9 @@ namespace WhiskerSlope.Track
                         q.x = p.x - sx * 0.5f + (ix + 0.5f) * sx / nx;
                         q.z = p.z - sz * 0.5f + (iz + 0.5f) * sz / nz;
                         q.y = -0.5f; q.yaw = (float)rr.NextDouble() * 360f; q.sx = 1f; q.sz = 1f; q.decor = true;
+                        wallRocks = true;
                         AddPlacement(ch, q, true);
+                        wallRocks = false;
                     }
             }
             Obstacle o = Rent(mrocks != null ? "wall_inv" : p.kind);
@@ -270,11 +273,25 @@ namespace WhiskerSlope.Track
             t.rotation = Quaternion.Euler(0f, lv.YawAt(ch.z0 + p.z), 0f) * Quaternion.Euler(pitch, 0f, 0f) * Quaternion.Euler(0f, p.yaw, 0f);
             Vector3 half = info.half;
             if (info.scalable) { t.localScale = new Vector3(sx, 1f, sz); half.x *= sx; half.z *= sz; }
-            if (mrocks != null) { half.x = half.x * 0.9f + 0.8f; half.z = Mathf.Max(half.z * 0.92f, 1.7f); }   // boulders are 4-7 m wide: the invisible box must cover their footprint, not just the thin wall
+            if (mrocks != null) { }   // the invisible wall carries no collider: every boulder gets its own, measured from its real mesh
             else t.localScale = Vector3.one;
-            o.kind = (p.decor || forceDecor) ? ObstacleKind.Decor : info.type;
+            o.kind = (p.decor || forceDecor || mrocks != null) ? ObstacleKind.Decor : info.type;
             o.collected = false;
-            if (o.kind != ObstacleKind.Decor)
+            if (wallRocks)
+            {
+                // exact collider: the boulder's real rendered bounds, trimmed a little so grazing a rock never kills
+                Renderer[] rs = o.GetComponentsInChildren<Renderer>();
+                bool any = false; Bounds bb = new Bounds();
+                for (int ri = 0; ri < rs.Length; ri++) { if (!any) { bb = rs[ri].bounds; any = true; } else bb.Encapsulate(rs[ri].bounds); }
+                if (any)
+                {
+                    Vector3 ex = bb.extents; ex.x *= 0.78f; ex.z *= 0.78f; ex.y *= 0.9f;
+                    o.kind = ObstacleKind.Solid;
+                    o.SetBox(bb.center, ex);
+                    ch.colliders.Add(o);
+                }
+            }
+            else if (o.kind != ObstacleKind.Decor)
             {
                 o.SetBox(new Vector3(wx, gy + p.y + info.cy, ch.z0 + p.z), half);
                 ch.colliders.Add(o);

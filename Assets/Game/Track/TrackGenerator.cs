@@ -238,6 +238,7 @@ namespace WhiskerSlope.Track
         }
 
         bool wallRocks;
+        float wallCellX, wallCellZ;
         void AddPlacement(Chunk ch, Placement p, bool forceDecor)
         {
             ArtInfo info = Art.Info(p.kind);
@@ -258,6 +259,7 @@ namespace WhiskerSlope.Track
                         q.x = p.x - sx * 0.5f + (ix + 0.5f) * sx / nx;
                         q.z = p.z - sz * 0.5f + (iz + 0.5f) * sz / nz;
                         q.y = -0.5f; q.yaw = (float)rr.NextDouble() * 360f; q.sx = 1f; q.sz = 1f; q.decor = true;
+                        wallCellX = sx / nx; wallCellZ = sz / nz;
                         wallRocks = true;
                         AddPlacement(ch, q, true);
                         wallRocks = false;
@@ -285,6 +287,14 @@ namespace WhiskerSlope.Track
                 for (int ri = 0; ri < rs.Length; ri++) { if (!any) { bb = rs[ri].bounds; any = true; } else bb.Encapsulate(rs[ri].bounds); }
                 if (any)
                 {
+                    // a boulder never sticks out of its own cell, so the gaps in the rock rows are the gaps the layout intended
+                    float f = Mathf.Min(1f, wallCellX * 1.05f / Mathf.Max(0.1f, bb.size.x), wallCellZ * 1.05f / Mathf.Max(0.1f, bb.size.z));
+                    if (f < 0.999f)
+                    {
+                        t.localScale = Vector3.one * f;
+                        bb = new Bounds(); bool first = true;
+                        for (int ri = 0; ri < rs.Length; ri++) { if (first) { bb = rs[ri].bounds; first = false; } else bb.Encapsulate(rs[ri].bounds); }
+                    }
                     Vector3 ex = bb.extents; ex.x *= 0.78f; ex.z *= 0.78f; ex.y *= 0.9f;
                     o.kind = ObstacleKind.Solid;
                     o.SetBox(bb.center, ex);

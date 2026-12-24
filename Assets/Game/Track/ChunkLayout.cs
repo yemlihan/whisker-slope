@@ -310,8 +310,13 @@ namespace WhiskerSlope.Track
                                 float d = R(rng, 3f, 32f), z = R(rng, 1f, 23f);
                                 Add(l, wt[rng.Next(wt.Length)], side * (rh + d), z, Terrain.Disp(side, d, zb + z) - 0.15f, 1f, 1f, R(rng, 0f, 360f), true);
                             }
+                    if (w == 2 && wb != null && rng.NextDouble() < 0.35)
+                    {
+                        float d = R(rng, 16f, 34f), z = R(rng, 4f, 20f);
+                        Add(l, wb[rng.Next(wb.Length)], side * (rh + d), z, Terrain.Disp(side, d, zb + z) - 0.1f, 1f, 1f, side < 0f ? 90f : -90f, true);
+                    }
                     if (ws != null)
-                        for (int k = 0; k < 7; k++)
+                        for (int k = 0; k < (w == 2 ? 4 : 7); k++)
                         {
                             float d = R(rng, 2f, 12f), z = R(rng, 0.5f, 23.5f);
                             Add(l, ws[rng.Next(ws.Length)], side * (rh + d), z, Terrain.Disp(side, d, zb + z) - 0.1f, 1f, 1f, R(rng, 0f, 360f), true);

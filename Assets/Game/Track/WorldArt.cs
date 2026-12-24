@@ -9,13 +9,13 @@ namespace WhiskerSlope.Track
     {
         static readonly string[][] Buildings =
         {
-            new[] { "wb_c1", "wb_c2", "wb_c3", "wb_c4", "wb_c5", "wb_c6", "wb_c7", "wb_c8", "wb_c9" }, null, null, null
+            new[] { "wb_c1", "wb_c2", "wb_c3", "wb_c4", "wb_c5", "wb_c6", "wb_c7", "wb_c8", "wb_c9" }, null, new[] { "wb_s1", "wb_s2", "wb_s3", "wb_s4" }, null
         };
         static readonly string[][] Trees =
         {
             new[] { "wt_c1", "wt_c2", "wt_c3" },
             new[] { "wt_k1", "wt_k2", "wt_k3", "wt_k1" },      // summer mountain: the real Conifers [BOTD] pines
-            new[] { "wt_k1", "wt_k2", "wt_k3" },
+            new[] { "wt_s1", "wt_s2", "wt_s3", "wt_s4", "wt_s5", "wt_s6", "wt_k1", "wt_k2" },   // snow world: snowy pines, conifers as filler
             null
         };
         static readonly string[][] Rocks =
@@ -29,8 +29,8 @@ namespace WhiskerSlope.Track
         {
             null,
             new[] { "wg_1", "wg_2", "wg_3" },
-            null,
-            new[] { "wi_toilet", "wi_sink", "wi_tub", "wi_shower", "wi_cabinet", "wi_mirror" }
+            new[] { "ws_sn1", "ws_sn2", "ws_sn3", "ws_sn4", "ws_sn5", "ws_sn2", "ws_sn3" },
+            new[] { "wi_toilet", "wi_sink", "wi_tub", "wi_shower", "wi_cabinet", "wi_mirror", "wi_p_tub", "wi_p_toilet", "wi_p_vanity", "wi_p_spray", "wi_k_island", "wi_k_stool", "wi_k_coffee", "wi_k_micro" }
         };
 
         static readonly Dictionary<string, string[]> cache = new Dictionary<string, string[]>();

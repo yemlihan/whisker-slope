@@ -52,6 +52,31 @@ namespace WhiskerSlope.EditorTools
             new object[] { "wi_cabinet", "Cabinet_Base_Sink_01", 2.6f, 0f, 0f },
             new object[] { "wi_mirror", "Wall_Mirror_01", 3.2f, 0f, 0f },
             new object[] { "wi_mat", "BathroomMat_01", 0.3f, 0f, 0f },
+            // world 2: snow mountain props (Cozy Snowy, LowPoly WinterPack): meshes and textures only
+            new object[] { "wt_s1", "Pine1", 8f, 0f, 0f },
+            new object[] { "wt_s2", "Pine2", 9f, 0f, 0f },
+            new object[] { "wt_s3", "Pine3", 7f, 0f, 0f },
+            new object[] { "wt_s4", "Pine4", 10f, 0f, 0f },
+            new object[] { "wt_s5", "PinesTree_01_Snow", 9f, 0f, 0f },
+            new object[] { "wt_s6", "PinesTree_02_Snow", 8f, 0f, 0f },
+            new object[] { "wb_s1", "Cottage1", 6f, 9f, 8f },
+            new object[] { "wb_s2", "Cottage2", 6f, 9f, 8f },
+            new object[] { "wb_s3", "LogHouse_01_Snow", 6f, 9f, 8f },
+            new object[] { "wb_s4", "LogHouse_02_Snow", 6f, 9f, 8f },
+            new object[] { "ws_sn1", "Snowman", 1.8f, 0f, 0f },
+            new object[] { "ws_sn2", "Stump1", 0.7f, 0f, 0f },
+            new object[] { "ws_sn3", "Stump2", 0.7f, 0f, 0f },
+            new object[] { "ws_sn4", "DeadTree", 3.5f, 0f, 0f },
+            new object[] { "ws_sn5", "Well", 1.8f, 0f, 0f },
+            // world 3 extra props (Bathroom Props Demo, Kitchen pack)
+            new object[] { "wi_p_tub", "Cozy_Bathroom_Bathtub_Standalone_01", 2.2f, 0f, 0f },
+            new object[] { "wi_p_toilet", "Cozy_Bathroom_Toilet_02", 2.4f, 0f, 0f },
+            new object[] { "wi_p_vanity", "Cozy_Bathroom_Vanity_02_Set", 2.8f, 0f, 0f },
+            new object[] { "wi_p_spray", "Cozy_Bathroom_Bottle_Spray_02", 1.6f, 0f, 0f },
+            new object[] { "wi_k_island", "KitchenIsland", 2.4f, 0f, 0f },
+            new object[] { "wi_k_stool", "BarStool", 2.0f, 0f, 0f },
+            new object[] { "wi_k_coffee", "CoffeeMachine", 1.4f, 0f, 0f },
+            new object[] { "wi_k_micro", "MicroWave", 1.2f, 0f, 0f },
         };
 
         // conifers: key, mesh name, height
@@ -111,7 +136,7 @@ namespace WhiskerSlope.EditorTools
             GameObject old = GameObject.Find("WS_Preview");
             if (old != null) Object.DestroyImmediate(old);
             GameObject root = new GameObject("WS_Preview");
-            string[] rows = { "wb_c", "wt_c", "wr_m", "wg_", "wt_k", "wr_g", "wi_" };
+            string[] rows = { "wb_c", "wt_c", "wr_m", "wg_", "wt_k", "wr_g", "wt_s", "wb_s", "ws_sn", "wi_" };
             for (int r = 0; r < rows.Length; r++)
             {
                 float x = 0f;

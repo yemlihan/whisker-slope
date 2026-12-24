@@ -49,7 +49,7 @@ namespace WhiskerSlope.Economy
         public static void AddRun(LevelResult r)
         {
             SaveData d = D;
-            if (d == null || r == null) return;
+            if (d == null) return;
             EnsureWeek();
             d.weekPoints += Mathf.Max(0, r.coinsCollected) + (r.completed ? 40 : 0);
         }

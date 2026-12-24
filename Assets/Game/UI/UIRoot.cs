@@ -265,6 +265,7 @@ namespace WhiskerSlope.UI
         {
             if (transitioning) return;
             if (Services.Flow == null) { Toast(Services.T("generic.loading")); return; }
+            if (StoryPopup.Due(index) && !HasPopup<StoryPopup>()) { OpenPopup<StoryPopup>(index); return; }
             CurrentLevel = index;
             RunTransition(() =>
             {

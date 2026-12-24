@@ -30,7 +30,7 @@ namespace WhiskerSlope.Track
             null,
             new[] { "wg_1", "wg_2", "wg_3" },
             new[] { "ws_sn1", "ws_sn2", "ws_sn3", "ws_sn4", "ws_sn5", "ws_sn2", "ws_sn3" },
-            new[] { "wi_toilet", "wi_sink", "wi_tub", "wi_shower", "wi_cabinet", "wi_mirror", "wi_p_tub", "wi_p_toilet", "wi_p_vanity", "wi_p_spray", "wi_k_island", "wi_k_stool", "wi_k_coffee", "wi_k_micro" }
+            new[] { "wi_w_tub", "wi_w_toilet", "wi_w_sink", "wi_w_cabinet", "wi_w_shower", "wi_w_laundry", "wi_w_bucket", "wi_w_mirror", "wi_toilet", "wi_sink", "wi_tub", "wi_shower", "wi_cabinet", "wi_mirror", "wi_p_tub", "wi_p_toilet", "wi_p_vanity", "wi_p_spray", "wi_k_island", "wi_k_stool", "wi_k_coffee", "wi_k_micro" }
         };
 
         static readonly Dictionary<string, string[]> cache = new Dictionary<string, string[]>();

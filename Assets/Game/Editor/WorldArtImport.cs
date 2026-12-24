@@ -77,6 +77,15 @@ namespace WhiskerSlope.EditorTools
             new object[] { "wi_k_stool", "BarStool", 2.0f, 0f, 0f },
             new object[] { "wi_k_coffee", "CoffeeMachine", 1.4f, 0f, 0f },
             new object[] { "wi_k_micro", "MicroWave", 1.2f, 0f, 0f },
+            // world 3: Low-Poly Bathroom Kit - Stylized Wooden Set
+            new object[] { "wi_w_tub", "BathTub", 2.0f, 0f, 0f },
+            new object[] { "wi_w_toilet", "Toilet", 2.4f, 0f, 0f },
+            new object[] { "wi_w_sink", "Sink", 2.4f, 0f, 0f },
+            new object[] { "wi_w_cabinet", "Cabinet", 2.6f, 0f, 0f },
+            new object[] { "wi_w_shower", "Shower Stall", 3.4f, 0f, 0f },
+            new object[] { "wi_w_laundry", "LaunderyBasket", 1.6f, 0f, 0f },
+            new object[] { "wi_w_bucket", "Bucket", 1.2f, 0f, 0f },
+            new object[] { "wi_w_mirror", "Mirror", 3.0f, 0f, 0f },
         };
 
         // conifers: key, mesh name, height

@@ -33,8 +33,8 @@ namespace WhiskerSlope.Track
             Add(l, "coin", x, z, y, 1f, 1f, 0f, false);
         }
         static bool Has(string key) { var reg = WhiskerSlope.Gameplay.Art.Registry; return reg != null && reg.FindProp(key) != null; }
-        static readonly string[][] BoxLike = { null, new[] { "ws_sn2", "ws_sn3" }, new[] { "ws_sn1", "ws_sn2", "ws_sn3", "ws_sn4", "ws_sn5" }, new[] { "wi_toilet", "wi_sink", "wi_k_stool", "wi_cabinet" } };
-        static readonly string[][] CarLike = { null, new[] { "ws_sn2", "ws_sn3" }, new[] { "ws_sn1", "ws_sn4", "ws_sn5", "ws_sn2" }, new[] { "wi_tub", "wi_p_tub", "wi_cabinet", "wi_k_island" } };
+        static readonly string[][] BoxLike = { null, new[] { "ws_sn2", "ws_sn3" }, new[] { "ws_sn1", "ws_sn2", "ws_sn3", "ws_sn4", "ws_sn5" }, new[] { "wi_w_bucket", "wi_w_laundry", "wi_w_toilet", "wi_w_sink", "wi_toilet", "wi_sink", "wi_k_stool", "wi_cabinet" } };
+        static readonly string[][] CarLike = { null, new[] { "ws_sn2", "ws_sn3" }, new[] { "ws_sn1", "ws_sn4", "ws_sn5", "ws_sn2" }, new[] { "wi_w_tub", "wi_w_cabinet", "wi_w_shower", "wi_tub", "wi_p_tub", "wi_cabinet", "wi_k_island" } };
         /// kind ("box" = small solid, "car" = big solid) -> the prop that belongs in that world
         static string ObstacleFor(int world, string kind, int n)
         {

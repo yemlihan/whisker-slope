@@ -295,7 +295,7 @@ namespace WhiskerSlope.Gameplay
             int stanza = 0;
             while (c.Count < target)
             {
-                bool special = i >= 2 && stanza % 4 == 3;
+                bool special = i >= 2 && (World(i) == 1 ? stanza % 3 == 1 : stanza % 4 == 3);   // forest: a ravine jump from the second section on
                 bool window = special && World(i) == 0;     // house windows only make sense in the city world
                 bool ravine = special && World(i) == 1;     // forest: ramp, then a long jump over a ravine
                 if (ravine)

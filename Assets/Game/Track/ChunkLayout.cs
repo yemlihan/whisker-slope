@@ -222,6 +222,20 @@ namespace WhiskerSlope.Track
                     break;
             }
 
+            // forest: tree stumps instead of cardboard boxes and parked cars
+            if (WhiskerSlope.Gameplay.LevelCatalog.World(lv.index) == 1 && WhiskerSlope.Gameplay.Art.Registry != null
+                && WhiskerSlope.Gameplay.Art.Registry.FindProp("ws_sn2") != null && WhiskerSlope.Gameplay.Art.Registry.FindProp("ws_sn3") != null)
+            {
+                for (int k = start; k < l.Count; k++)
+                {
+                    Placement q = l[k];
+                    if (q.kind != "box" && q.kind != "car") continue;
+                    q.kind = ((k + idx) & 1) == 0 ? "ws_sn2" : "ws_sn3";
+                    q.yaw = (k * 97 + idx * 31) % 360;
+                    l[k] = q;
+                }
+            }
+
             // nothing floats over the void at the start of a gap chunk
             float gm = lv.GapOfChunk(idx);
             if (gm > 0f)

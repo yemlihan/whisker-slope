@@ -399,7 +399,6 @@ namespace WhiskerSlope.UI
             var cp = bg.gameObject.AddComponent<CounterPill>();
             cp.Kind = kind;
             cp.AutoWallet = autoWallet;
-            cp.Hook();   // OnEnable already ran inside AddComponent, before AutoWallet was set
             cp.Value = UIB.Txt(bg.transform, "Value", "0", (int)(h * 0.55f), Color.white, TextAnchor.MiddleCenter, true);
             var vrt = cp.Value.rectTransform;
             UIB.Stretch(vrt);
@@ -407,6 +406,7 @@ namespace WhiskerSlope.UI
             vrt.offsetMax = new Vector2(-h * 0.35f, -4);
             var ic = UIIcons.Make(kind, bg.transform, h * 1.1f);
             UIB.At(ic, 0f, 0.5f, -h * 0.1f, 0, h * 1.1f, h * 1.1f);
+            cp.Hook();   // OnEnable already ran inside AddComponent, before AutoWallet / Value existed
             return cp;
         }
 

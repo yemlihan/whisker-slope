@@ -75,7 +75,7 @@ namespace WhiskerSlope.Gameplay
         float stallWait, slideTimer, slideBlend, squash, invuln, turboTimer, charge, rampCd, jumpBuf, chainT;
         int rampChain;   // ramps launched in a row (each within ChainWindow s of the previous one)
         const float ChainWindow = 7f;
-        float rollSm, yawSm, pitchSm, swipeIdle, crashT, crashSpin;
+        float rollSm, yawSm, pitchSm, idleT, crashT, crashSpin;
         int pickups, coinValue = 5;
 
         // input state
@@ -122,7 +122,7 @@ namespace WhiskerSlope.Gameplay
             running = false; crashed = false; finished = false;
             x = 0f; z = 0f; y = lv != null ? lv.SurfaceAt(0f) : 0f; vy = 0f; speed = 0f; targetX = 0f; xVel = 0f;
             grounded = true; shield = false; invuln = 0f; turboTimer = 0f; charge = 0f; stallWait = 0f;
-            slideTimer = 0f; slideBlend = 0f; squash = 0f; swipeIdle = 0f;
+            slideTimer = 0f; slideBlend = 0f; squash = 0f; idleT = 0f;
             transform.position = new Vector3(0f, y, 0f);
             if (vis != null) { vis.ResetPose(); vis.SetShield(false); }
             EnsureSubscribed();
@@ -183,11 +183,11 @@ namespace WhiskerSlope.Gameplay
         public void IdleTick(float dt)
         {
             EnsureSubscribed();
-            swipeIdle += dt;
+            idleT += dt;
             if (vis == null) return;
-            float bob = Mathf.Sin(swipeIdle * 2.2f);
+            float bob = Mathf.Sin(idleT * 2.2f);
             vis.Root.localScale = new Vector3(1f - bob * 0.015f, 1f + bob * 0.03f, 1f - bob * 0.015f);
-            vis.Root.localRotation = Quaternion.Euler(0f, Mathf.Sin(swipeIdle * 0.6f) * 8f, 0f);
+            vis.Root.localRotation = Quaternion.Euler(0f, Mathf.Sin(idleT * 0.6f) * 8f, 0f);
         }
 
         // ---------- main tick ----------

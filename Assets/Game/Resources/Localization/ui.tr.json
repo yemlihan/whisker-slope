@@ -462,7 +462,47 @@
   },
   {
    "k": "garage.stat",
-   "v": "Güç +%{0} · Kayma +%{1} · Yön +%{2}"
+   "v": "Güç +%{0} · Süzülme +%{1} · Yön +%{2}"
+  },
+  {
+   "k": "story.title",
+   "v": "Whisker'ın Hikâyesi"
+  },
+  {
+   "k": "story.w0",
+   "v": "Whisker başı dertte! Huysuz bir adam kedinin peşinde. Kedi bir tepsiye atlayıp yeşil dağdan kayarak kaçıyor."
+  },
+  {
+   "k": "story.w1",
+   "v": "Yamaç kalabalık şehre çıktı. Her yerde çatılar, arabalar ve boşluklar var. Kay Whisker, adam hâlâ arkanda!"
+  },
+  {
+   "k": "story.w2",
+   "v": "Kar! Buzda tepsi daha hızlı uçuyor. Adam çok geride kaldı ama dağın daha çok sürprizi var."
+  },
+  {
+   "k": "story.w3",
+   "v": "Gider borusundan kanalizasyona! Boruları ve sıçrayan suları takip et, ev öbür tarafta bir yerde."
+  },
+  {
+   "k": "intro.p1",
+   "v": "Whisker tam kahvaltısını yapıyordu..."
+  },
+  {
+   "k": "intro.p2",
+   "v": "...derken huysuz bir adam hışımla içeri girdi. Eyvah!"
+  },
+  {
+   "k": "intro.p3",
+   "v": "Ayağının altından bir tepsi fırladı!"
+  },
+  {
+   "k": "intro.p4",
+   "v": "Whisker tepsiye atladı ve kapıdan karlı yamaca fırladı."
+  },
+  {
+   "k": "intro.p5",
+   "v": "Şimdi kay, altınları topla ve kaç. Hadi!"
   }
  ]
 }

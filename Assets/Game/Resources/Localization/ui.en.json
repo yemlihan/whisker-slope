@@ -463,6 +463,46 @@
   {
    "k": "garage.stat",
    "v": "Power +{0}% · Glide +{1}% · Steer +{2}%"
+  },
+  {
+   "k": "story.title",
+   "v": "Whisker's Story"
+  },
+  {
+   "k": "story.w0",
+   "v": "Whisker is in trouble! A grumpy man is chasing her, so she jumps onto a tray and slides down the green mountain to escape."
+  },
+  {
+   "k": "story.w1",
+   "v": "The slope led into the busy city. Rooftops, cars and gaps everywhere - keep sliding, Whisker, he is still behind you!"
+  },
+  {
+   "k": "story.w2",
+   "v": "Snow! The tray flies faster on ice. The man is far behind now, but the mountain has more tricks in store."
+  },
+  {
+   "k": "story.w3",
+   "v": "Down the drain and into the sewers! Follow the pipes and the splashes - home is somewhere on the other side."
+  },
+  {
+   "k": "intro.p1",
+   "v": "Whisker was just having her breakfast..."
+  },
+  {
+   "k": "intro.p2",
+   "v": "...when a grumpy man came stomping in. Eek!"
+  },
+  {
+   "k": "intro.p3",
+   "v": "A tray flew out from under his foot!"
+  },
+  {
+   "k": "intro.p4",
+   "v": "Whisker hopped on and shot out the door, down the snowy hill."
+  },
+  {
+   "k": "intro.p5",
+   "v": "Now slide, grab the coins and escape. Let's go!"
   }
  ]
 }

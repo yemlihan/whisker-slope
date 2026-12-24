@@ -439,6 +439,70 @@
   {
    "k": "map.w3",
    "v": "BAÑO Y MAR"
+  },
+  {
+   "k": "album.head",
+   "v": "Álbum de huellas {0}/{1}"
+  },
+  {
+   "k": "garage.stat",
+   "v": "Potencia +{0}% · Deslizamiento +{1}% · Dirección +{2}%"
+  },
+  {
+   "k": "weekly.head",
+   "v": "La escalada de esta semana"
+  },
+  {
+   "k": "weekly.info",
+   "v": "Las monedas que recojas y los niveles que completes suman puntos."
+  },
+  {
+   "k": "weekly.left",
+   "v": "Quedan {0}d {1}h"
+  },
+  {
+   "k": "weekly.title",
+   "v": "Escalada semanal"
+  },
+  {
+   "k": "story.title",
+   "v": "La historia de Whisker"
+  },
+  {
+   "k": "story.w0",
+   "v": "¡Whisker está en apuros! Un hombre gruñón la persigue, así que salta a una bandeja y se desliza montaña abajo para escapar."
+  },
+  {
+   "k": "story.w1",
+   "v": "La pendiente llevó a la ciudad bulliciosa. Tejados, coches y huecos por todas partes. ¡Sigue deslizándote, Whisker, aún te persigue!"
+  },
+  {
+   "k": "story.w2",
+   "v": "¡Nieve! La bandeja vuela más rápido sobre el hielo. El hombre quedó lejos, pero la montaña guarda más sorpresas."
+  },
+  {
+   "k": "story.w3",
+   "v": "¡Por el desagüe hasta las alcantarillas! Sigue las tuberías y las salpicaduras: el hogar está al otro lado."
+  },
+  {
+   "k": "intro.p1",
+   "v": "Whisker estaba desayunando tranquilamente..."
+  },
+  {
+   "k": "intro.p2",
+   "v": "...cuando entró un hombre gruñón dando pisotones. ¡Ay!"
+  },
+  {
+   "k": "intro.p3",
+   "v": "¡Una bandeja salió volando bajo su pie!"
+  },
+  {
+   "k": "intro.p4",
+   "v": "Whisker saltó encima y salió disparada por la puerta, colina nevada abajo."
+  },
+  {
+   "k": "intro.p5",
+   "v": "Ahora desliza, recoge monedas y escapa. ¡Vamos!"
   }
  ]
 }

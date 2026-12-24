@@ -439,6 +439,70 @@
   {
    "k": "map.w3",
    "v": "KAMAR MANDI & LAUT"
+  },
+  {
+   "k": "album.head",
+   "v": "Album Cakar {0}/{1}"
+  },
+  {
+   "k": "garage.stat",
+   "v": "Tenaga +{0}% · Luncur +{1}% · Kemudi +{2}%"
+  },
+  {
+   "k": "weekly.head",
+   "v": "Pendakian minggu ini"
+  },
+  {
+   "k": "weekly.info",
+   "v": "Koin yang kamu kumpulkan dan level yang kamu selesaikan menambah poin."
+  },
+  {
+   "k": "weekly.left",
+   "v": "Sisa {0}h {1}j"
+  },
+  {
+   "k": "weekly.title",
+   "v": "Pendakian Mingguan"
+  },
+  {
+   "k": "story.title",
+   "v": "Kisah Whisker"
+  },
+  {
+   "k": "story.w0",
+   "v": "Whisker dalam masalah! Seorang pria galak mengejarnya, jadi ia melompat ke nampan dan meluncur menuruni gunung hijau untuk kabur."
+  },
+  {
+   "k": "story.w1",
+   "v": "Lereng itu membawa ke kota yang ramai. Atap, mobil, dan celah di mana-mana. Terus meluncur, Whisker, dia masih di belakangmu!"
+  },
+  {
+   "k": "story.w2",
+   "v": "Salju! Nampan melaju lebih cepat di atas es. Pria itu jauh tertinggal, tapi gunung ini masih punya kejutan."
+  },
+  {
+   "k": "story.w3",
+   "v": "Masuk ke saluran air dan ke selokan! Ikuti pipa dan percikan air, rumah ada di sisi seberang."
+  },
+  {
+   "k": "intro.p1",
+   "v": "Whisker sedang santai sarapan..."
+  },
+  {
+   "k": "intro.p2",
+   "v": "...saat seorang pria galak masuk dengan langkah menghentak. Aduh!"
+  },
+  {
+   "k": "intro.p3",
+   "v": "Sebuah nampan melesat dari bawah kakinya!"
+  },
+  {
+   "k": "intro.p4",
+   "v": "Whisker melompat naik dan melesat keluar pintu, menuruni bukit bersalju."
+  },
+  {
+   "k": "intro.p5",
+   "v": "Sekarang meluncur, kumpulkan koin, dan kabur. Ayo!"
   }
  ]
 }

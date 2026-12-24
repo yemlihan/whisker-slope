@@ -439,6 +439,70 @@
   {
    "k": "map.w3",
    "v": "ŁAZIENKA I MORZE"
+  },
+  {
+   "k": "album.head",
+   "v": "Album łapek {0}/{1}"
+  },
+  {
+   "k": "garage.stat",
+   "v": "Moc +{0}% · Ślizg +{1}% · Sterowanie +{2}%"
+  },
+  {
+   "k": "weekly.head",
+   "v": "Tygodniowa wspinaczka"
+  },
+  {
+   "k": "weekly.info",
+   "v": "Zebrane monety i ukończone poziomy dają punkty."
+  },
+  {
+   "k": "weekly.left",
+   "v": "Zostało {0}d {1}godz."
+  },
+  {
+   "k": "weekly.title",
+   "v": "Tygodniowa wspinaczka"
+  },
+  {
+   "k": "story.title",
+   "v": "Historia Whisker"
+  },
+  {
+   "k": "story.w0",
+   "v": "Whisker ma kłopoty! Ponury mężczyzna ją goni, więc wskakuje na tacę i zjeżdża z zielonej góry, żeby uciec."
+  },
+  {
+   "k": "story.w1",
+   "v": "Stok zaprowadził do ruchliwego miasta. Wszędzie dachy, samochody i przerwy. Zjeżdżaj dalej, Whisker, on wciąż depcze ci po piętach!"
+  },
+  {
+   "k": "story.w2",
+   "v": "Śnieg! Taca leci szybciej po lodzie. Mężczyzna został daleko w tyle, ale góra kryje jeszcze niespodzianki."
+  },
+  {
+   "k": "story.w3",
+   "v": "Przez odpływ do kanałów! Podążaj za rurami i pluskami, dom jest gdzieś po drugiej stronie."
+  },
+  {
+   "k": "intro.p1",
+   "v": "Whisker spokojnie jadła śniadanie..."
+  },
+  {
+   "k": "intro.p2",
+   "v": "...gdy do kuchni wpadł ponury mężczyzna. Ojej!"
+  },
+  {
+   "k": "intro.p3",
+   "v": "Spod jego stopy wyskoczyła taca!"
+  },
+  {
+   "k": "intro.p4",
+   "v": "Whisker wskoczyła na nią i wypadła za drzwi, w dół ośnieżonego wzgórza."
+  },
+  {
+   "k": "intro.p5",
+   "v": "Teraz zjeżdżaj, zbieraj monety i uciekaj. Jedziemy!"
   }
  ]
 }

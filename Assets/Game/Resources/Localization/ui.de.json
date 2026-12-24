@@ -439,6 +439,70 @@
   {
    "k": "map.w3",
    "v": "BAD & MEER"
+  },
+  {
+   "k": "album.head",
+   "v": "Pfoten-Album {0}/{1}"
+  },
+  {
+   "k": "garage.stat",
+   "v": "Kraft +{0}% · Gleiten +{1}% · Lenkung +{2}%"
+  },
+  {
+   "k": "weekly.head",
+   "v": "Der Aufstieg dieser Woche"
+  },
+  {
+   "k": "weekly.info",
+   "v": "Gesammelte Münzen und geschaffte Level bringen Punkte."
+  },
+  {
+   "k": "weekly.left",
+   "v": "Noch {0}T {1}Std"
+  },
+  {
+   "k": "weekly.title",
+   "v": "Wochenaufstieg"
+  },
+  {
+   "k": "story.title",
+   "v": "Whiskers Geschichte"
+  },
+  {
+   "k": "story.w0",
+   "v": "Whisker steckt in Schwierigkeiten! Ein grantiger Mann jagt sie, also springt sie auf ein Tablett und rutscht den grünen Berg hinunter."
+  },
+  {
+   "k": "story.w1",
+   "v": "Der Hang führte in die belebte Stadt. Dächer, Autos und Lücken überall. Rutsch weiter, Whisker, er ist noch hinter dir!"
+  },
+  {
+   "k": "story.w2",
+   "v": "Schnee! Auf Eis fliegt das Tablett schneller. Der Mann ist weit zurück, aber der Berg hält noch mehr bereit."
+  },
+  {
+   "k": "story.w3",
+   "v": "Den Abfluss hinunter in die Kanalisation! Folge den Rohren und dem Spritzwasser. Zuhause ist irgendwo auf der anderen Seite."
+  },
+  {
+   "k": "intro.p1",
+   "v": "Whisker frühstückte gerade in Ruhe..."
+  },
+  {
+   "k": "intro.p2",
+   "v": "...als ein grantiger Mann hereingestapft kam. Huch!"
+  },
+  {
+   "k": "intro.p3",
+   "v": "Unter seinem Fuß schoss ein Tablett hervor!"
+  },
+  {
+   "k": "intro.p4",
+   "v": "Whisker sprang auf und flitzte zur Tür hinaus, den verschneiten Hügel hinunter."
+  },
+  {
+   "k": "intro.p5",
+   "v": "Jetzt rutschen, Münzen sammeln und entkommen. Los geht's!"
   }
  ]
 }

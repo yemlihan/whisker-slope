@@ -439,6 +439,70 @@
   {
    "k": "map.w3",
    "v": "PHÒNG TẮM & BIỂN"
+  },
+  {
+   "k": "album.head",
+   "v": "Album dấu chân {0}/{1}"
+  },
+  {
+   "k": "garage.stat",
+   "v": "Sức mạnh +{0}% · Trượt +{1}% · Lái +{2}%"
+  },
+  {
+   "k": "weekly.head",
+   "v": "Chặng leo tuần này"
+  },
+  {
+   "k": "weekly.info",
+   "v": "Xu bạn nhặt và màn bạn hoàn thành đều cộng điểm."
+  },
+  {
+   "k": "weekly.left",
+   "v": "Còn {0} ngày {1} giờ"
+  },
+  {
+   "k": "weekly.title",
+   "v": "Leo núi hằng tuần"
+  },
+  {
+   "k": "story.title",
+   "v": "Câu chuyện của Whisker"
+  },
+  {
+   "k": "story.w0",
+   "v": "Whisker gặp rắc rối rồi! Một ông chú cáu kỉnh đang đuổi theo, nên cô mèo nhảy lên khay và trượt xuống ngọn núi xanh để chạy trốn."
+  },
+  {
+   "k": "story.w1",
+   "v": "Con dốc dẫn vào thành phố nhộn nhịp. Mái nhà, xe hơi và các khoảng trống khắp nơi. Cứ trượt đi Whisker, ông ấy vẫn ở sau lưng bạn!"
+  },
+  {
+   "k": "story.w2",
+   "v": "Tuyết! Khay bay nhanh hơn trên băng. Ông chú đã bị bỏ lại xa, nhưng ngọn núi còn nhiều bất ngờ."
+  },
+  {
+   "k": "story.w3",
+   "v": "Xuống cống thoát nước rồi vào hệ thống cống ngầm! Theo các đường ống và tia nước, nhà ở đâu đó phía bên kia."
+  },
+  {
+   "k": "intro.p1",
+   "v": "Whisker đang thong thả ăn sáng..."
+  },
+  {
+   "k": "intro.p2",
+   "v": "...thì một ông chú cáu kỉnh giậm chân bước vào. Ối!"
+  },
+  {
+   "k": "intro.p3",
+   "v": "Một chiếc khay văng ra từ dưới chân ông ta!"
+  },
+  {
+   "k": "intro.p4",
+   "v": "Whisker nhảy lên khay và lao ra cửa, xuống con dốc phủ tuyết."
+  },
+  {
+   "k": "intro.p5",
+   "v": "Giờ hãy trượt, nhặt xu và chạy trốn. Đi nào!"
   }
  ]
 }

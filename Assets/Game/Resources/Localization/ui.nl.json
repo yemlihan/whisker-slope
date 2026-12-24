@@ -439,6 +439,70 @@
   {
    "k": "map.w3",
    "v": "BAD & ZEE"
+  },
+  {
+   "k": "album.head",
+   "v": "Pootjesalbum {0}/{1}"
+  },
+  {
+   "k": "garage.stat",
+   "v": "Kracht +{0}% · Glijden +{1}% · Sturen +{2}%"
+  },
+  {
+   "k": "weekly.head",
+   "v": "De klim van deze week"
+  },
+  {
+   "k": "weekly.info",
+   "v": "Verzamelde munten en voltooide levels leveren punten op."
+  },
+  {
+   "k": "weekly.left",
+   "v": "Nog {0}d {1}u"
+  },
+  {
+   "k": "weekly.title",
+   "v": "Wekelijkse klim"
+  },
+  {
+   "k": "story.title",
+   "v": "Het verhaal van Whisker"
+  },
+  {
+   "k": "story.w0",
+   "v": "Whisker zit in de problemen! Een chagrijnige man zit achter haar aan, dus ze springt op een dienblad en glijdt de groene berg af om te ontsnappen."
+  },
+  {
+   "k": "story.w1",
+   "v": "De helling leidde naar de drukke stad. Overal daken, auto's en gaten. Blijf glijden, Whisker, hij zit nog achter je aan!"
+  },
+  {
+   "k": "story.w2",
+   "v": "Sneeuw! Op ijs vliegt het dienblad sneller. De man is ver achter, maar de berg heeft nog meer trucs."
+  },
+  {
+   "k": "story.w3",
+   "v": "Door de afvoer de riolen in! Volg de buizen en de spetters, thuis is ergens aan de andere kant."
+  },
+  {
+   "k": "intro.p1",
+   "v": "Whisker zat rustig te ontbijten..."
+  },
+  {
+   "k": "intro.p2",
+   "v": "...toen een chagrijnige man binnenstampte. Help!"
+  },
+  {
+   "k": "intro.p3",
+   "v": "Onder zijn voet vloog een dienblad vandaan!"
+  },
+  {
+   "k": "intro.p4",
+   "v": "Whisker sprong erop en schoot de deur uit, de besneeuwde heuvel af."
+  },
+  {
+   "k": "intro.p5",
+   "v": "Nu glijden, munten pakken en ontsnappen. Daar gaan we!"
   }
  ]
 }

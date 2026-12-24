@@ -439,6 +439,70 @@
   {
    "k": "map.w3",
    "v": "BAGNO E MARE"
+  },
+  {
+   "k": "album.head",
+   "v": "Album delle zampette {0}/{1}"
+  },
+  {
+   "k": "garage.stat",
+   "v": "Potenza +{0}% · Scivolata +{1}% · Sterzo +{2}%"
+  },
+  {
+   "k": "weekly.head",
+   "v": "La scalata di questa settimana"
+  },
+  {
+   "k": "weekly.info",
+   "v": "Le monete raccolte e i livelli completati fanno guadagnare punti."
+  },
+  {
+   "k": "weekly.left",
+   "v": "Mancano {0}g {1}h"
+  },
+  {
+   "k": "weekly.title",
+   "v": "Scalata settimanale"
+  },
+  {
+   "k": "story.title",
+   "v": "La storia di Whisker"
+  },
+  {
+   "k": "story.w0",
+   "v": "Whisker è nei guai! Un uomo scontroso la insegue, così salta su un vassoio e scivola giù dalla montagna verde per scappare."
+  },
+  {
+   "k": "story.w1",
+   "v": "Il pendio porta in città. Tetti, auto e buchi ovunque. Continua a scivolare, Whisker, è ancora alle tue spalle!"
+  },
+  {
+   "k": "story.w2",
+   "v": "Neve! Il vassoio vola più veloce sul ghiaccio. L'uomo è lontano, ma la montagna ha altre sorprese."
+  },
+  {
+   "k": "story.w3",
+   "v": "Giù per lo scarico fino alle fogne! Segui i tubi e gli schizzi: casa è dall'altra parte."
+  },
+  {
+   "k": "intro.p1",
+   "v": "Whisker stava facendo colazione in pace..."
+  },
+  {
+   "k": "intro.p2",
+   "v": "...quando un uomo scontroso è entrato a passi pesanti. Ahi!"
+  },
+  {
+   "k": "intro.p3",
+   "v": "Un vassoio è schizzato da sotto il suo piede!"
+  },
+  {
+   "k": "intro.p4",
+   "v": "Whisker ci è saltata sopra ed è schizzata fuori dalla porta, giù per la collina innevata."
+  },
+  {
+   "k": "intro.p5",
+   "v": "Ora scivola, raccogli le monete e scappa. Andiamo!"
   }
  ]
 }

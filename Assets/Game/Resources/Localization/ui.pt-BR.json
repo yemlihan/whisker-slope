@@ -439,6 +439,70 @@
   {
    "k": "map.w3",
    "v": "BANHEIRO E MAR"
+  },
+  {
+   "k": "album.head",
+   "v": "Álbum de patinhas {0}/{1}"
+  },
+  {
+   "k": "garage.stat",
+   "v": "Força +{0}% · Deslize +{1}% · Direção +{2}%"
+  },
+  {
+   "k": "weekly.head",
+   "v": "A escalada desta semana"
+  },
+  {
+   "k": "weekly.info",
+   "v": "As moedas que você coleta e as fases que conclui somam pontos."
+  },
+  {
+   "k": "weekly.left",
+   "v": "Faltam {0}d {1}h"
+  },
+  {
+   "k": "weekly.title",
+   "v": "Escalada semanal"
+  },
+  {
+   "k": "story.title",
+   "v": "A história da Whisker"
+  },
+  {
+   "k": "story.w0",
+   "v": "A Whisker está em apuros! Um homem rabugento a persegue, então ela pula numa bandeja e desce a montanha verde para fugir."
+  },
+  {
+   "k": "story.w1",
+   "v": "A ladeira levou à cidade movimentada. Telhados, carros e buracos por toda parte. Continue deslizando, Whisker, ele ainda está atrás de você!"
+  },
+  {
+   "k": "story.w2",
+   "v": "Neve! A bandeja voa mais rápido no gelo. O homem ficou para trás, mas a montanha ainda guarda surpresas."
+  },
+  {
+   "k": "story.w3",
+   "v": "Pelo ralo e para os esgotos! Siga os canos e os respingos: o lar está do outro lado."
+  },
+  {
+   "k": "intro.p1",
+   "v": "A Whisker estava tomando seu café da manhã..."
+  },
+  {
+   "k": "intro.p2",
+   "v": "...quando um homem rabugento entrou pisando duro. Ai!"
+  },
+  {
+   "k": "intro.p3",
+   "v": "Uma bandeja voou de debaixo do pé dele!"
+  },
+  {
+   "k": "intro.p4",
+   "v": "A Whisker pulou nela e saiu disparada pela porta, colina nevada abaixo."
+  },
+  {
+   "k": "intro.p5",
+   "v": "Agora deslize, pegue as moedas e fuja. Vamos!"
   }
  ]
 }

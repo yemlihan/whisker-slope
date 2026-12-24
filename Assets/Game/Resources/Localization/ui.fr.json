@@ -439,6 +439,70 @@
   {
    "k": "map.w3",
    "v": "BAIN ET MER"
+  },
+  {
+   "k": "album.head",
+   "v": "Album de pattes {0}/{1}"
+  },
+  {
+   "k": "garage.stat",
+   "v": "Puissance +{0}% · Glisse +{1}% · Direction +{2}%"
+  },
+  {
+   "k": "weekly.head",
+   "v": "L'ascension de la semaine"
+  },
+  {
+   "k": "weekly.info",
+   "v": "Les pièces ramassées et les niveaux terminés rapportent des points."
+  },
+  {
+   "k": "weekly.left",
+   "v": "Encore {0}j {1}h"
+  },
+  {
+   "k": "weekly.title",
+   "v": "Ascension hebdo"
+  },
+  {
+   "k": "story.title",
+   "v": "L'histoire de Whisker"
+  },
+  {
+   "k": "story.w0",
+   "v": "Whisker a des ennuis ! Un homme grincheux la poursuit, alors elle saute sur un plateau et dévale la montagne verte pour s'échapper."
+  },
+  {
+   "k": "story.w1",
+   "v": "La pente mène à la ville animée. Toits, voitures et trous partout. Continue de glisser, Whisker, il est toujours derrière toi !"
+  },
+  {
+   "k": "story.w2",
+   "v": "De la neige ! Le plateau file plus vite sur la glace. L'homme est loin, mais la montagne réserve d'autres surprises."
+  },
+  {
+   "k": "story.w3",
+   "v": "Par le caniveau jusqu'aux égouts ! Suis les tuyaux et les éclaboussures : la maison est de l'autre côté."
+  },
+  {
+   "k": "intro.p1",
+   "v": "Whisker prenait tranquillement son petit-déjeuner..."
+  },
+  {
+   "k": "intro.p2",
+   "v": "...quand un homme grincheux est entré en trombe. Aïe !"
+  },
+  {
+   "k": "intro.p3",
+   "v": "Un plateau a jailli sous son pied !"
+  },
+  {
+   "k": "intro.p4",
+   "v": "Whisker a sauté dessus et filé par la porte, sur la colline enneigée."
+  },
+  {
+   "k": "intro.p5",
+   "v": "Maintenant glisse, ramasse les pièces et échappe-toi. Allons-y !"
   }
  ]
 }

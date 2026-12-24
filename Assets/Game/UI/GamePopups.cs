@@ -62,7 +62,7 @@ namespace WhiskerSlope.UI
             bar.Value = r.progress;
 
             float y = -325f;
-            var again = GlossyButton.Create(card, "Again", BtnColor.Green, "oops.try_again", 560, 150, UIType.Button, null, () => { Bank(); ui.RetryLevel(); }, false);
+            var again = GlossyButton.Create(card, "Again", BtnColor.Green, "oops.try_again", 560, 150, UIType.Button, null, () => { Bank(); if (Services.Ads != null) Services.Ads.MaybeShowInterstitial("retry", ui.RetryLevel); else ui.RetryLevel(); }, false);
             UIB.At(again.GetComponent<RectTransform>(), 0.5f, 1f, 0, y, 560, 150);
             again.Pulse = true;
             y -= 150f + 28f;

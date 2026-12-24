@@ -72,7 +72,9 @@ namespace WhiskerSlope.Gameplay
         string lastHitKey = "";
         bool grounded = true, running, crashed, finished, shield, queuedSlide, subscribed, stalled, dying;
         float runT, dieT, dieDecel, fricMul = 1f, powerMul = 1f;
-        float stallWait, slideTimer, slideBlend, squash, invuln, turboTimer, charge, rampCd, jumpBuf;
+        float stallWait, slideTimer, slideBlend, squash, invuln, turboTimer, charge, rampCd, jumpBuf, chainT;
+        int rampChain;   // ramps launched in a row (each within ChainWindow s of the previous one)
+        const float ChainWindow = 7f;
         float rollSm, yawSm, pitchSm, idleT, crashT, crashSpin;
         int pickups, coinValue = 5;
 
@@ -132,7 +134,7 @@ namespace WhiskerSlope.Gameplay
             ShowIdle();
             running = true;
             shield = withShield;
-            pickups = 0; airTotal = 0f; airNow = 0f;
+            pickups = 0; airTotal = 0f; airNow = 0f; rampChain = 0; chainT = 0f;
             int cpp = Services.Config != null ? Services.Config.CoinsPerPickup : 5;
             coinValue = Mathf.Max(1, Mathf.RoundToInt((cpp > 0 ? cpp : 1) * WhiskerSlope.Economy.HomeUpgrades.IncomeMul));
             speed = level.baseSpeed * StartBoost + WhiskerSlope.Economy.HomeUpgrades.RocketSpeed;
@@ -234,6 +236,7 @@ namespace WhiskerSlope.Gameplay
             // vertical: the ground is the course profile, gaps are holes
             if (jumpBuf > 0f) jumpBuf -= dt;
             if (rampCd > 0f) rampCd -= dt;
+            if (chainT > 0f) { chainT -= dt; if (chainT <= 0f) rampChain = 0; }
             float gnd = lv.GroundAt(z);
             bool inVoid = gnd <= LevelData.Void + 1f;
             if (grounded && inVoid) { grounded = false; vy = Mathf.Min(0f, speed * slopeNow); }   // rolled off the edge
@@ -297,6 +300,12 @@ namespace WhiskerSlope.Gameplay
                                 Sfx.Play("whoosh"); Sfx.Play("jump");
                                 Launch(RampLaunchVy);                  // fixed kick: the flight arc is the same every time, so the coins can sit on it
                                 rampCd = 0.4f; rampY = 0f;
+                                rampChain++; chainT = ChainWindow;
+                                if (rampChain >= 2)   // chain bonus: extra coins and a little more speed per link
+                                {
+                                    pickups += rampChain; GameEvents.RaiseCoinCollected(pickups * coinValue);
+                                    speed = Mathf.Min(MaxSpeed, speed + 0.6f * Mathf.Min(rampChain, 5));
+                                }
                                 squash = -1f;
                             }
                         }

@@ -13,6 +13,10 @@ namespace WhiskerSlope.Monetization
     {
         private bool _initialized;
         private bool _busy;
+        private float _activeSecs;   // focused play/menu time since the last interstitial
+        public const float BreakEverySeconds = 240f;   // one timed ad break every ~4 min of active use
+
+        void Update() { if (Application.isFocused) _activeSecs += Time.unscaledDeltaTime; }
 
         private static bool CanSimulate { get { return Application.isEditor || Debug.isDebugBuild; } }
 
@@ -85,7 +89,7 @@ namespace WhiskerSlope.Monetization
             SaveData d = Services.Save.Data;
             if (d.removeAds) return false;
             if (d.highestUnlockedLevel < Services.Config.NoAdsUntilLevel) return false;   // levels completed so far
-            if (d.runsSinceInterstitial < Services.Config.InterstitialEveryNLevels) return false;
+            if (_activeSecs < BreakEverySeconds) return false;                          // timed: about every 4 minutes of active use
             long now = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
             if (now - d.lastInterstitialUnix < Services.Config.InterstitialMinSeconds) return false;
             return true;
@@ -94,7 +98,7 @@ namespace WhiskerSlope.Monetization
         private void MarkInterstitialShown()
         {
             SaveData d = Services.Save.Data;
-            d.runsSinceInterstitial = 0;
+            d.runsSinceInterstitial = 0; _activeSecs = 0f;
             d.lastInterstitialUnix = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
             Services.Save.Save();
         }

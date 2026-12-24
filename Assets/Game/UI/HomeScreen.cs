@@ -306,6 +306,7 @@ namespace WhiskerSlope.UI
             calDot.SetActive(c && CalendarData.TodayUnopened());
         }
 
+        float adTick;
         static bool offerShownThisSession;
         public override void OnShow()
         {
@@ -337,6 +338,8 @@ namespace WhiskerSlope.UI
                 if (questDot.activeSelf != qc) questDot.SetActive(qc);
                 if (qc) { float s = 1f + 0.15f * Mathf.Sin(t * 6f); questDot.transform.localScale = new Vector3(s, s, 1f); }
             }
+            adTick += Time.unscaledDeltaTime;
+            if (adTick > 5f) { adTick = 0f; if (Services.Ads != null && !ui.InTransition && !ui.HasPopup<OfferPopup>()) Services.Ads.MaybeShowInterstitial("home", null); }   // timed break while idle on the menu
             tick += Time.unscaledDeltaTime;
             if (tick > 0.5f && cards != null) { tick = 0f; Refresh(); }
         }

@@ -49,6 +49,7 @@ namespace WhiskerSlope.Meta
                 int next = Mathf.Min(r.levelIndex + 1, d.levelStars.Length - 1);
                 if (next > d.highestUnlockedLevel) d.highestUnlockedLevel = next;
             }
+            WhiskerSlope.Economy.WeeklyAlbum.AddRun(r);
             if (doubled) grant *= 2;
             if (grant > 0) Services.Wallet.Add(CurrencyType.Coin, grant, "level_reward");
             Services.Save.Save();

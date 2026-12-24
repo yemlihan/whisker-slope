@@ -439,6 +439,26 @@
   {
    "k": "map.w3",
    "v": "BATH & SEA"
+  },
+  {
+   "k": "weekly.title",
+   "v": "Weekly Climb"
+  },
+  {
+   "k": "weekly.head",
+   "v": "This week's climb"
+  },
+  {
+   "k": "weekly.left",
+   "v": "{0}d {1}h left"
+  },
+  {
+   "k": "weekly.info",
+   "v": "Coins you collect and levels you finish add points."
+  },
+  {
+   "k": "album.head",
+   "v": "Paw Album {0}/{1}"
   }
  ]
 }

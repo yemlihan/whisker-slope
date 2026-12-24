@@ -24,7 +24,7 @@ namespace WhiskerSlope.UI
 
         LocText levelText;
         Text tapText;
-        GameObject dailyDot, calDot, questDot;
+        GameObject dailyDot, calDot, questDot, weeklyDot;
         Text offerTimer, calTimer;
         GameObject offerBtn, offerTimerBox, calBtn, calTimerBox;
         ProgressBar chestBar;
@@ -78,6 +78,8 @@ namespace WhiskerSlope.UI
             dailyDot = Dot(dg.transform);
             var qb = Side("Quests", BtnColor.Green, null, "check", -285, () => ui.OpenPopup<QuestsPopup>());
             questDot = Dot(qb.transform);
+            var wb = Side("Weekly", BtnColor.Purple, null, "flag", -475, () => ui.OpenPopup<WeeklyPopup>());
+            weeklyDot = Dot(wb.transform);
 
             // right column: events
             var off = Event("Offer", BtnColor.Orange, "offer.short", "cat", 340, () => ui.OpenPopup<OfferPopup>(), out offerTimer, out offerTimerBox, new Color(0.45f, 0.3f, 0.8f, 1f));
@@ -337,6 +339,12 @@ namespace WhiskerSlope.UI
                 bool qc = Quests.AnyClaimable;
                 if (questDot.activeSelf != qc) questDot.SetActive(qc);
                 if (qc) { float s = 1f + 0.15f * Mathf.Sin(t * 6f); questDot.transform.localScale = new Vector3(s, s, 1f); }
+            }
+            if (weeklyDot != null)
+            {
+                bool wc = WeeklyAlbum.AnyClaimable;
+                if (weeklyDot.activeSelf != wc) weeklyDot.SetActive(wc);
+                if (wc) { float s = 1f + 0.15f * Mathf.Sin(t * 6f); weeklyDot.transform.localScale = new Vector3(s, s, 1f); }
             }
             adTick += Time.unscaledDeltaTime;
             if (adTick > 5f) { adTick = 0f; if (Services.Ads != null && !ui.InTransition && !ui.HasPopup<OfferPopup>()) Services.Ads.MaybeShowInterstitial("home", null); }   // timed break while idle on the menu

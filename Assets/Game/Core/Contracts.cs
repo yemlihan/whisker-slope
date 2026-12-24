@@ -57,6 +57,10 @@ namespace WhiskerSlope.Core
         public int[] questProgress = new int[3];
         public int[] questIds = new int[3];             // quest type per slot
         public bool[] questClaimed = new bool[3];
+        public long weekId = -1;                         // weekly climb: current week
+        public int weekPoints = 0;
+        public int weekClaimedMask = 0;
+        public int albumClaimedMask = 0;
         public long offerStartUnix = 0;                 // when the starter offer was first shown
     }
 

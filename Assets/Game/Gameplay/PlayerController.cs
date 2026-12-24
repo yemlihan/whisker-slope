@@ -422,7 +422,7 @@ namespace WhiskerSlope.Gameplay
         bool NearRamp()
         {
             nearHits.Clear();
-            track.Query(x + (lv != null ? lv.CenterAt(z) : 0f), y + 0.12f, z + 3f, 2.5f, 5.5f, 2f, nearHits);
+            track.Query(x + (lv != null ? lv.CenterAt(z) : 0f), y + 0.12f, z + 6f, 3.5f, 11f, 2f, nearHits);   // sees a ramp up to ~17 m ahead
             for (int i = 0; i < nearHits.Count; i++)
             {
                 ObstacleKind k = nearHits[i].kind;

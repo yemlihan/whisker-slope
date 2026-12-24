@@ -439,6 +439,26 @@
   {
    "k": "map.w3",
    "v": "BANYO VE DENİZ"
+  },
+  {
+   "k": "weekly.title",
+   "v": "Haftalık Tırmanış"
+  },
+  {
+   "k": "weekly.head",
+   "v": "Bu haftanın tırmanışı"
+  },
+  {
+   "k": "weekly.left",
+   "v": "{0}g {1}sa kaldı"
+  },
+  {
+   "k": "weekly.info",
+   "v": "Topladığın altınlar ve bitirdiğin bölümler puan kazandırır."
+  },
+  {
+   "k": "album.head",
+   "v": "Pati Albümü {0}/{1}"
   }
  ]
 }

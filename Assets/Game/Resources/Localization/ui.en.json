@@ -459,6 +459,10 @@
   {
    "k": "album.head",
    "v": "Paw Album {0}/{1}"
+  },
+  {
+   "k": "garage.stat",
+   "v": "Power +{0}% · Glide +{1}% · Steer +{2}%"
   }
  ]
 }

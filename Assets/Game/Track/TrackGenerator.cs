@@ -302,7 +302,21 @@ namespace WhiskerSlope.Track
             }
             else if (o.kind != ObstacleKind.Decor)
             {
-                o.SetBox(new Vector3(wx, gy + p.y + info.cy, ch.z0 + p.z), half);
+                Vector3 bc = new Vector3(wx, gy + p.y + info.cy, ch.z0 + p.z);
+                Vector3 bh = half;
+                // solid / low / high things: the collider follows the model that is really drawn, so what you hit is what you see
+                if (o.kind == ObstacleKind.Solid || o.kind == ObstacleKind.Low || o.kind == ObstacleKind.High)
+                {
+                    Renderer[] rs2 = o.GetComponentsInChildren<Renderer>();
+                    bool any2 = false; Bounds b2 = new Bounds();
+                    for (int ri = 0; ri < rs2.Length; ri++) { if (!rs2[ri].enabled) continue; if (!any2) { b2 = rs2[ri].bounds; any2 = true; } else b2.Encapsulate(rs2[ri].bounds); }
+                    if (any2 && b2.size.x > 0.05f && b2.size.z > 0.05f)
+                    {
+                        bc = b2.center;
+                        bh = new Vector3(b2.extents.x * 0.88f, b2.extents.y * 0.95f, b2.extents.z * 0.88f);
+                    }
+                }
+                o.SetBox(bc, bh);
                 ch.colliders.Add(o);
             }
             ch.items.Add(o);

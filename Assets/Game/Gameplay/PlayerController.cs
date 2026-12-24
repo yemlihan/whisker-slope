@@ -75,7 +75,7 @@ namespace WhiskerSlope.Gameplay
         float stallWait, slideTimer, slideBlend, squash, invuln, turboTimer, charge, rampCd, jumpBuf, chainT;
         int rampChain;   // ramps launched in a row (each within ChainWindow s of the previous one)
         const float ChainWindow = 7f;
-        float rollSm, yawSm, pitchSm, idleT, crashT, crashSpin;
+        float rollSm, yawSm, pitchSm, swipeIdle, crashT, crashSpin;
         int pickups, coinValue = 5;
 
         // input state
@@ -122,7 +122,7 @@ namespace WhiskerSlope.Gameplay
             running = false; crashed = false; finished = false;
             x = 0f; z = 0f; y = lv != null ? lv.SurfaceAt(0f) : 0f; vy = 0f; speed = 0f; targetX = 0f; xVel = 0f;
             grounded = true; shield = false; invuln = 0f; turboTimer = 0f; charge = 0f; stallWait = 0f;
-            slideTimer = 0f; slideBlend = 0f; squash = 0f; idleT = 0f;
+            slideTimer = 0f; slideBlend = 0f; squash = 0f; swipeIdle = 0f;
             transform.position = new Vector3(0f, y, 0f);
             if (vis != null) { vis.ResetPose(); vis.SetShield(false); }
             EnsureSubscribed();
@@ -183,11 +183,11 @@ namespace WhiskerSlope.Gameplay
         public void IdleTick(float dt)
         {
             EnsureSubscribed();
-            idleT += dt;
+            swipeIdle += dt;
             if (vis == null) return;
-            float bob = Mathf.Sin(idleT * 2.2f);
+            float bob = Mathf.Sin(swipeIdle * 2.2f);
             vis.Root.localScale = new Vector3(1f - bob * 0.015f, 1f + bob * 0.03f, 1f - bob * 0.015f);
-            vis.Root.localRotation = Quaternion.Euler(0f, Mathf.Sin(idleT * 0.6f) * 8f, 0f);
+            vis.Root.localRotation = Quaternion.Euler(0f, Mathf.Sin(swipeIdle * 0.6f) * 8f, 0f);
         }
 
         // ---------- main tick ----------
@@ -542,7 +542,7 @@ namespace WhiskerSlope.Gameplay
             return false;
         }
 
-        float swipeAcc, idleT;
+        float swipeAcc, swipeIdle;
         void ReadInput(float dt)
         {
             float sens = 0.5f;
@@ -574,7 +574,7 @@ namespace WhiskerSlope.Gameplay
                 havePointer = true;
                 pointerBlocked = OverUiButton(pos);          // pressing TURBO / pause must not steer
                 lastPos = pos; anchorY = pos.y; anchorX = pos.x; anchorT = 0f;
-                swipeAcc = 0f; idleT = 0f;
+                swipeAcc = 0f; swipeIdle = 0f;
             }
             else if (!pointerBlocked)
             {
@@ -586,10 +586,10 @@ namespace WhiskerSlope.Gameplay
                 if (Mathf.Abs(dxFrame) > 1.5f)
                 {
                     if (swipeAcc != 0f && Mathf.Sign(dxFrame) != Mathf.Sign(swipeAcc)) swipeAcc = 0f;
-                    swipeAcc += dxFrame; idleT = 0f;
+                    swipeAcc += dxFrame; swipeIdle = 0f;
                 }
-                else idleT += dt;
-                if (idleT > 0.08f && Mathf.Abs(swipeAcc) > Screen.width * 0.12f) targetX += Mathf.Sign(swipeAcc) * 5f * mult * dt;
+                else swipeIdle += dt;
+                if (swipeIdle > 0.08f && Mathf.Abs(swipeAcc) > Screen.width * 0.12f) targetX += Mathf.Sign(swipeAcc) * 5f * mult * dt;
 
             }
 

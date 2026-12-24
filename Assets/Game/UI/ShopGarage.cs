@@ -437,6 +437,13 @@ namespace WhiskerSlope.UI
                 UIB.At(fx.GetComponent<RectTransform>(), 0.5f, 1f, 0, -300, 400, 60);
             }
 
+            if (isTray && owned)
+            {
+                int ul = inv.UpgradeLevel(d.id);
+                var st = UIB.LText(rt, "Stats", "garage.stat", UIType.Small + 4, UIC.Navy, TextAnchor.MiddleCenter, false, ul * 4, ul * 3, ul * 3);
+                UIB.At(st.GetComponent<RectTransform>(), 0.5f, 1f, 0, -300, 410, 60);
+            }
+
             string id = d.id;
             float y = 24f;
             if (!owned)

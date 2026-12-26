@@ -31,7 +31,7 @@ namespace WhiskerSlope.EditorTools
             string cmd =
                 "rm -rf '" + arch + "' '" + exp + "'; " +
                 "echo START > '" + log + "'; " +
-                "/usr/bin/xcodebuild archive -workspace '" + proj + "' -scheme Unity-iPhone -configuration Release " +
+                "/usr/bin/xcodebuild archive -workspace '" + proj + "' -scheme Unity-iPhone -configuration Release IPHONEOS_DEPLOYMENT_TARGET=16.0 " +
                 "-destination 'generic/platform=iOS' -archivePath '" + arch + "' -allowProvisioningUpdates " +
                 "DEVELOPMENT_TEAM=" + team + " CODE_SIGN_STYLE=Automatic >> '" + log + "' 2>&1 && " +
                 "echo ARCHIVE_OK >> '" + log + "' && " +

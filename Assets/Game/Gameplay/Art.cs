@@ -258,9 +258,9 @@ namespace WhiskerSlope.Gameplay
                 if (kind.StartsWith("wg_")) GrassFix(g);
                 return g;
             }
-            if (kind == ArtKind.Ramp || kind.StartsWith("ramp_w") || kind == "pad" || kind.StartsWith("pad_w"))
+            if (kind == ArtKind.Ramp || kind.StartsWith("ramp_w") || kind == "pad" || kind.StartsWith("pad_w") || kind == ArtKind.Barrier || kind.StartsWith("barrier_w"))
             {
-                GameObject rm = SpawnRampModel(kind.StartsWith("pad") ? "Pad" : "Ramp");
+                GameObject rm = SpawnRampModel(kind.StartsWith("pad") ? "Pad" : kind.StartsWith("barrier") ? "Barrier" : "Ramp");
                 if (rm != null) { rm.name = kind; return rm; }
             }
             GameObject root = new GameObject(kind);

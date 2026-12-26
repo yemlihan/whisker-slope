@@ -16,7 +16,7 @@ namespace WhiskerSlope.EditorTools
         {
             string root = Path.GetFullPath(Path.Combine(Application.dataPath, ".."));
             string team = File.ReadAllText(Path.Combine(root, "Library", "WS_TEAM.txt")).Trim();
-            string proj = Path.Combine(root, "Builds", "iOS", "Unity-iPhone.xcodeproj");
+            string proj = Path.Combine(root, "Builds", "iOS", "Unity-iPhone.xcworkspace");
             string arch = Path.Combine(root, "Builds", "WS.xcarchive");
             string exp = Path.Combine(root, "Builds", "export");
             string plist = Path.Combine(root, "Builds", "ExportOptions.plist");
@@ -31,7 +31,7 @@ namespace WhiskerSlope.EditorTools
             string cmd =
                 "rm -rf '" + arch + "' '" + exp + "'; " +
                 "echo START > '" + log + "'; " +
-                "/usr/bin/xcodebuild archive -project '" + proj + "' -scheme Unity-iPhone -configuration Release " +
+                "/usr/bin/xcodebuild archive -workspace '" + proj + "' -scheme Unity-iPhone -configuration Release " +
                 "-destination 'generic/platform=iOS' -archivePath '" + arch + "' -allowProvisioningUpdates " +
                 "DEVELOPMENT_TEAM=" + team + " CODE_SIGN_STYLE=Automatic >> '" + log + "' 2>&1 && " +
                 "echo ARCHIVE_OK >> '" + log + "' && " +

@@ -258,9 +258,9 @@ namespace WhiskerSlope.Gameplay
                 if (kind.StartsWith("wg_")) GrassFix(g);
                 return g;
             }
-            if (kind == ArtKind.Ramp || kind.StartsWith("ramp_w"))
+            if (kind == ArtKind.Ramp || kind.StartsWith("ramp_w") || kind == "pad" || kind.StartsWith("pad_w"))
             {
-                GameObject rm = SpawnRampModel();
+                GameObject rm = SpawnRampModel(kind.StartsWith("pad") ? "Pad" : "Ramp");
                 if (rm != null) { rm.name = kind; return rm; }
             }
             GameObject root = new GameObject(kind);
@@ -268,14 +268,16 @@ namespace WhiskerSlope.Gameplay
             return root;
         }
 
-        static Mesh rampMesh; static Material rampMat;
+        static readonly Dictionary<string, Mesh> bakedMesh = new Dictionary<string, Mesh>();
+        static readonly Dictionary<string, Material> bakedMat = new Dictionary<string, Material>();
 
         /// Textured wooden ramp (TRELLIS model, baked offline): 2.8 wide, 4.1 long, 0.85 high, rises toward +Z, base at y=0.
-        static GameObject SpawnRampModel()
+        static GameObject SpawnRampModel(string res)
         {
-            if (rampMesh == null)
+            Mesh rampMesh; Material rampMat;
+            if (!bakedMesh.TryGetValue(res, out rampMesh) || rampMesh == null)
             {
-                TextAsset ta = Resources.Load<TextAsset>("Models/RampMesh");
+                TextAsset ta = Resources.Load<TextAsset>("Models/" + res + "Mesh");
                 if (ta == null) return null;
                 byte[] b = ta.bytes;
                 int nv = System.BitConverter.ToInt32(b, 0), ni = System.BitConverter.ToInt32(b, 4), o = 8;
@@ -289,9 +291,11 @@ namespace WhiskerSlope.Gameplay
                 rampMesh.vertices = pos; rampMesh.normals = nrm; rampMesh.uv = uv; rampMesh.triangles = idx;
                 rampMesh.RecalculateBounds();
                 rampMat = NewMat(Color.white);
-                Texture2D tex = Resources.Load<Texture2D>("Models/RampTex");
+                Texture2D tex = Resources.Load<Texture2D>("Models/" + res + "Tex");
                 if (tex != null) { if (rampMat.HasProperty("_BaseMap")) rampMat.SetTexture("_BaseMap", tex); if (rampMat.HasProperty("_MainTex")) rampMat.SetTexture("_MainTex", tex); }
+                bakedMesh[res] = rampMesh; bakedMat[res] = rampMat;
             }
+            rampMat = bakedMat[res];
             GameObject g = new GameObject("RampModel");
             g.AddComponent<MeshFilter>().sharedMesh = rampMesh;
             g.AddComponent<MeshRenderer>().sharedMaterial = rampMat;

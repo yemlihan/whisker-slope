@@ -113,6 +113,16 @@ namespace WhiskerSlope.Gameplay
                 g.name = "finish";
                 return g;
             }
+            GameObject fm = SpawnRampModel("Finish");
+            if (fm != null)
+            {
+                float fw = roadWidth + 1f;
+                fm.name = "finish";
+                fm.transform.localScale = new Vector3(fw, Mathf.Clamp(fw * 0.62f, 5f, 7.5f), 0.6f);
+                GameObject holder = new GameObject("finish");
+                fm.transform.SetParent(holder.transform, false);
+                return holder;
+            }
             GameObject root = new GameObject("finish");
             Transform t = root.transform;
             float w = roadWidth + 1f;

@@ -246,6 +246,11 @@ namespace WhiskerSlope.Gameplay
         {
             ArtRegistry reg = Registry;
             GameObject prefab = reg != null ? reg.FindProp(kind) : null;
+            if (kind.StartsWith("building") && (bldN++ % 3) == 2)
+            {
+                GameObject ap = SpawnRampModel("Apartment");
+                if (ap != null) { ap.name = kind; return ap; }
+            }
             if (prefab != null)
             {
                 GameObject g = Object.Instantiate(prefab);
@@ -269,6 +274,7 @@ namespace WhiskerSlope.Gameplay
         }
 
         static int binN;
+        static int bldN;
         static int carN;
         static readonly Dictionary<string, Mesh> bakedMesh = new Dictionary<string, Mesh>();
         static readonly Dictionary<string, Material> bakedMat = new Dictionary<string, Material>();

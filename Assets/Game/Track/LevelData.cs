@@ -260,7 +260,7 @@ namespace WhiskerSlope.Gameplay
             Add(l, SegKind.Slope, -0.04f, ChunkPattern.RampAtEnd, 0f, 0f);
             Add(l, SegKind.Room, -0.02f, ChunkPattern.CoinLine, gapIn, 0f);
             for (int k = 1; k < rooms; k++)
-                Add(l, SegKind.Room, -0.02f, k % 2 == 1 ? ChunkPattern.BoxesScattered : ChunkPattern.CoinLine, 0f, 0f);
+                Add(l, SegKind.Room, -0.02f, ChunkPattern.CoinLine, 0f, 0f);   // rooms stay clear: nothing to crash into inside
             Add(l, SegKind.Gap, -0.30f, ChunkPattern.Empty, gapOut, -dropOut);
         }
 

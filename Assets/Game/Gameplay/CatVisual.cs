@@ -73,8 +73,9 @@ namespace WhiskerSlope.Gameplay
             if (scarfModel != null)
             {
                 scarfModel.transform.SetParent(CatRoot, false);
-                scarfModel.transform.localPosition = customCat ? new Vector3(0f, 0.64f, -0.36f) : new Vector3(0f, 0.9f, 0f);
-                scarfModel.transform.localScale = Vector3.one * (customCat ? 1.75f : 2.0f);
+                scarfModel.transform.localPosition = customCat ? new Vector3(0f, 0.62f, -0.4f) : new Vector3(0f, 0.9f, 0f);
+                scarfModel.transform.localRotation = Quaternion.Euler(0f, 90f, 0f);
+                scarfModel.transform.localScale = Vector3.one * (customCat ? 1.3f : 2.0f);
                 scarfModel.SetActive(false);
             }
             sunglasses = Art.SpawnBaked("Sunglasses");

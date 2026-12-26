@@ -265,7 +265,19 @@ namespace WhiskerSlope.Gameplay
             }
             if (kind == ArtKind.Ramp || kind.StartsWith("ramp_w") || kind == "pad" || kind.StartsWith("pad_w") || kind == ArtKind.Barrier || kind.StartsWith("barrier_w") || kind == ArtKind.Bin || kind.StartsWith("bin_w") || kind == ArtKind.Car || kind.StartsWith("car_w"))
             {
-                if (kind.StartsWith("ramp")) { GameObject cr = SpawnCleanRamp(kind == "ramp_w2"); cr.name = kind; return cr; }
+                if (kind.StartsWith("ramp"))
+                {
+                    GameObject rmod = SpawnRampModel(kind == "ramp_w2" ? "RampSnow" : "Ramp");
+                    if (rmod != null)
+                    {
+                        // user's own TRELLIS ramp, stretched taller (0.85 -> ~1.6) so it reads as a real 3D kicker
+                        GameObject holder = new GameObject(kind);
+                        rmod.transform.SetParent(holder.transform, false);
+                        rmod.transform.localScale = new Vector3(1f, 1.9f, 1f);
+                        return holder;
+                    }
+                    GameObject cr = SpawnCleanRamp(kind == "ramp_w2"); cr.name = kind; return cr;
+                }
                 GameObject rm = SpawnRampModel(kind.StartsWith("pad") ? "Pad" : kind.StartsWith("barrier") ? "Barrier" : kind.StartsWith("bin") ? ((binN++ & 1) == 0 ? "Cone" : "Dumpster") : kind.StartsWith("car") ? (new[] { "Car", "Taxi", "Car3" })[carN++ % 3] : kind == "ramp_w2" ? "RampSnow" : "Ramp");
                 if (rm != null) { rm.name = kind; return rm; }
             }

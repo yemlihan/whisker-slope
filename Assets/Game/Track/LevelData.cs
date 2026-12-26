@@ -309,7 +309,7 @@ namespace WhiskerSlope.Gameplay
                 {
                     Valley(c, rng, allowed, 1, breath);
                     float gapIn = Mathf.Lerp(12f, 20f, t);
-                    WindowSet(c, rng, allowed, 1 + (i >= 8 ? 1 : 0), gapIn, Mathf.Lerp(10f, 14f, t), 4f + 2f * rng.Next(2));
+                    WindowSet(c, rng, allowed, 1 + (i >= 8 ? 1 : 0), gapIn, 0f, 3f + rng.Next(2));   // exit: no void, just a drop-off ledge (a void let the cat slam into the far wall and die)
                     Run(c, rng, allowed, 2, -0.16f, breath);
                 }
                 else

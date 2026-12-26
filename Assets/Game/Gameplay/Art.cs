@@ -260,7 +260,7 @@ namespace WhiskerSlope.Gameplay
             }
             if (kind == ArtKind.Ramp || kind.StartsWith("ramp_w") || kind == "pad" || kind.StartsWith("pad_w") || kind == ArtKind.Barrier || kind.StartsWith("barrier_w") || kind == ArtKind.Bin || kind.StartsWith("bin_w") || kind == ArtKind.Car || kind.StartsWith("car_w"))
             {
-                GameObject rm = SpawnRampModel(kind.StartsWith("pad") ? "Pad" : kind.StartsWith("barrier") ? "Barrier" : kind.StartsWith("bin") ? "Cone" : kind.StartsWith("car") ? ((carN++ & 1) == 0 ? "Car" : "Taxi") : kind == "ramp_w2" ? "RampSnow" : "Ramp");
+                GameObject rm = SpawnRampModel(kind.StartsWith("pad") ? "Pad" : kind.StartsWith("barrier") ? "Barrier" : kind.StartsWith("bin") ? "Cone" : kind.StartsWith("car") ? (new[] { "Car", "Taxi", "Car3" })[carN++ % 3] : kind == "ramp_w2" ? "RampSnow" : "Ramp");
                 if (rm != null) { rm.name = kind; return rm; }
             }
             GameObject root = new GameObject(kind);

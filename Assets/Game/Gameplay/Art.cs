@@ -385,6 +385,7 @@ namespace WhiskerSlope.Gameplay
             ArtRegistry reg = Registry;
             GameObject prefab = reg != null ? reg.FindTray(id) : null;
             if (prefab != null) return Object.Instantiate(prefab);
+            if (id == "tray_skate") return SpawnRampModel("Skate");
             return null;
         }
 

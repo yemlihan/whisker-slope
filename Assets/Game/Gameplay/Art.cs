@@ -387,7 +387,7 @@ namespace WhiskerSlope.Gameplay
             if (prefab != null) return Object.Instantiate(prefab);
             if (id == "tray_skate") return SpawnRampModel("Skate");
             if (id == "tray_pizza") return SpawnRampModel("Disc");
-            if (id == "tray_carpet") return SpawnRampModel("Sled2");
+            if (id == "tray_carpet") return SpawnRampModel("Carpet");
             if (id == "tray_silver") return SpawnRampModel("Sled");
             return null;
         }

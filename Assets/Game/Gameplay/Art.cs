@@ -273,6 +273,8 @@ namespace WhiskerSlope.Gameplay
         static readonly Dictionary<string, Material> bakedMat = new Dictionary<string, Material>();
 
         /// Textured wooden ramp (TRELLIS model, baked offline): 2.8 wide, 4.1 long, 0.85 high, rises toward +Z, base at y=0.
+        public static GameObject SpawnBaked(string res) { return SpawnRampModel(res); }
+
         static GameObject SpawnRampModel(string res)
         {
             Mesh rampMesh; Material rampMat;

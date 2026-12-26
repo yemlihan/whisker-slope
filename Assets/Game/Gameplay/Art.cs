@@ -258,9 +258,44 @@ namespace WhiskerSlope.Gameplay
                 if (kind.StartsWith("wg_")) GrassFix(g);
                 return g;
             }
+            if (kind == ArtKind.Ramp || kind.StartsWith("ramp_w"))
+            {
+                GameObject rm = SpawnRampModel();
+                if (rm != null) { rm.name = kind; return rm; }
+            }
             GameObject root = new GameObject(kind);
             BuildPlaceholder(kind, root.transform);
             return root;
+        }
+
+        static Mesh rampMesh; static Material rampMat;
+
+        /// Textured wooden ramp (TRELLIS model, baked offline): 2.8 wide, 4.1 long, 0.85 high, rises toward +Z, base at y=0.
+        static GameObject SpawnRampModel()
+        {
+            if (rampMesh == null)
+            {
+                TextAsset ta = Resources.Load<TextAsset>("Models/RampMesh");
+                if (ta == null) return null;
+                byte[] b = ta.bytes;
+                int nv = System.BitConverter.ToInt32(b, 0), ni = System.BitConverter.ToInt32(b, 4), o = 8;
+                Vector3[] pos = new Vector3[nv]; Vector3[] nrm = new Vector3[nv]; Vector2[] uv = new Vector2[nv];
+                for (int i = 0; i < nv; i++, o += 12) pos[i] = new Vector3(System.BitConverter.ToSingle(b, o), System.BitConverter.ToSingle(b, o + 4), System.BitConverter.ToSingle(b, o + 8));
+                for (int i = 0; i < nv; i++, o += 12) nrm[i] = new Vector3(System.BitConverter.ToSingle(b, o), System.BitConverter.ToSingle(b, o + 4), System.BitConverter.ToSingle(b, o + 8));
+                for (int i = 0; i < nv; i++, o += 8) uv[i] = new Vector2(System.BitConverter.ToSingle(b, o), System.BitConverter.ToSingle(b, o + 4));
+                int[] idx = new int[ni];
+                System.Buffer.BlockCopy(b, o, idx, 0, ni * 4);
+                rampMesh = new Mesh { name = "WoodRamp", indexFormat = UnityEngine.Rendering.IndexFormat.UInt32 };
+                rampMesh.vertices = pos; rampMesh.normals = nrm; rampMesh.uv = uv; rampMesh.triangles = idx;
+                rampMesh.RecalculateBounds();
+                rampMat = NewMat(Color.white);
+                Texture2D tex = Resources.Load<Texture2D>("Models/RampTex");
+                if (tex != null) { if (rampMat.HasProperty("_BaseMap")) rampMat.SetTexture("_BaseMap", tex); if (rampMat.HasProperty("_MainTex")) rampMat.SetTexture("_MainTex", tex); }
+            }
+            GameObject g = new GameObject("RampModel");
+            g.AddComponent<MeshFilter>().sharedMesh = rampMesh;
+            g.AddComponent<MeshRenderer>().sharedMaterial = rampMat;
+            return g;
         }
 
         /// Textured ginger cat (mesh + painted 2048 texture baked offline; upright, facing +Z, 1.25 tall, feet at y=0).

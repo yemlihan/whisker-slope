@@ -265,12 +265,119 @@ namespace WhiskerSlope.Gameplay
             }
             if (kind == ArtKind.Ramp || kind.StartsWith("ramp_w") || kind == "pad" || kind.StartsWith("pad_w") || kind == ArtKind.Barrier || kind.StartsWith("barrier_w") || kind == ArtKind.Bin || kind.StartsWith("bin_w") || kind == ArtKind.Car || kind.StartsWith("car_w"))
             {
+                if (kind.StartsWith("ramp")) { GameObject cr = SpawnCleanRamp(kind == "ramp_w2"); cr.name = kind; return cr; }
                 GameObject rm = SpawnRampModel(kind.StartsWith("pad") ? "Pad" : kind.StartsWith("barrier") ? "Barrier" : kind.StartsWith("bin") ? ((binN++ & 1) == 0 ? "Cone" : "Dumpster") : kind.StartsWith("car") ? (new[] { "Car", "Taxi", "Car3" })[carN++ % 3] : kind == "ramp_w2" ? "RampSnow" : "Ramp");
                 if (rm != null) { rm.name = kind; return rm; }
             }
             GameObject root = new GameObject(kind);
             BuildPlaceholder(kind, root.transform);
             return root;
+        }
+
+
+        // ---- Clean procedural ramp (own code, no imported model): curved wooden kicker, 2.8 wide, 4.1 long, 0.85 high, rises toward +Z ----
+        static Mesh rampMeshClean;
+        static readonly Material[] rampMatClean = new Material[2];
+
+        static float RampH(float t)
+        {
+            float s = Mathf.Clamp01(t / 0.84f);
+            return 1.6f * (0.3f * s + 0.7f * Mathf.Pow(s, 2.3f));
+        }
+
+        static Texture2D RampAtlas(bool snow)
+        {
+            const int S = 256;
+            Texture2D tx = new Texture2D(S, S, TextureFormat.RGBA32, true);
+            tx.wrapMode = TextureWrapMode.Clamp; tx.filterMode = FilterMode.Bilinear;
+            Color[] px = new Color[S * S];
+            for (int y = 0; y < S; y++)
+                for (int x = 0; x < S; x++)
+                {
+                    Color c;
+                    if (y >= S / 2 && x < S / 2)
+                    {
+                        // planks (6 across), run along v
+                        int pw = (S / 2) / 6; int pi = x / pw; int lx = x % pw;
+                        float v = 0.9f + 0.1f * Mathf.Sin(pi * 7.3f);
+                        float grain = 0.05f * Mathf.Sin(x * 0.9f + y * 0.05f * (pi + 1));
+                        c = snow ? new Color(0.93f * v + grain, 0.96f * v + grain, 1.0f * v) : new Color((0.72f * v) + grain, (0.48f * v) + grain, 0.27f * v);
+                        if (lx < 2 || lx >= pw - 1) c *= 0.55f;
+                    }
+                    else if (y >= S / 2)
+                    {
+                        c = snow ? new Color(0.62f, 0.7f, 0.8f) : new Color(0.38f, 0.25f, 0.15f);
+                    }
+                    else if (x >= S / 2)
+                    {
+                        bool yel = (((y + (x - S / 2) / 2) / 12) & 1) == 0;
+                        c = yel ? new Color(1f, 0.8f, 0.1f) : new Color(0.12f, 0.12f, 0.14f);
+                    }
+                    else c = new Color(0.3f, 0.2f, 0.12f);
+                    c.a = 1f;
+                    px[y * S + x] = c;
+                }
+            tx.SetPixels(px); tx.Apply(true);
+            return tx;
+        }
+
+        static Mesh BuildRampMesh()
+        {
+            const float W = 2.8f, L = 4.1f, E = 0.22f; const int N = 22;
+            List<Vector3> vs = new List<Vector3>(); List<Vector2> uvs = new List<Vector2>(); List<int> tr = new List<int>();
+            System.Action<Vector3, Vector3, Vector3, Vector3, Vector3, Vector2, Vector2, Vector2, Vector2> quad = (a, b, c, d, want, ua, ub, uc, ud) =>
+            {
+                int i0 = vs.Count; vs.Add(a); vs.Add(b); vs.Add(c); vs.Add(d); uvs.Add(ua); uvs.Add(ub); uvs.Add(uc); uvs.Add(ud);
+                // a-b-d-c quad; pick winding so the face looks toward 'want'
+                Vector3 n = Vector3.Cross(b - a, c - a);
+                if (Vector3.Dot(n, want) >= 0f) { tr.Add(i0); tr.Add(i0 + 1); tr.Add(i0 + 2); tr.Add(i0 + 1); tr.Add(i0 + 3); tr.Add(i0 + 2); }
+                else { tr.Add(i0); tr.Add(i0 + 2); tr.Add(i0 + 1); tr.Add(i0 + 1); tr.Add(i0 + 2); tr.Add(i0 + 3); }
+            };
+            float hx = W * 0.5f;
+            for (int i = 0; i < N; i++)
+            {
+                float t0 = (float)i / N, t1 = (float)(i + 1) / N;
+                float z0 = L * t0, z1 = L * t1, h0 = RampH(t0), h1 = RampH(t1);
+                float v0 = 0.5f + 0.5f * t0, v1 = 0.5f + 0.5f * t1;
+                // top planks (middle)
+                quad(new Vector3(-hx + E, h0, z0), new Vector3(hx - E, h0, z0), new Vector3(-hx + E, h1, z1), new Vector3(hx - E, h1, z1), Vector3.up,
+                    new Vector2(0.01f, v0), new Vector2(0.49f, v0), new Vector2(0.01f, v1), new Vector2(0.49f, v1));
+                // hazard edge strips
+                float e0 = 0.5f * t0, e1 = 0.5f * t1;
+                quad(new Vector3(-hx, h0, z0), new Vector3(-hx + E, h0, z0), new Vector3(-hx, h1, z1), new Vector3(-hx + E, h1, z1), Vector3.up,
+                    new Vector2(0.75f, e0), new Vector2(0.75f, e0), new Vector2(0.75f, e1), new Vector2(0.75f, e1));
+                quad(new Vector3(hx - E, h0, z0), new Vector3(hx, h0, z0), new Vector3(hx - E, h1, z1), new Vector3(hx, h1, z1), Vector3.up,
+                    new Vector2(0.75f, e0), new Vector2(0.75f, e0), new Vector2(0.75f, e1), new Vector2(0.75f, e1));
+                // sides
+                Vector2 sd = new Vector2(0.75f, 0.75f);
+                quad(new Vector3(-hx, 0, z0), new Vector3(-hx, 0, z1), new Vector3(-hx, h0, z0), new Vector3(-hx, h1, z1), Vector3.left, sd, sd, sd, sd);
+                quad(new Vector3(hx, 0, z0), new Vector3(hx, 0, z1), new Vector3(hx, h0, z0), new Vector3(hx, h1, z1), Vector3.right, sd, sd, sd, sd);
+            }
+            float hh = RampH(1f);
+            quad(new Vector3(-hx, 0, L), new Vector3(hx, 0, L), new Vector3(-hx, hh, L), new Vector3(hx, hh, L), Vector3.forward, new Vector2(0.75f, 0.75f), new Vector2(0.75f, 0.75f), new Vector2(0.75f, 0.75f), new Vector2(0.75f, 0.75f));
+            quad(new Vector3(-hx, 0, 0), new Vector3(hx, 0, 0), new Vector3(-hx, 0.02f, 0), new Vector3(hx, 0.02f, 0), Vector3.back, new Vector2(0.75f, 0.75f), new Vector2(0.75f, 0.75f), new Vector2(0.75f, 0.75f), new Vector2(0.75f, 0.75f));
+            Mesh m = new Mesh { name = "CleanRamp" };
+            m.SetVertices(vs); m.SetUVs(0, uvs); m.SetTriangles(tr, 0);
+            m.RecalculateNormals(); m.RecalculateBounds();
+            return m;
+        }
+
+        static GameObject SpawnCleanRamp(bool snow)
+        {
+            if (rampMeshClean == null) rampMeshClean = BuildRampMesh();
+            int k = snow ? 1 : 0;
+            if (rampMatClean[k] == null)
+            {
+                Material mt = NewMat(Color.white);
+                Texture2D tex = RampAtlas(snow);
+                if (mt.HasProperty("_BaseMap")) mt.SetTexture("_BaseMap", tex);
+                if (mt.HasProperty("_MainTex")) mt.SetTexture("_MainTex", tex);
+                rampMatClean[k] = mt;
+            }
+            GameObject g = new GameObject("RampModel");
+            g.AddComponent<MeshFilter>().sharedMesh = rampMeshClean;
+            g.AddComponent<MeshRenderer>().sharedMaterial = rampMatClean[k];
+            return g;
         }
 
         static int binN;

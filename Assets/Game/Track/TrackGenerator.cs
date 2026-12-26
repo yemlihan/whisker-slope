@@ -265,7 +265,7 @@ namespace WhiskerSlope.Track
                         wallRocks = false;
                     }
             }
-            Obstacle o = Rent(mrocks != null ? "wall_inv" : p.kind);
+            Obstacle o = Rent(mrocks != null ? "wall_inv" : (p.kind == "ramp" && LevelCatalog.World(lv.index) == 2) ? "ramp_w2" : p.kind);
             float gy = lv.SurfaceAt(ch.z0 + p.z);
             float wx = lv.CenterAt(ch.z0 + p.z) + p.x;
             Vector3 pos = new Vector3(wx, gy + p.y, ch.z0 + p.z);

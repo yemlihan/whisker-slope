@@ -13,6 +13,7 @@ namespace WhiskerSlope.Gameplay
         readonly GameObject shieldDisc;
         readonly GameObject chefHat;
         readonly GameObject goggles;
+        readonly GameObject scarfModel;
         readonly List<Renderer> body = new List<Renderer>();
         readonly List<Renderer> lenses = new List<Renderer>();
         readonly List<Renderer> scarf = new List<Renderer>();
@@ -67,6 +68,14 @@ namespace WhiskerSlope.Gameplay
             }
             chefHat = Art.Cyl(CatRoot, Art.Rgb(250, 250, 250), new Vector3(0, 1.62f, 0.08f), new Vector3(0.38f, 0.18f, 0.38f));
             chefHat.SetActive(false);
+            scarfModel = Art.SpawnBaked("Scarf");
+            if (scarfModel != null)
+            {
+                scarfModel.transform.SetParent(CatRoot, false);
+                scarfModel.transform.localPosition = customCat ? new Vector3(0f, 0.64f, -0.36f) : new Vector3(0f, 0.9f, 0f);
+                scarfModel.transform.localScale = Vector3.one * (customCat ? 1.75f : 2.0f);
+                scarfModel.SetActive(false);
+            }
             goggles = Art.SpawnBaked("Goggles");
             if (goggles != null)
             {
@@ -138,6 +147,7 @@ namespace WhiskerSlope.Gameplay
             curCostume = id;
             if (chefHat != null) chefHat.SetActive(id == "cos_chef");
             if (goggles != null) goggles.SetActive(id == "cos_goggles");
+            if (scarfModel != null) scarfModel.SetActive(id == "cos_scarf_blue");
             Color lens = id == "cos_sunglasses" ? Art.Rgb(20, 20, 25) : Art.Rgb(120, 210, 250);
             for (int i = 0; i < lenses.Count; i++) lenses[i].sharedMaterial = Art.Mat(lens);
             Color sc = id == "cos_scarf_blue" ? Art.Rgb(60, 130, 235) : Art.Rgb(225, 50, 55);

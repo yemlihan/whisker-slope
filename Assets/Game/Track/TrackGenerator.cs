@@ -170,6 +170,12 @@ namespace WhiskerSlope.Track
                 }
             }
 
+            if (lv.KindAt(ci) == SegKind.Room)
+            {
+                if (gapM > 0.5f) WindowFrame(ch, zs, h0, rw);                                   // way in
+                if (ci + 1 >= lv.chunks.Length || lv.KindAt(ci + 1) != SegKind.Room) WindowFrame(ch, ch.z0 + L, h0 + slope * len, rw);   // way out
+            }
+
             tmp.Clear();
             ChunkLayout.BuildDressing(lv, idx, tmp);
             for (int i = 0; i < tmp.Count; i++) AddPlacement(ch, tmp[i], true);
@@ -223,6 +229,20 @@ namespace WhiskerSlope.Track
             o.kind = ObstacleKind.Decor;
             o.collected = false;
             ch.items.Add(o);
+        }
+
+        /// A house wall with a window-shaped opening across the road, so the jump in/out reads as flying through a window.
+        void WindowFrame(Chunk ch, float zz, float baseY, float rw)
+        {
+            float ow = Mathf.Max(6f, rw - 2f), oh = 4.4f, wallH = 6.2f, wt = 0.7f;
+            float cx = lv.CenterAt(zz);
+            float wl = (rw * 0.5f + 0.9f) - ow * 0.5f;
+            AddBlock(ch, "blk_wall", new Vector3(cx - (ow * 0.5f + wl * 0.5f), baseY + wallH * 0.5f, zz), new Vector3(wl, wallH, wt));
+            AddBlock(ch, "blk_wall", new Vector3(cx + (ow * 0.5f + wl * 0.5f), baseY + wallH * 0.5f, zz), new Vector3(wl, wallH, wt));
+            AddBlock(ch, "blk_wall", new Vector3(cx, baseY + oh + (wallH - oh) * 0.5f, zz), new Vector3(ow, wallH - oh, wt));
+            AddBlock(ch, "blk_trim", new Vector3(cx - ow * 0.5f, baseY + oh * 0.5f, zz), new Vector3(0.3f, oh, wt + 0.25f));
+            AddBlock(ch, "blk_trim", new Vector3(cx + ow * 0.5f, baseY + oh * 0.5f, zz), new Vector3(0.3f, oh, wt + 0.25f));
+            AddBlock(ch, "blk_trim", new Vector3(cx, baseY + oh, zz), new Vector3(ow + 0.6f, 0.3f, wt + 0.25f));
         }
 
         void AddBlock(Chunk ch, string key, Vector3 pos, Vector3 scale)
@@ -360,6 +380,7 @@ namespace WhiskerSlope.Track
                 case "blk_dash": return Art.Block(key, Art.Rgb(255, 245, 215));
                 case "blk_floor": return Art.Block(key, Art.Rgb(196, 150, 104));
                 case "blk_wall": return Art.Block(key, Art.Rgb(250, 236, 214));
+                case "blk_trim": return Art.Block(key, Art.Rgb(120, 78, 44));
                 case "blk_ceiling": return Art.Block(key, Art.Rgb(236, 224, 204));
                 default: return Art.Spawn(key);
             }

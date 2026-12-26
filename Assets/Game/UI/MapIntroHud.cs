@@ -481,6 +481,7 @@ namespace WhiskerSlope.UI
         void OnProgress(float p)
         {
             bar.Value = p; SetPaw(p);
+            if (Services.Flow != null) { level = Services.Flow.CurrentLevel; finishZ = Mathf.Max(1f, WhiskerSlope.Gameplay.LevelCatalog.Get(level).FinishZ); }   // never rely on LevelStarted having reached us (instant retry)
             distText.text = Mathf.RoundToInt(p * finishZ) + "m";
             lastProgress = p;
             if (level > 1 || guideT > 0f) return;           // guide only on the first two levels

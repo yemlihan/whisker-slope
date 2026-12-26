@@ -326,6 +326,15 @@ namespace WhiskerSlope.Gameplay
             // last stretch + the empty run-out chunk after the finish line
             Add(c, SegKind.Slope, -0.10f, ChunkPattern.CoinLine, 0f, 0f);
             Add(c, SegKind.Slope, -0.05f, ChunkPattern.Empty, 0f, 0f);
+            // breathing room: never more than two obstacle chunks in a row (long dodge-chains killed runs around 80-85%)
+            int streak = 0;
+            for (int k = 3; k < c.Count - 2; k++)
+            {
+                ChunkPattern cp = c[k].pat;
+                bool obs = cp == ChunkPattern.BoxesScattered || cp == ChunkPattern.CarsParked || cp == ChunkPattern.Zigzag || cp == ChunkPattern.NarrowPassage;
+                if (!obs || c[k].kind != SegKind.Slope) { streak = 0; continue; }
+                if (++streak > 2) { CourseChunk cc = c[k]; cc.pat = ChunkPattern.CoinLine; c[k] = cc; streak = 0; }
+            }
             int main = c.Count - 1;
             lv.lengthM = main * ChunkLayout.ChunkLen;
             lv.BuildCourse(c);
